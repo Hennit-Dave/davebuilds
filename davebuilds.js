@@ -2,7 +2,9 @@
 /* exported renderStoryCards */
 function renderStoryCards() {
   return PROJECTS.filter(p => p.storyUrl).map(p => {
-    const image = p.images?.[0];
+    const image = p.images?.[p.storyImageIndex ?? 0];
+    const badges = p.storyBadges ?? p.badges;
+    const stack = p.storyStack ?? p.stack;
     const thumb = image ? renderProjectImage(image) : p.thumbnail
       ? `<div class="story-card-thumb"><img src="${escapeMarkup(p.thumbnail)}" alt="${escapeMarkup(p.thumbnailAlt)}" width="${p.thumbnailWidth}" height="${p.thumbnailHeight}" loading="lazy" decoding="async"></div>`
       : "";
@@ -11,9 +13,9 @@ function renderStoryCards() {
       <div class="story-card-body">
         <h2 class="story-card-title">${escapeMarkup(p.name)}</h2>
         <p class="story-card-desc">${escapeMarkup(p.storyTeaser)}</p>
-        ${p.badges?.length ? `<div class="project-status">${p.badges.map(b => `<span class="status-badge">${escapeMarkup(b)}</span>`).join("")}</div>` : ""}
-        <div class="project-tags">${p.stack.map(t => `<span>${escapeMarkup(t)}</span>`).join("")}</div>
-        ${p.dateCompleted ? `<p class="story-card-meta">${escapeMarkup(p.readingTime)} · Completed ${escapeMarkup(p.dateCompleted)}</p>` : ""}
+        ${badges?.length ? `<div class="project-status">${badges.map(b => `<span class="status-badge">${escapeMarkup(b)}</span>`).join("")}</div>` : ""}
+        <div class="project-tags">${stack.map(t => `<span>${escapeMarkup(t)}</span>`).join("")}</div>
+        ${p.dateCompleted ? `<p class="story-card-meta">${escapeMarkup(p.readingTime)} · Completed ${escapeMarkup(p.dateCompleted)}</p>` : p.readingTime ? `<p class="story-card-meta">${escapeMarkup(p.readingTime)}</p>` : ""}
         <a class="story-card-cta" href="${escapeMarkup(p.storyUrl)}">Read story ${heroicon("arrow-right", "story-arrow")}</a>
       </div>
     </article>`;

@@ -89,7 +89,12 @@ const PROJECTS = [
       width: 2372, height: 1406,
       alt: "Terminal showing the same order posted twice and the same job id returned",
       caption: "Idempotency check: a repeated orderId returns the same job"
-    }]
+    }],
+    storyUrl: "davebuilds-order-confirmation-jobs.html",
+    storyTeaser: "Postgres as the queue: atomic claims, retries with backoff, a dead-letter page and stuck-job recovery, checked with screenshots of every failure path.",
+    storyBadges: ["AI-assisted"],
+    storyStack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Nodemailer"],
+    readingTime: "3 min read"
   },
   {
     slug: "phunmix-delight",
@@ -114,7 +119,13 @@ const PROJECTS = [
       width: 3014, height: 1828,
       alt: "Phunmix Delight desktop homepage with a blue cocktail and enquiry links",
       caption: "Desktop homepage"
-    }]
+    }],
+    storyUrl: "davebuilds-phunmix-delight.html",
+    storyTeaser: "A promo site for my sister's cocktail and finger-food business: the glass effect that failed silently and the screenshot checks that caught the visual bugs.",
+    storyImageIndex: 1,
+    storyBadges: ["AI-assisted", "Family business site"],
+    storyStack: ["React", "Vite", "React Three Fiber", "liquid-glass-js"],
+    readingTime: "3 min read"
   },
   { slug: "rota", name: "Rota", featured: true, inProgress: true, badges: ["In progress"] },
   { slug: "matinee", name: "Matinee", featured: true, inProgress: true, badges: ["In progress"] },
