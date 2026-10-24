@@ -11,7 +11,7 @@ const LEGACY_STORIES = [
     stack: ["HTML", "CSS", "JavaScript"],
     cover: ["#283542", "#3E4A59"],
     badges: ["AI-assisted"],
-    liveDemo: "https://davebuilds.vercel.app/",
+    liveDemo: "https://www.davebuilds.design",
     dateCompleted: "June 2026",
     readingTime: "6 min read",
     storyUrl: "davebuilds-portfolio.html"
@@ -102,7 +102,7 @@ const PROJECTS = [
     name: "Phunmix Delight",
     description: "A promotional site for my sister's cocktail, mocktail and finger-food business in Lagos, built with AI-assisted development.",
     role: "Wrote the brief and prompts, gathered her logo, photos and contact details, reviewed and iterated on the output.",
-    stack: ["React", "Vite", "React Three Fiber"],
+    stack: ["React", "Vite", "React Three Fiber", "liquid-glass-js"],
     badges: ["Live", "Family business site", "AI-assisted"],
     liveDemo: "https://phunmix-delight.vercel.app/",
     github: "https://github.com/Hennit-Dave/phunmix-delight",
