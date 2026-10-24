@@ -11,7 +11,7 @@ const LEGACY_STORIES = [
     stack: ["HTML", "CSS", "JavaScript"],
     cover: ["#283542", "#3E4A59"],
     badges: ["AI-assisted"],
-    liveDemo: "https://davebuilds.vercel.app/",
+    liveDemo: "https://www.davebuilds.design",
     dateCompleted: "June 2026",
     readingTime: "6 min read",
     storyUrl: "davebuilds-portfolio.html"
