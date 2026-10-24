@@ -146,12 +146,24 @@
       <section class="story-section" id="result">
         <h2>Result</h2>
         <p>I kept screenshots of each path: every status in one table, backoff delays growing until a job goes dead, the dead-letter page, a job stuck after I killed the worker and then recovered, the same <code>orderId</code> posted twice returning the same job, and the worker holding at 3 of 3 jobs in flight, including real Mailtrap rate-limit failures mid-batch. These are screenshots from my local runs, not a fresh test run.</p>
-        <!-- MISSING IMAGE: assets/backoff-to-dead.png not found. Caption to use when added: "A single job failing repeatedly, with each retry's scheduled delay growing before it is marked dead" -->
-        <!-- MISSING IMAGE: assets/recovered.png not found. Caption to use when added: "The startup sweep resetting a stuck job to pending, and the worker reclaiming and completing it" -->
+        <figure class="project-figure" style="margin-block: var(--space-lg);">
+          <a href="assets/backoff-to-dead.png" aria-label="View full screenshot: Terminal log of one job failing five times, with each retry scheduled further out, until it is marked dead">
+            <img src="assets/backoff-to-dead.png" width="2026" height="866"
+              alt="Terminal log of one job failing five times, with each retry scheduled further out, until it is marked dead" loading="lazy" decoding="async">
+          </a>
+          <figcaption>A single job failing repeatedly, with each retry's scheduled delay growing before it is marked dead</figcaption>
+        </figure>
+        <figure class="project-figure" style="margin-block: var(--space-lg);">
+          <a href="assets/recovered.png" aria-label="View full screenshot: Terminal log of the worker starting, sweeping stuck jobs back to pending, then claiming them and marking one succeeded">
+            <img src="assets/recovered.png" width="1934" height="782"
+              alt="Terminal log of the worker starting, sweeping stuck jobs back to pending, then claiming them and marking one succeeded" loading="lazy" decoding="async">
+          </a>
+          <figcaption>The startup sweep resetting a stuck job to pending, and the worker reclaiming and completing it</figcaption>
+        </figure>
       </section>
       <section class="story-section" id="differently">
         <h2>What I'd do differently</h2>
-        <p>The email is sent before <code>sentAt</code> is written. If the worker dies in that gap, the job is swept back to pending and the email can go out twice. The <code>sentAt</code> guard stops duplicates after it's recorded, but it can't close that window. So delivery is at-least-once, not exactly-once.</p>
+        <p>The email is sent before <code>sentAt</code> is written. If the worker dies in that gap, the job is swept back to pending and the email can go out twice. The <code>sentAt</code> guard stops duplicates after it's recorded, but it can't close that window. So delivery is at-least-once, not exactly-once. With more time, I'd look for an email provider whose API supports idempotency keys and use the <code>orderId</code> as the key, so a retried send isn't delivered twice.</p>
         <p>A 50-job burst test and a two-worker race screenshot are still pending. I'd also deploy it and swap the sandbox for a real provider, which would show how it behaves outside localhost.</p>
       </section>
       <a class="inline-link" href="index.html#projects"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg> Back to selected work</a>
