@@ -1,6 +1,12 @@
 // The story index includes only entries with a real case-study route.
 /* exported renderStoryCards */
 function renderStoryCards() {
+  const progress = PROJECTS.filter(p => p.inProgress);
+  // Entries with no story yet sit below the grid; h3 keeps heading order under the h2 cards.
+  const progressBlock = progress.length ? `<div class="work-in-progress">
+    <h2 class="about-subheading">In progress</h2>
+    <div class="progress-grid">${progress.map(p => `<article class="progress-card"><h3>${escapeMarkup(p.name)}</h3><span class="status-badge">In progress</span></article>`).join("")}</div>
+  </div>` : "";
   return PROJECTS.filter(p => p.storyUrl).map(p => {
     const image = p.images?.[p.storyImageIndex ?? 0];
     const badges = p.storyBadges ?? p.badges;
@@ -19,7 +25,7 @@ function renderStoryCards() {
         <a class="story-card-cta" href="${escapeMarkup(p.storyUrl)}">Read story ${heroicon("arrow-right", "story-arrow")}</a>
       </div>
     </article>`;
-  }).join("");
+  }).join("") + progressBlock;
 }
 
 if (typeof document !== "undefined") {
