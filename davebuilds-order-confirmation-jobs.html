@@ -166,7 +166,7 @@
         <p>The email is sent before <code>sentAt</code> is written. If the worker dies in that gap, the job is swept back to pending and the email can go out twice. The <code>sentAt</code> guard stops duplicates after it's recorded, but it can't close that window. So delivery is at-least-once, not exactly-once. With more time, I'd look for an email provider whose API supports idempotency keys and use the <code>orderId</code> as the key, so a retried send isn't delivered twice.</p>
         <p>A 50-job burst test and a two-worker race screenshot are still pending. I'd also deploy it and swap the sandbox for a real provider, which would show how it behaves outside localhost.</p>
       </section>
-      <a class="inline-link" href="index.html#projects"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg> Back to selected work</a>
+      <a class="inline-link" href="davebuilds.html"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg> Back to DaveBuilds</a>
     </article>
   </div>
 </main>

@@ -54,6 +54,73 @@ const LEGACY_STORIES = [
 
 const PROJECTS = [
   {
+    slug: "matinee",
+    featured: true,
+    name: "Matinee",
+    description: "A cinema ticket-booking app built to survive opening night: thousands of people trying to grab the same seats in the same minute without ever selling one twice.",
+    role: "Did the research and set the design and requirements, then used AI to build the React Native app, Node/Express backend and deployment; reviewed and tested the output.",
+    note: "Payments run in Stripe test mode (the real flow, no real money). Identity uses an anonymous per-device key rather than cross-device accounts.",
+    stack: ["React Native", "Expo", "Node.js", "Express", "TypeScript", "PostgreSQL (Neon)", "Redis (Railway)", "BullMQ", "Stripe"],
+    badges: ["Live API", "Android build", "AI-assisted"],
+    links: [
+      { label: "Android build", url: "https://expo.dev/accounts/hennit_dave/projects/matinee/builds/ef7c7345-80bd-43cf-a9bf-1d5f534817e7" },
+      { label: "App code", url: "https://github.com/Hennit-Dave/matinee-mobile" },
+      { label: "Backend code", url: "https://github.com/Hennit-Dave/matinee-server" },
+      { label: "Figma", url: "https://figma.com/design/76VKO0l9gGt5YMNYtH8yvM" }
+    ],
+    images: [{
+      src: "assets/projects/matinee-home-360.jpg",
+      srcset: "assets/projects/matinee-home-360.jpg 360w, assets/projects/matinee-home-720.jpg 720w",
+      width: 720, height: 1600,
+      alt: "Matinee mobile home screen showing a featured film, See showtimes button, Now playing posters and floating bottom navigation",
+      caption: "Home screen",
+      portrait: true
+    }, {
+      src: "assets/projects/matinee-tickets-360.jpg",
+      srcset: "assets/projects/matinee-tickets-360.jpg 360w, assets/projects/matinee-tickets-720.jpg 720w",
+      width: 720, height: 1600,
+      alt: "Matinee Tickets screen listing upcoming bookings with Ready and Confirming status badges",
+      caption: "Tickets: Ready and Confirming states",
+      portrait: true
+    }],
+    storyUrl: "davebuilds-matinee.html",
+    storyTeaser: "Designing a 19-component Figma token system and a Redis, Postgres and BullMQ booking backend load-tested to 500 concurrent users with zero double bookings.",
+    storyImageIndex: 0,
+    storyBadges: ["Live API", "Android build", "AI-assisted"],
+    storyStack: ["React Native", "Expo", "Express", "PostgreSQL", "Redis", "BullMQ", "Stripe"],
+    readingTime: "6 min read"
+  },
+  {
+    slug: "rota",
+    featured: true,
+    name: "Rota",
+    description: "A shift-scheduling mobile app for small teams like cafés, clinics and shops, with role-based permissions, shift swaps, offline schedules and server-prorated per-seat billing.",
+    role: "Designed in Figma and built end to end in about four weeks as my bootcamp graduation project, directing AI coding agents from one shared rules file and reviewing every slice.",
+    note: "Stripe integration runs in test mode only; live-payment eligibility has not been verified. Runs live on Northflank with an Android release build.",
+    stack: ["React Native", "Expo", "TypeScript", "TanStack Query", "Node.js", "Express", "Prisma", "PostgreSQL (Neon)", "Valkey", "BullMQ", "Stripe"],
+    badges: ["Live API", "Android build", "AI-assisted"],
+    links: [
+      { label: "Android build", url: "https://expo.dev/accounts/hennitdave/projects/rota/builds/a7d7a16c-6699-493a-b139-c7ce640d1c9f" },
+      { label: "GitHub", url: "https://github.com/Hennit-Dave/rota" },
+      { label: "Demo video", url: "https://lnkd.in/p/dn2k73bD" }
+    ],
+    images: [{
+      src: "assets/projects/rota-team-360.jpg",
+      srcset: "assets/projects/rota-team-360.jpg 360w, assets/projects/rota-team-720.jpg 720w",
+      width: 720, height: 1600,
+      alt: "Rota mobile app Team screen for Dave's Cafe listing three active members with Owner and Staff roles",
+      caption: "Team roster showing Owner and Staff roles",
+      portrait: true
+    }],
+    storyUrl: "davebuilds-rota.html",
+    storyTeaser: "Server-calculated proration, Postgres-first background jobs, two Neon database shards with read-your-own-writes, and 200-user load testing on free infrastructure.",
+    storyImageIndex: 0,
+    storyBadges: ["Live API", "Android build", "AI-assisted"],
+    storyStack: ["React Native", "Expo", "Express", "Prisma", "PostgreSQL", "Valkey", "BullMQ", "Stripe"],
+    dateCompleted: "Nov 10, 2026",
+    readingTime: "6 min read"
+  },
+  {
     slug: "freelance-marketplace-api",
     featured: true,
     name: "Freelance Marketplace API",
@@ -75,7 +142,7 @@ const PROJECTS = [
   },
   {
     slug: "order-confirmation-jobs",
-    featured: true,
+    featured: false,
     name: "Order Confirmation Jobs",
     description: "A background job system that sends order confirmation emails, with retries, a dead-letter page and stuck-job recovery. Postgres is the queue.",
     role: "Designed the job flow and directed an AI agent to build it.",
@@ -98,7 +165,7 @@ const PROJECTS = [
   },
   {
     slug: "phunmix-delight",
-    featured: true,
+    featured: false,
     name: "Phunmix Delight",
     description: "A promotional site for my sister's cocktail, mocktail and finger-food business in Lagos, built with AI-assisted development.",
     role: "Wrote the brief and prompts, gathered her logo, photos and contact details, reviewed and iterated on the output.",
@@ -127,7 +194,5 @@ const PROJECTS = [
     storyStack: ["React", "Vite", "React Three Fiber", "liquid-glass-js"],
     readingTime: "3 min read"
   },
-  { slug: "rota", name: "Rota", featured: true, inProgress: true, badges: ["In progress"] },
-  { slug: "matinee", name: "Matinee", featured: true, inProgress: true, badges: ["In progress"] },
   ...LEGACY_STORIES
 ];

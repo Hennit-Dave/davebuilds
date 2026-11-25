@@ -28,7 +28,7 @@ for (const name of files) {
       .replace("<!-- PROJECT_CARDS -->", rendering.PROJECTS.filter(p => p.featured && !p.inProgress).map(rendering.renderProjectCard).join(""))
       .replace("<!-- PROGRESS_CARDS -->", rendering.PROJECTS.filter(p => p.featured && p.inProgress).map(rendering.renderProjectCard).join(""))
       .replace("<!-- STORY_CARDS -->", rendering.renderStoryCards())
-      .replace("<!-- API_SCREENSHOT -->", rendering.renderProjectImage(rendering.PROJECTS[0].images[0], "(max-width: 848px) calc(100vw - 48px), 800px"));
+      .replace("<!-- API_SCREENSHOT -->", rendering.renderProjectImage(rendering.PROJECTS.find(p => p.slug === "freelance-marketplace-api").images[0], "(max-width: 848px) calc(100vw - 48px), 800px"));
     // Render from the same config for visitors with JavaScript disabled.
     source = source.replace(/(<p\b[^>]*\bdata-availability[^>]*>)[\s\S]*?(<\/p>)/g,
       (_, open, close) => `${open}${escapeHtml(site.availability)}${close}`);

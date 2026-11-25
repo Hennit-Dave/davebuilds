@@ -31,16 +31,22 @@ function renderProjectCard(project) {
   if (p.inProgress) {
     return `<article class="progress-card"><h4>${escapeMarkup(p.name)}</h4><span class="status-badge">In progress</span></article>`;
   }
-  const links = [
-    p.liveDemo && `<a href="${escapeMarkup(p.liveDemo)}">Live site ${heroicon("arrow-up-right")}</a>`,
-    p.github && `<a href="${escapeMarkup(p.github)}">GitHub ${heroicon("arrow-up-right")}</a>`
-  ].filter(Boolean).join("");
+  const linkItems = p.links
+    ? p.links.map(link => `<a href="${escapeMarkup(link.url)}">${escapeMarkup(link.label)} ${heroicon("arrow-up-right")}</a>`)
+    : [
+      p.liveDemo && `<a href="${escapeMarkup(p.liveDemo)}">Live site ${heroicon("arrow-up-right")}</a>`,
+      p.github && `<a href="${escapeMarkup(p.github)}">GitHub ${heroicon("arrow-up-right")}</a>`
+    ];
+  const links = linkItems.filter(Boolean).join("");
+  const isPaired = p.images.length > 1;
+  const isPortraitPair = isPaired && p.images.every(image => image.portrait);
+  const mediaClass = `project-media${isPaired ? " paired" : ""}${isPortraitPair ? " portrait-pair" : ""}`;
   return `<article class="project-card" aria-labelledby="project-${p.slug}">
     <div class="window-chrome">
       <div class="window-chrome-dots" aria-hidden="true"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
       <span class="window-title">${escapeMarkup(p.slug)}.app</span>
     </div>
-    <div class="project-media${p.images.length > 1 ? " paired" : ""}">${p.images.map(image => renderProjectImage(image, p.images.length > 1 ? "(max-width: 600px) 40vw, 190px" : undefined)).join("")}</div>
+    <div class="${mediaClass}">${p.images.map(image => renderProjectImage(image, isPaired ? "(max-width: 600px) 40vw, 190px" : image.portrait ? "(max-width: 600px) 55vw, 180px" : undefined)).join("")}</div>
     <div class="project-body">
       <div class="project-status">${p.badges.map(badge => `<span class="status-badge">${escapeMarkup(badge)}</span>`).join("")}</div>
       <h3 class="project-title" id="project-${p.slug}">${escapeMarkup(p.name)}</h3>

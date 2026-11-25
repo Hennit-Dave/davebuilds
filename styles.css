@@ -840,6 +840,16 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .project-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); }
 .project-figure figcaption { margin-top: var(--space-sm); color: var(--portfolio-color-on-surface-variant); font-size: 0.78rem; line-height: 1.5; }
 .project-media.paired { display: grid; grid-template-columns: 1fr 1.25fr; align-items: center; gap: var(--space-sm); }
+.project-media.paired.portrait-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.project-media:not(.paired) .project-figure.portrait a,
+.story-card > .project-figure.portrait a { max-width: 170px; margin-inline: auto; }
+.project-media:not(.paired) .project-figure.portrait figcaption,
+.story-card > .project-figure.portrait figcaption { text-align: center; }
+.project-figure.portrait img { border: 1px solid var(--portfolio-color-outline-variant); }
+.case-study-image.portrait-hero { max-width: 560px; }
+.case-study-image.portrait-hero.single { max-width: 280px; }
+.case-study-image.portrait-hero .project-media { padding: 0; border-bottom: 0; }
+.case-study-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: var(--space-lg); margin-block: var(--space-lg); align-items: start; }
 .project-role, .project-note { color: var(--portfolio-color-on-surface-variant); font-size: 0.9rem; margin-bottom: var(--space-md); }
 .project-role strong { color: var(--portfolio-color-on-surface); font-weight: 600; }
 .project-note { border-left: 2px solid var(--portfolio-color-outline); padding-left: var(--space-sm); }
