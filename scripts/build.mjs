@@ -9,7 +9,7 @@ const site = runInNewContext(`${await readFile(join(root, "site.js"), "utf8")}; 
 const rendering = runInNewContext(`${await readFile(join(root, "data.js"), "utf8")};
   ${await readFile(join(root, "project-card.js"), "utf8")};
   ${await readFile(join(root, "davebuilds.js"), "utf8")};
-  ({ PROJECTS, renderProjectCard, renderStoryCards, renderProjectImage })`);
+  ({ PROJECTS, renderProjectCard, renderStoryCards, renderProjectImage, renderSeatRush })`);
 const escapeHtml = value => value.replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[char]);
@@ -26,6 +26,7 @@ for (const name of files) {
     source = source.replace(/(<span id="year">)[^<]*(<\/span>)/g, `$1${new Date().getFullYear()}$2`);
     source = source
       .replace("<!-- PROJECT_CARDS -->", rendering.PROJECTS.filter(p => p.featured).map(rendering.renderProjectCard).join(""))
+      .replace("<!-- SEAT_RUSH -->", rendering.renderSeatRush())
       .replace("<!-- STORY_CARDS -->", rendering.renderStoryCards())
       .replace("<!-- API_SCREENSHOT -->", rendering.renderProjectImage(rendering.PROJECTS.find(p => p.slug === "freelance-marketplace-api").images[0], "(max-width: 848px) calc(100vw - 48px), 800px"));
     // Render from the same config for visitors with JavaScript disabled.

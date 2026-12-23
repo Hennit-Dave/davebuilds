@@ -7,7 +7,7 @@ const shared = Object.fromEntries([
 ].map(name => [name, "readonly"]));
 
 export default [
-  { ignores: ["dist/**", "node_modules/**", ".claude/**", "docs/evidence/**"] },
+  { ignores: ["dist/**", "assets/vendor/**", "node_modules/**", ".claude/**", "docs/evidence/**"] },
   {
     files: ["*.js", "*.html"],
     ignores: ["convert-tokens-to-css.js"],

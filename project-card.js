@@ -1,5 +1,5 @@
 // Pure rendering functions shared by the browser and static build.
-/* exported renderProjectCard, renderProjectImage, escapeMarkup, heroicon */
+/* exported renderProjectCard, renderSeatRush, renderProjectImage, escapeMarkup, heroicon */
 function escapeMarkup(value) {
   return String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -100,4 +100,18 @@ function renderProjectCard(p) {
     </div>
     <div class="project-stage${images.length > 1 ? " project-screens" : ""}">${shots}${p.demo ? DEMOS[p.demo]() : ""}</div>
   </article>`;
+}
+
+// The Matinee load test: flat seats and final numbers, upgraded to 3D by seat-rush.js.
+function renderSeatRush() {
+  return `<div class="seat-stage" role="img" aria-label="Fifty cinema seats. 500 virtual users rush them at once: 50 bookings, zero double bookings.">
+      <div class="seat-grid" aria-hidden="true"></div>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <div class="seat-counts">
+      <p><span class="text-headline-large" data-seat="asked">500</span><span class="quiet text-body-medium">virtual users</span></p>
+      <p><span class="text-headline-large seat-booked" data-seat="booked">50</span><span class="quiet text-body-medium">bookings</span></p>
+      <p><span class="text-headline-large">0</span><span class="quiet text-body-medium">double bookings</span></p>
+      <div class="seat-run"><button class="btn btn-ghost" type="button" hidden>Run it</button></div>
+    </div>`;
 }
