@@ -39,7 +39,8 @@ await cp(join(root, "assets"), join(output, "assets"), {
   recursive: true,
   // Retain old identity screenshots in source history, but do not publish them.
   filter: source => !source.endsWith(".DS_Store") &&
-    !source.startsWith(join(root, "assets", "portfolio"))
+    !source.startsWith(join(root, "assets", "portfolio")) &&
+    !source.startsWith(join(root, "assets", "v2-handoff"))
 });
 console.log(`Built ${files.filter(name => name.endsWith(".html")).length} HTML pages and ${files.filter(name => !name.endsWith(".html")).length} CSS/JS files into dist/.`);
 console.log("Copied publishable assets; excluded original portfolio screenshots containing outdated identity/copy.");

@@ -15,40 +15,6 @@ const LEGACY_STORIES = [
     dateCompleted: "June 2026",
     readingTime: "6 min read",
     storyUrl: "davebuilds-portfolio.html"
-  },
-  {
-    slug: "taskflow",
-    featured: false,
-    badges: ["AI-assisted"],
-    name: "TaskFlow",
-    description: "A full-stack task management app with list and calendar views, subtasks, priorities, and an activity feed — built end to end on a real REST API.",
-    storyTeaser: "The real stack behind a full-stack build — Express, SQLite, and JWT auth — plus the future features already scaffolded in the codebase and waiting to be wired up.",
-    stack: ["Node.js", "Express", "SQLite", "JWT"],
-    cover: ["#0E7490", "#155E75"],
-    thumbnail: "assets/taskflow/dashboard-1000.webp",
-    thumbnailWidth: 1000, thumbnailHeight: 573,
-    thumbnailAlt: "TaskFlow dashboard with task stats, analytics and a new task form",
-    liveDemo: "https://taskflow-fqay.onrender.com/html/index.html",
-    github: "https://github.com/Hennit-Dave/TaskFlow",
-    dateCompleted: "July 4, 2026",
-    readingTime: "8 min read",
-    storyUrl: "davebuilds-taskflow.html"
-  },
-  {
-    slug: "lumiere",
-    featured: false,
-    name: "Lumière",
-    description: "A luxury beauty and jewelry brand concept — a fully designed landing page built visually in Framer, no code involved.",
-    storyTeaser: "A freestyle exploration in pure visual design — the brand, the palette, the type pairing, and an honest look at what's still unfinished.",
-    stack: ["Framer"],
-    cover: ["#C0617A", "#2A1A1E"],
-    thumbnail: "assets/lumiere/hero-1000.webp",
-    thumbnailWidth: 1000, thumbnailHeight: 479,
-    thumbnailAlt: "Lumière landing page with a Beauty Crafted for You headline and lifestyle photo",
-    liveDemo: "https://happier-shortbread-762754.framer.app/",
-    dateCompleted: "July 15, 2026",
-    readingTime: "6 min read",
-    storyUrl: "davebuilds-lumiere.html"
   }
 ];
 

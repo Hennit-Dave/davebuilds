@@ -1,4 +1,16 @@
 {
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/davebuilds-taskflow.html",
+      "destination": "/davebuilds.html",
+      "permanent": true
+    },
+    {
+      "source": "/davebuilds-lumiere.html",
+      "destination": "/davebuilds.html",
+      "permanent": true
+    }
+  ]
 }

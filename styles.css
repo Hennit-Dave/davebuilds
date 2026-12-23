@@ -72,10 +72,10 @@
   --radius-pill: 999px;
 
   /* Shadows (dark-surface tuned — subtle, layered) */
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.24);
-  --shadow-md: 0 1px 2px rgba(0,0,0,0.22), 0 4px 10px rgba(0,0,0,0.22);
-  --shadow-lg: 0 2px 4px rgba(0,0,0,0.22), 0 10px 20px rgba(0,0,0,0.24), 0 24px 40px rgba(0,0,0,0.20);
-  --shadow-glow: 0 0 0 3px rgba(76,141,255,0.22);
+  --shadow-sm: 0 1px 2px color-mix(in srgb, var(--portfolio-color-shadow) 24%, transparent);
+  --shadow-md: 0 1px 2px color-mix(in srgb, var(--portfolio-color-shadow) 22%, transparent), 0 4px 10px color-mix(in srgb, var(--portfolio-color-shadow) 22%, transparent);
+  --shadow-lg: 0 2px 4px color-mix(in srgb, var(--portfolio-color-shadow) 22%, transparent), 0 10px 20px color-mix(in srgb, var(--portfolio-color-shadow) 24%, transparent), 0 24px 40px color-mix(in srgb, var(--portfolio-color-shadow) 20%, transparent);
+  --shadow-glow: 0 0 0 3px color-mix(in srgb, var(--portfolio-color-primary) 22%, transparent);
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -83,7 +83,10 @@
   --dur-base: 200ms;
   --dur-slow: 500ms;
 
-  --container-max: 1200px;
+  --container-max: 1280px;
+
+  /* Small links: primary in dark; the light theme swaps in a darker token for 4.5:1. */
+  --link: var(--portfolio-color-primary);
 
   /* Glass surface (nav already used blur inline; this makes it reusable) */
   --glass-bg: color-mix(in srgb, var(--portfolio-color-surface-container) 55%, transparent);
@@ -91,10 +94,11 @@
 }
 
 [data-theme="light"] {
-  --shadow-sm: 0 1px 2px rgba(15,17,21,0.06);
-  --shadow-md: 0 1px 2px rgba(15,17,21,0.05), 0 4px 10px rgba(15,17,21,0.06);
-  --shadow-lg: 0 2px 4px rgba(15,17,21,0.05), 0 10px 20px rgba(15,17,21,0.07), 0 24px 40px rgba(15,17,21,0.06);
-  --shadow-glow: 0 0 0 3px rgba(47,111,224,0.16);
+  --link: var(--portfolio-color-on-primary-container);
+  --shadow-sm: 0 1px 2px color-mix(in srgb, var(--portfolio-color-shadow) 6%, transparent);
+  --shadow-md: 0 1px 2px color-mix(in srgb, var(--portfolio-color-shadow) 5%, transparent), 0 4px 10px color-mix(in srgb, var(--portfolio-color-shadow) 6%, transparent);
+  --shadow-lg: 0 2px 4px color-mix(in srgb, var(--portfolio-color-shadow) 5%, transparent), 0 10px 20px color-mix(in srgb, var(--portfolio-color-shadow) 7%, transparent), 0 24px 40px color-mix(in srgb, var(--portfolio-color-shadow) 6%, transparent);
+  --shadow-glow: 0 0 0 3px color-mix(in srgb, var(--portfolio-color-primary) 16%, transparent);
 }
 
 .glass {
@@ -126,16 +130,18 @@
    ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+/* The page itself is the hairline frame; the root carries the surface to the window edges. */
+html { background: var(--portfolio-color-surface); transition: background-color var(--dur-base) ease; }
 body {
-  margin: 0;
-  background: var(--portfolio-color-surface);
+  max-width: var(--container-max); min-height: 100dvh; margin: 0 auto;
+  border-inline: 1px solid var(--portfolio-color-outline-variant);
   color: var(--portfolio-color-on-surface);
   font-family: var(--portfolio-font-family-sans);
   font-size: var(--portfolio-typography-body-large-font-size);
   line-height: var(--portfolio-typography-body-large-line-height);
   letter-spacing: var(--portfolio-typography-body-large-letter-spacing);
   -webkit-font-smoothing: antialiased;
-  transition: background-color var(--dur-base) ease, color var(--dur-base) ease;
+  transition: color var(--dur-base) ease;
 }
 h1, h2, h3, p, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
@@ -195,8 +201,9 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 300;
   background: var(--portfolio-color-primary);
   transform-origin: 0 50%; transform: scaleX(0);
-  animation: progress linear both;
-  animation-timeline: scroll(root block);
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { animation: progress linear both; animation-timeline: scroll(root block); }
 }
 @keyframes progress { to { transform: scaleX(1); } }
 
@@ -219,25 +226,22 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
    Nav
    ========================================================================== */
 .nav {
-  position: fixed; inset: 0 0 auto 0; z-index: 100;
-  background: color-mix(in srgb, var(--portfolio-color-surface) 72%, transparent);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  position: relative; z-index: 100;
   border-bottom: 1px solid var(--portfolio-color-outline-variant);
 }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.nav-logo { display: flex; align-items: center; gap: var(--space-sm); font-family: var(--portfolio-font-family-mono); font-size: 0.95rem; }
-.nav-links { display: flex; gap: var(--space-md); }
+.nav-inner { display: flex; align-items: center; gap: var(--space-lg); padding-block: 12px; }
+.nav-logo {
+  display: inline-flex; align-items: center; min-height: 44px; margin-right: auto;
+  font-size: var(--portfolio-typography-title-medium-font-size); line-height: var(--portfolio-typography-title-medium-line-height); letter-spacing: var(--portfolio-typography-title-medium-letter-spacing);
+  font-family: var(--portfolio-font-family-mono); font-weight: var(--portfolio-font-weight-regular);
+}
+.nav-links { display: flex; gap: var(--space-lg); }
 .nav-link {
-  position: relative; padding: 8px 4px; font-weight: 500; font-size: 0.92rem;
+  font-size: var(--portfolio-typography-title-medium-font-size); line-height: var(--portfolio-typography-title-medium-line-height); letter-spacing: var(--portfolio-typography-title-medium-letter-spacing); font-weight: var(--portfolio-typography-title-medium-font-weight); font-family: var(--portfolio-typography-title-medium-font-family);
   color: var(--portfolio-color-on-surface-variant);
   transition: color var(--dur-fast) ease;
 }
-.nav-link:hover { color: var(--portfolio-color-on-surface); }
-.nav-link.active { color: var(--portfolio-color-on-surface); }
-.nav-link.active::after {
-  content: ""; position: absolute; left: 4px; right: 4px; bottom: 0;
-  height: 2px; background: var(--portfolio-color-primary); border-radius: 2px;
-}
+.nav-link:hover, .nav-link.active { color: var(--portfolio-color-on-surface); }
 .nav-actions { display: flex; align-items: center; gap: var(--space-sm); }
 
 .icon-btn {
@@ -257,10 +261,11 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 
 .mobile-menu {
   display: none; flex-direction: column;
+  position: absolute; inset: 100% 0 auto;
   background: var(--portfolio-color-surface);
   border-bottom: 1px solid var(--portfolio-color-outline-variant);
 }
-.mobile-menu a { padding: 14px var(--space-lg); border-top: 1px solid var(--portfolio-color-outline-variant); font-weight: 500; }
+.mobile-menu a { padding: 14px var(--space-lg); border-top: 1px solid var(--portfolio-color-outline-variant); font-size: var(--portfolio-typography-title-medium-font-size); line-height: var(--portfolio-typography-title-medium-line-height); letter-spacing: var(--portfolio-typography-title-medium-letter-spacing); font-weight: var(--portfolio-typography-title-medium-font-weight); font-family: var(--portfolio-typography-title-medium-font-family); }
 .mobile-menu.open:not([hidden]) { display: flex; }
 .mobile-menu[hidden] { display: none; }
 @media (min-width: 761px) { .mobile-menu.open { display: none; } }
@@ -294,7 +299,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
    ========================================================================== */
 .hero {
   position: relative; min-height: 100vh; display: flex; align-items: center;
-  overflow: clip; padding-top: 64px;
+  overflow: clip; padding-top: var(--space-2xl);
 }
 .hero-bg { position: absolute; inset: 0; z-index: 0; }
 .dot-grid {
@@ -309,7 +314,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   width: min(56vw, 780px); height: auto; opacity: 0.55;
 }
 .node-lines line { stroke-dasharray: 4 5; }
-.node-dots circle { filter: drop-shadow(0 0 6px rgba(76,141,255,0.5)); }
+.node-dots circle { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--portfolio-color-primary) 50%, transparent)); }
 
 .hero-content { position: relative; z-index: 1; max-width: 760px; }
 .hero-avatar {
@@ -541,7 +546,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
    ========================================================================== */
 .page-intro {
   position: relative; overflow: clip;
-  padding-block: 140px var(--space-4xl);
+  padding-block: var(--space-4xl);
   border-bottom: 1px solid var(--portfolio-color-outline-variant);
 }
 .page-intro-content { position: relative; z-index: 1; max-width: 760px; }
@@ -616,7 +621,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
    Story article page (davebuilds-<slug>.html)
    ========================================================================== */
 .story-header {
-  padding-block: 140px var(--space-2xl);
+  padding-block: var(--space-4xl) var(--space-2xl);
   max-width: 800px;
 }
 .story-title {
@@ -663,7 +668,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   padding-bottom: var(--space-4xl);
 }
 
-.story-toc { position: sticky; top: 96px; align-self: start; }
+.story-toc { position: sticky; top: var(--space-lg); align-self: start; }
 .toc-label {
   font-family: var(--portfolio-font-family-mono); font-size: 0.72rem;
   letter-spacing: 0.04em; text-transform: uppercase;
@@ -694,7 +699,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .story-toc.open .toc-toggle svg { transform: rotate(180deg); }
 
 .story-content { max-width: 70ch; }
-.story-section { margin-bottom: var(--space-3xl); scroll-margin-top: 96px; }
+.story-section { margin-bottom: var(--space-3xl); scroll-margin-top: var(--anchor-offset); }
 .story-section h2 {
   font-family: var(--portfolio-font-family-mono);
   font-size: var(--portfolio-typography-headline-small-font-size);
@@ -802,20 +807,19 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 /* ==========================================================================
    Footer
    ========================================================================== */
-.footer { padding-block: var(--space-xl); border-top: 1px solid var(--portfolio-color-outline-variant); }
-.footer-inner { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: var(--space-lg); }
-.footer-name { font-family: var(--portfolio-font-family-mono); font-size: 1rem; color: var(--portfolio-color-on-surface); margin-bottom: 2px; }
-.footer-legal { font-size: 0.82rem; color: var(--portfolio-color-on-surface-variant); margin-bottom: 6px; }
-.footer-tagline { font-size: 0.82rem; color: var(--portfolio-color-on-surface-variant); }
-.footer-meta { text-align: right; }
-.footer-meta p { color: var(--portfolio-color-on-surface-variant); font-size: 0.85rem; margin-bottom: 6px; }
-.footer-top { font-size: 0.85rem; color: var(--portfolio-color-on-surface-variant); transition: color var(--dur-fast) ease; }
-.footer-top:hover { color: var(--portfolio-color-on-surface); }
-
-@media (max-width: 500px) {
-  .footer-inner { flex-direction: column; align-items: center; text-align: center; }
-  .footer-meta { text-align: center; }
+.footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: var(--space-sm) var(--space-xl); padding: var(--space-lg);
+  border-top: 1px solid var(--portfolio-color-outline-variant);
+  color: var(--portfolio-color-on-surface-variant);
+  font-size: var(--portfolio-typography-body-medium-font-size); line-height: var(--portfolio-typography-body-medium-line-height); letter-spacing: var(--portfolio-typography-body-medium-letter-spacing); font-weight: var(--portfolio-typography-body-medium-font-weight); font-family: var(--portfolio-typography-body-medium-font-family);
 }
+.footer-top {
+  min-height: 44px; padding: 0; font: inherit; letter-spacing: inherit; color: inherit;
+  text-decoration: underline; text-underline-offset: 4px;
+  transition: color var(--dur-fast) ease;
+}
+.footer-top:hover { color: var(--portfolio-color-on-surface); }
 
 @media (max-width: 600px) {
   .hero-actions { flex-direction: column; align-items: stretch; }
@@ -871,9 +875,9 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .todo-note { border-left: 2px solid var(--portfolio-color-outline); padding: var(--space-md); background: var(--portfolio-color-surface-container); }
 
 /* Shared accessibility and narrow-screen safeguards. */
-:root { --anchor-offset: 88px; }
+:root { --anchor-offset: var(--space-lg); }
 section[id], main[id], h1[id], h2[id], h3[id], h4[id] { scroll-margin-top: var(--anchor-offset); }
-.mobile-menu { max-height: calc(100dvh - 64px); overflow-y: auto; }
+.mobile-menu { max-height: calc(100dvh - 69px); overflow-y: auto; }
 .nav-links a, .mobile-menu a, .icon-btn { min-height: 44px; }
 .icon-btn { min-width: 44px; }
 .nav-link { display: inline-flex; align-items: center; }
@@ -887,7 +891,6 @@ section[id], main[id], h1[id], h2[id], h3[id], h4[id] { scroll-margin-top: var(-
 main:focus { outline: none; }
 .hero { padding-bottom: 96px; min-height: 100svh; }
 @media (max-width: 600px) {
-  .hero { padding-top: 112px; }
   .contact-email { padding-inline: 12px; max-width: 100%; font-size: clamp(0.95rem, 4.7vw, 1.1rem); }
   .contact-email svg { flex-shrink: 0; }
   .progress-card { padding: var(--space-md); }
@@ -901,5 +904,5 @@ main:focus { outline: none; }
 /* Existing light-theme text-on-container tokens keep small links above 4.5:1. */
 [data-theme="light"] .project-links a,
 [data-theme="light"] .inline-link,
-[data-theme="light"] .story-card-cta { color: var(--portfolio-color-on-primary-container); }
+[data-theme="light"] .story-card-cta { color: var(--link); }
 [data-theme="light"] .story-link { color: var(--portfolio-color-on-tertiary-container); }
