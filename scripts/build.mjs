@@ -25,8 +25,7 @@ for (const name of files) {
   if (name.endsWith(".html")) {
     source = source.replace(/(<span id="year">)[^<]*(<\/span>)/g, `$1${new Date().getFullYear()}$2`);
     source = source
-      .replace("<!-- PROJECT_CARDS -->", rendering.PROJECTS.filter(p => p.featured && !p.inProgress).map(rendering.renderProjectCard).join(""))
-      .replace("<!-- PROGRESS_CARDS -->", rendering.PROJECTS.filter(p => p.featured && p.inProgress).map(rendering.renderProjectCard).join(""))
+      .replace("<!-- PROJECT_CARDS -->", rendering.PROJECTS.filter(p => p.featured).map(rendering.renderProjectCard).join(""))
       .replace("<!-- STORY_CARDS -->", rendering.renderStoryCards())
       .replace("<!-- API_SCREENSHOT -->", rendering.renderProjectImage(rendering.PROJECTS.find(p => p.slug === "freelance-marketplace-api").images[0], "(max-width: 848px) calc(100vw - 48px), 800px"));
     // Render from the same config for visitors with JavaScript disabled.

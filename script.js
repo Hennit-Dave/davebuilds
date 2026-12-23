@@ -1,13 +1,11 @@
 // ---------------------------------------------------------------------------
-// index.html-specific behavior. Shared behavior (theme, mobile menu, footer,
-// scroll-reveal) lives in common.js. Project data lives in data.js.
+// index.html-specific behavior. Shared behavior (theme, mobile menu, footer)
+// lives in common.js. Project data lives in data.js.
 // ---------------------------------------------------------------------------
 
 function renderProjects() {
-  const grid = document.getElementById("project-grid");
-  const progress = document.getElementById("progress-grid");
-  if (grid && !grid.querySelector(".project-card")) grid.innerHTML = PROJECTS.filter(p => p.featured && !p.inProgress).map(renderProjectCard).join("");
-  if (progress && !progress.querySelector(".progress-card")) progress.innerHTML = PROJECTS.filter(p => p.featured && p.inProgress).map(renderProjectCard).join("");
+  const list = document.getElementById("project-list");
+  if (list && !list.querySelector("article")) list.innerHTML = PROJECTS.filter(p => p.featured).map(renderProjectCard).join("");
 }
 
 // ---------------------------------------------------------------------------
@@ -31,67 +29,68 @@ function initActiveNav() {
 }
 
 // ---------------------------------------------------------------------------
-// Hero scroll cue — hide after user starts scrolling
+// Project demos. Each plays through once when it comes into view, and stops for
+// good as soon as the visitor takes over. With reduced motion it rests finished.
 // ---------------------------------------------------------------------------
-function initScrollCue() {
-  const cue = document.getElementById("scroll-cue");
-  if (!cue) return;
-  const onScroll = () => {
-    cue.classList.toggle("hide", window.scrollY > 60);
-  };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  cue.addEventListener("click", () => {
-    document.getElementById("projects")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-  });
+function playOnce(el, { last, delay, threshold, show }) {
+  let step = 0, timer = 0, done = false;
+  const go = next => { step = next; show(step); };
+  const stop = () => { done = true; clearInterval(timer); };
+  const io = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting || timer || done) return;
+    io.disconnect();
+    timer = setInterval(() => {
+      go(step + 1);
+      if (step >= last) stop();
+    }, delay);
+  }, { threshold });
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    done = true;
+    go(last);
+  } else io.observe(el);
+  return { take: next => { stop(); go(typeof next === "function" ? next(step) : next); } };
 }
 
-// ---------------------------------------------------------------------------
-// Magnetic buttons — subtle pull toward cursor, skipped on touch / reduced motion
-// ---------------------------------------------------------------------------
-function initMagnetic() {
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const coarse = window.matchMedia("(pointer: coarse)").matches;
-  if (reduced || coarse) return;
-
-  document.querySelectorAll("[data-magnetic]").forEach(el => {
-    el.style.transition = "transform 250ms cubic-bezier(0.16,1,0.3,1)";
-    el.addEventListener("pointermove", e => {
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left - r.width / 2) * 0.25;
-      const y = (e.clientY - r.top - r.height / 2) * 0.35;
-      el.style.transform = `translate(${x}px, ${y}px)`;
-    });
-    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+function initRequestDemo() {
+  const demo = document.querySelector("[data-demo=request]");
+  if (!demo) return;
+  const packet = demo.querySelector(".request-packet");
+  const buttons = [...demo.querySelectorAll("button")];
+  const player = playOnce(demo, {
+    last: buttons.length - 1, delay: 1700, threshold: 0.5,
+    show: step => {
+      buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === step)));
+      packet.textContent = buttons[step].dataset.label;
+      packet.style.setProperty("--at", buttons[step].dataset.at);
+    }
   });
+  buttons.forEach((b, i) => b.addEventListener("click", () => player.take(i)));
 }
 
-// ---------------------------------------------------------------------------
-// Reactive node-graph drift — cursor-linked, gated on reduced-motion + fine pointer
-// ---------------------------------------------------------------------------
-function initReactiveGraph() {
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fine = window.matchMedia("(pointer: fine)").matches;
-  const graph = document.querySelector(".node-graph");
-  if (reduced || !fine || !graph) return;
-
-  let mx = 0, my = 0, tx = 0, ty = 0;
-  window.addEventListener("pointermove", e => {
-    mx = (e.clientX / window.innerWidth - 0.5) * 2;
-    my = (e.clientY / window.innerHeight - 0.5) * 2;
+function initSwapDemo() {
+  const demo = document.querySelector("[data-demo=swap]");
+  if (!demo) return;
+  const states = [
+    ["Published", "Request swap"],
+    ["Swap requested. Original shifts still apply.", "Approve as manager"],
+    ["Approved. Shifts swapped.", "Start over"]
+  ];
+  const status = demo.querySelector(".swap-status");
+  const button = demo.querySelector("button");
+  const player = playOnce(demo, {
+    last: states.length - 1, delay: 2000, threshold: 0.6,
+    show: step => {
+      [status.textContent, button.textContent] = states[step];
+      demo.classList.toggle("swapped", step === states.length - 1);
+    }
   });
-  (function frame() {
-    tx += (mx - tx) * 0.06;
-    ty += (my - ty) * 0.06;
-    graph.style.transform = `translateY(-50%) translate3d(${tx * 12}px, ${ty * 10}px, 0)`;
-    requestAnimationFrame(frame);
-  })();
+  button.addEventListener("click", () => player.take(step => (step + 1) % states.length));
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   renderProjects();
   initActiveNav();
-  initReveal();
-  initScrollCue();
-  initMagnetic();
-  initReactiveGraph();
+  initRequestDemo();
+  initSwapDemo();
 });

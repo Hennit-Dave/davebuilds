@@ -82,85 +82,65 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero" id="home">
-    <div class="hero-bg" aria-hidden="true">
-      <div class="gradient-blob gradient-blob-hero"></div>
-      <div class="dot-grid"></div>
-      <svg class="node-graph" viewBox="0 0 900 700" fill="none" data-depth="1">
-        <g class="node-lines" stroke="var(--portfolio-color-outline-variant)" stroke-width="1">
-          <line x1="120" y1="150" x2="420" y2="90"/>
-          <line x1="120" y1="150" x2="380" y2="360"/>
-          <line x1="420" y1="90" x2="720" y2="180"/>
-          <line x1="380" y1="360" x2="720" y2="180"/>
-          <line x1="380" y1="360" x2="620" y2="520"/>
-          <line x1="620" y1="520" x2="820" y2="420"/>
-          <line x1="720" y1="180" x2="820" y2="420"/>
-        </g>
-        <g class="node-dots">
-          <circle cx="120" cy="150" r="6" fill="var(--portfolio-color-primary)"/>
-          <circle cx="420" cy="90" r="5" fill="var(--portfolio-color-tertiary)"/>
-          <circle cx="380" cy="360" r="7" fill="var(--portfolio-color-primary)"/>
-          <circle cx="720" cy="180" r="5" fill="var(--portfolio-color-tertiary)"/>
-          <circle cx="620" cy="520" r="6" fill="var(--portfolio-color-primary)"/>
-          <circle cx="820" cy="420" r="5" fill="var(--portfolio-color-tertiary)"/>
-        </g>
-      </svg>
+    <div class="hero-name">
+      <h1 class="text-display-large"><span class="typed">Dave Hennit</span><span class="typed-cursor" aria-hidden="true">_</span></h1>
+      <p class="hero-roles mono">Design Engineer · UI/UX Designer</p>
     </div>
-
-    <div class="container hero-content">
-      <figure class="hero-portrait enter">
-        <img class="hero-avatar" src="assets/david-enitan-ai.webp" width="800" height="800" alt="Portrait of David Enitan, AI-generated from a photo" decoding="async" fetchpriority="high">
-      </figure>
-      <h1 class="hero-heading enter">
-        <span id="hero-type" data-text="Dave Hennit">Dave Hennit</span><span class="cursor-blink" aria-hidden="true">_</span>
-      </h1>
-      <p class="hero-roles enter" style="transition-delay:80ms">
-        Design Engineer <span class="role-sep">·</span> UI/UX Designer
-      </p>
-      <p class="hero-sub enter" style="transition-delay:160ms">
-        I build polished apps with AI agents.
-      </p>
-      <div class="hero-actions enter" style="transition-delay:240ms">
-        <a class="btn btn-primary" href="index.html#projects" data-magnetic>View Projects</a>
-        <a class="btn btn-ghost" href="davebuilds.html" data-magnetic>Explore DaveBuilds</a>
+    <div class="hero-side">
+      <p>I build polished apps with AI agents.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="index.html#projects">View Projects</a>
+        <a class="btn btn-ghost" href="davebuilds.html">Explore DaveBuilds</a>
       </div>
-      <p class="hero-status enter" style="transition-delay:280ms" data-availability>Open to remote roles</p>
-      <p class="hero-aka enter" style="transition-delay:320ms">
-        <a href="index.html#about">David Enitan — the person behind Dave Hennit.</a>
-      </p>
+      <p class="quiet text-body-medium" data-availability>Open to remote roles</p>
+      <p class="text-body-medium"><a class="quiet-link" href="index.html#about">David Enitan — the person behind Dave Hennit.</a></p>
     </div>
+  </section>
 
-    <button class="scroll-cue" id="scroll-cue" type="button" aria-label="Scroll to projects section">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
+  <!-- ============ SEAT RUSH ============ -->
+  <section class="seat-rush" aria-label="Matinee load test">
+    <div class="seat-rush-intro">
+      <span class="text-title-large">Matinee</span>
+      <p class="quiet">I load-tested the worst case with K6: 500 virtual users all trying to hold the same 50 seats at the same instant.</p>
+      <a class="link" href="davebuilds-matinee.html">Read case study</a>
+    </div>
+    <div class="seat-stage" role="img" aria-label="Fifty cinema seats. 500 virtual users rush them at once: 50 bookings, zero double bookings.">
+      <div class="seat-grid" aria-hidden="true"></div>
+    </div>
+    <div class="seat-counts">
+      <p><span class="text-headline-large">500</span><span class="quiet text-body-medium">virtual users</span></p>
+      <p><span class="text-headline-large seat-booked">50</span><span class="quiet text-body-medium">bookings</span></p>
+      <p><span class="text-headline-large">0</span><span class="quiet text-body-medium">double bookings</span></p>
+    </div>
   </section>
 
   <!-- ============ PROJECTS ============ -->
-  <section class="projects" id="projects" aria-labelledby="projects-heading">
-    <div class="gradient-blob gradient-blob-projects" aria-hidden="true"></div>
-    <div class="container">
-      <div class="section-header scrub-reveal">
-        <p class="eyebrow">// Projects</p>
-        <h2 class="section-heading" id="projects-heading">Selected work.</h2>
-        <p class="body-text section-header-sub">
-          Apps and systems I designed and built with AI agents, with my role made clear.
-        </p>
-      </div>
+  <section id="projects" aria-labelledby="projects-heading">
+    <div class="section-head">
+      <p class="eyebrow">// Projects</p>
+      <h2 class="text-display-medium wipe" id="projects-heading">Selected work.</h2>
+      <p class="quiet">Apps and systems I designed and built with AI agents, with my role made clear.</p>
+    </div>
 
-      <div class="project-grid" id="project-grid">
-        <!-- PROJECT_CARDS -->
-      </div>
-      <!-- Hidden when no projects are marked inProgress in data.js. -->
-      <div class="work-in-progress" hidden>
-        <h3 class="about-subheading">In progress</h3>
-        <div class="progress-grid" id="progress-grid"><!-- PROGRESS_CARDS --></div>
-      </div>
-      <div class="open-source">
-        <p class="eyebrow">// Open source</p>
-        <h3 class="project-title">Time-Tracker</h3>
-        <p class="body-text">Merged docs PR (closes #322) explaining UTC storage vs local report dates, with a validation script and 96 passing tests.</p>
-        <div class="project-links">
-          <a href="https://github.com/HafidIdrissi/Time-Tracker">HafidIdrissi/Time-Tracker</a>
-          <a href="https://github.com/HafidIdrissi/Time-Tracker/pull/338">Read merged PR #338 <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></a>
+    <div id="project-list"><!-- PROJECT_CARDS --></div>
+
+    <div class="open-source">
+      <p class="eyebrow">// Open source</p>
+      <div class="open-source-list">
+        <div class="rise">
+          <h3 class="text-headline-small">OpsiMate</h3>
+          <p class="quiet">Merged bug fix (closes #1141) for the action-run metric.</p>
+          <div class="link-row"><a class="link" href="https://github.com/OpsiMate/OpsiMate/pull/1148">Read merged PR #1148</a></div>
+        </div>
+        <div class="rise">
+          <h3 class="text-headline-small">Time-Tracker</h3>
+          <p class="quiet">Merged docs PR (closes #322) explaining UTC storage vs local report dates, with a validation script and 96 passing tests.</p>
+          <div class="link-row">
+            <a class="link" href="https://github.com/HafidIdrissi/Time-Tracker">HafidIdrissi/Time-Tracker</a>
+            <a class="link" href="https://github.com/HafidIdrissi/Time-Tracker/pull/338">Read merged PR #338</a>
+          </div>
+          <p class="quiet">Merged fix (closes #351) for right-to-left window titles.</p>
+          <div class="link-row"><a class="link" href="https://github.com/HafidIdrissi/Time-Tracker/pull/359">Read merged PR #359</a></div>
         </div>
       </div>
     </div>
@@ -168,84 +148,53 @@
 
   <!-- ============ ABOUT ============ -->
   <section class="about" id="about" aria-labelledby="about-heading">
-    <div class="container about-grid">
-      <div class="about-copy scrub-reveal">
-        <p class="eyebrow">// About</p>
-        <h2 class="section-heading" id="about-heading">The person behind Dave Hennit.</h2>
-        <p class="body-text">
-          David Enitan, known online as Dave Hennit.
-        </p>
-        <div class="how-i-work">
-          <h3 class="about-subheading">How I work</h3>
-          <ul class="work-steps body-text">
-            <li>I write briefs, prompts and <code>AGENTS.md</code> files.</li>
-            <li>I ask agents to plan before they build.</li>
-            <li>I review the output against known traps and iterate.</li>
-            <li>I require proof — tests, screenshots or database rows — before accepting work.</li>
-          </ul>
-        </div>
-        <p class="body-text tools-line">Tools I use:
-          <a class="inline-link" href="https://antigravity.google">Antigravity</a>,
-          <a class="inline-link" href="https://claude.ai/">Claude</a>,
-          <a class="inline-link" href="https://openai.com/codex/">Codex</a>,
-          <a class="inline-link" href="https://www.figma.com/">Figma</a>,
-          <a class="inline-link" href="https://git-scm.com/">Git</a>,
-          <a class="inline-link" href="https://github.com/">GitHub</a>,
-          <a class="inline-link" href="https://vercel.com/">Vercel</a>.
-        </p>
-      </div>
+    <div class="about-copy">
+      <p class="eyebrow">// About</p>
+      <h2 class="text-headline-large wipe" id="about-heading">The person behind Dave Hennit.</h2>
+      <p class="quiet">David Enitan, known online as Dave Hennit.</p>
+      <h3 class="text-title-large">How I work</h3>
+      <ul class="work-steps">
+        <li>I write briefs, prompts and <code class="mono text-body-medium">AGENTS.md</code> files.</li>
+        <li>I ask agents to plan before they build.</li>
+        <li>I review the output against known traps and iterate.</li>
+        <li>I require proof — tests, screenshots or database rows — before accepting work.</li>
+      </ul>
+      <p class="quiet">Tools I use:
+        <a class="link" href="https://antigravity.google">Antigravity</a>,
+        <a class="link" href="https://claude.ai/">Claude</a>,
+        <a class="link" href="https://openai.com/codex/">Codex</a>,
+        <a class="link" href="https://www.figma.com/">Figma</a>,
+        <a class="link" href="https://git-scm.com/">Git</a>,
+        <a class="link" href="https://github.com/">GitHub</a>,
+        <a class="link" href="https://vercel.com/">Vercel</a>.
+      </p>
+    </div>
 
-      <div class="about-aside">
-        <figure class="about-portrait scrub-reveal">
-          <img src="assets/david-enitan.webp" width="800" height="800" alt="Portrait of David Enitan" loading="lazy" decoding="async">
-        </figure>
-
-        <div class="terminal-card scrub-reveal" style="animation-delay:120ms">
-          <div class="window-chrome">
-            <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
-            <span class="window-title">whoami.sh</span>
-          </div>
-          <div class="terminal-body">
-            <p><span class="prompt">$</span> whoami</p>
-            <p class="out">dave_hennit — a.k.a. David Enitan</p>
-            <p><span class="prompt">$</span> cat focus.txt</p>
-            <p class="out">design engineering · UI/UX · AI-assisted builds</p>
-            <p><span class="prompt">$</span> status</p>
-            <p class="out out-accent" data-availability></p>
-            <p><span class="prompt">$</span> <span class="cursor-blink" aria-hidden="true">_</span></p>
-          </div>
-        </div>
+    <div class="about-aside">
+      <img src="assets/david-enitan.webp" width="800" height="800" alt="Portrait of David Enitan" loading="lazy" decoding="async">
+      <div class="whoami text-body-medium mono">
+        <p class="quiet">whoami.sh</p>
+        <p><span class="prompt">$</span> whoami</p>
+        <p class="quiet">dave_hennit — a.k.a. David Enitan</p>
+        <p><span class="prompt">$</span> cat focus.txt</p>
+        <p class="quiet">design engineering · UI/UX · AI-assisted builds</p>
+        <p><span class="prompt">$</span> status</p>
+        <p class="quiet" data-availability></p>
       </div>
     </div>
   </section>
 
   <!-- ============ CONTACT ============ -->
   <section class="contact" id="contact" aria-labelledby="contact-heading">
-    <div class="container contact-inner scrub-reveal">
-      <p class="eyebrow">// Contact</p>
-      <h2 class="section-heading contact-heading" id="contact-heading">Let's build something worth shipping.</h2>
-      <p class="body-text contact-sub">
-        Get in touch about design engineering roles or freelance projects.
-      </p>
-      <a class="contact-email" href="mailto:contact@davebuilds.design" data-magnetic>
-        contact@davebuilds.design
-        <svg class="icon icon-md" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg>
-      </a>
-
-      <div class="social-row">
-        <a class="icon-btn" href="https://github.com/Hennit-Dave" aria-label="GitHub" target="_blank" rel="noopener">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.46-1.2-1.11-1.52-1.11-1.52-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.32.1-2.75 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.43.2 2.49.1 2.75.64.72 1.03 1.63 1.03 2.75 0 3.93-2.35 4.8-4.58 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
-        </a>
-        <a class="icon-btn" href="https://www.linkedin.com/in/dave-hennit/" aria-label="LinkedIn" target="_blank" rel="noopener">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H4V20h2.94V8.5ZM5.47 3.5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM20 20h-2.94v-6.06c0-1.45-.03-3.31-2.02-3.31-2.02 0-2.33 1.58-2.33 3.2V20H9.77V8.5h2.82v1.57h.04c.39-.74 1.36-1.53 2.8-1.53 3 0 3.57 1.98 3.57 4.55V20Z"/></svg>
-        </a>
-        <a class="icon-btn" href="https://x.com/hennitdave" aria-label="X (Twitter)" target="_blank" rel="noopener">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2.75h3.07l-6.71 7.67 7.9 10.83h-6.19l-4.85-6.5-5.55 6.5H2.5l7.18-8.2L2.1 2.75h6.35l4.38 5.94 5.07-5.94Zm-1.08 16.6h1.7L7.28 4.5H5.46l12.36 14.85Z"/></svg>
-        </a>
-        <a class="icon-btn" href="https://medium.com/@hennitdave8" aria-label="Medium" target="_blank" rel="noopener">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></svg>
-        </a>
-      </div>
+    <p class="eyebrow">// Contact</p>
+    <h2 class="text-display-medium wipe" id="contact-heading">Let's build something worth shipping.</h2>
+    <p class="quiet">Get in touch about design engineering roles or freelance projects.</p>
+    <a class="link contact-email text-title-large" href="mailto:contact@davebuilds.design">contact@davebuilds.design</a>
+    <div class="link-row">
+      <a class="link" href="https://github.com/Hennit-Dave" target="_blank" rel="noopener">GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/dave-hennit/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link" href="https://x.com/hennitdave" target="_blank" rel="noopener">X</a>
+      <a class="link" href="https://medium.com/@hennitdave8" target="_blank" rel="noopener">Medium</a>
     </div>
   </section>
 

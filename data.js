@@ -1,4 +1,5 @@
-// Project content lives here. Featured work appears on the homepage;
+// Project content lives here. Featured work appears on the homepage, in this order:
+// as a full panel, or as a compact row when home is "row". demo adds an interactive demo.
 // only entries with a real storyUrl appear on the DaveBuilds index.
 /* exported PROJECTS */
 const PROJECTS = [
@@ -25,6 +26,13 @@ const PROJECTS = [
       caption: "Home screen",
       portrait: true
     }, {
+      src: "assets/projects/matinee-seats-360.jpg",
+      srcset: "assets/projects/matinee-seats-360.jpg 360w, assets/projects/matinee-seats-720.jpg 720w",
+      width: 720, height: 1600,
+      alt: "Matinee Pick your seats screen with seat map grid, wheelchair spaces, state legend and price bar",
+      caption: "SeatMap with available, held, sold and wheelchair states",
+      portrait: true
+    }, {
       src: "assets/projects/matinee-tickets-360.jpg",
       srcset: "assets/projects/matinee-tickets-360.jpg 360w, assets/projects/matinee-tickets-720.jpg 720w",
       width: 720, height: 1600,
@@ -40,8 +48,21 @@ const PROJECTS = [
     readingTime: "6 min read"
   },
   {
+    slug: "peerconnect",
+    featured: true,
+    demo: "request",
+    name: "PeerConnect",
+    description: "A peer-to-peer tutoring app for college and university students. Anyone can ask for help in a subject they struggle with, and tutor in a subject they're good at. One account does both.",
+    role: "Built solo as a capstone project, in phases with an AI coding agent working under written build rules.",
+    note: "Most rules are enforced in the database, not the UI. Everything runs on free tiers.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "TanStack Query", "Zustand", "Digital Samba", "Vercel"],
+    liveDemo: "https://peer-connect-tau.vercel.app",
+    github: "https://github.com/Hennit-Dave/PeerConnect"
+  },
+  {
     slug: "rota",
     featured: true,
+    demo: "swap",
     name: "Rota",
     description: "A shift-scheduling mobile app for small teams like cafés, clinics and shops, with role-based permissions, shift swaps, offline schedules and server-prorated per-seat billing.",
     role: "Designed in Figma and built end to end in about four weeks as my bootcamp graduation project, directing AI coding agents from one shared rules file and reviewing every slice.",
@@ -72,6 +93,7 @@ const PROJECTS = [
   {
     slug: "freelance-marketplace-api",
     featured: true,
+    home: "row",
     name: "Freelance Marketplace API",
     description: "A public REST API for a freelance marketplace with five resources, validation and rate limiting.",
     role: "Designed the API and directed an AI agent to build it; reviewed and tested the output.",
@@ -114,7 +136,8 @@ const PROJECTS = [
   },
   {
     slug: "phunmix-delight",
-    featured: false,
+    featured: true,
+    home: "row",
     name: "Phunmix Delight",
     description: "A promotional site for my sister's cocktail, mocktail and finger-food business in Lagos, built with AI-assisted development.",
     role: "Wrote the brief and prompts, gathered her logo, photos and contact details, reviewed and iterated on the output.",
