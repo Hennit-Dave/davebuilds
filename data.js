@@ -1,23 +1,6 @@
 // Project content lives here. Featured work appears on the homepage;
 // only entries with a real storyUrl appear on the DaveBuilds index.
 /* exported PROJECTS */
-const LEGACY_STORIES = [
-  {
-    slug: "portfolio",
-    featured: false,
-    name: "This Portfolio",
-    description: "The site you are on right now — built with AI-assisted development as a place to show finished work and document the process behind it.",
-    storyTeaser: "The reasoning behind the terminal-meets-canvas identity, why Projects and DaveBuilds had to stay structurally separate, and what I would still change.",
-    stack: ["HTML", "CSS", "JavaScript"],
-    cover: ["#283542", "#3E4A59"],
-    badges: ["AI-assisted"],
-    liveDemo: "https://www.davebuilds.design",
-    dateCompleted: "June 2026",
-    readingTime: "6 min read",
-    storyUrl: "davebuilds-portfolio.html"
-  }
-];
-
 const PROJECTS = [
   {
     slug: "matinee",
@@ -159,6 +142,5 @@ const PROJECTS = [
     storyBadges: ["AI-assisted", "Family business site"],
     storyStack: ["React", "Vite", "React Three Fiber", "liquid-glass-js"],
     readingTime: "3 min read"
-  },
-  ...LEGACY_STORIES
+  }
 ];

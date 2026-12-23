@@ -11,6 +11,11 @@
       "source": "/davebuilds-lumiere.html",
       "destination": "/davebuilds.html",
       "permanent": true
+    },
+    {
+      "source": "/davebuilds-portfolio.html",
+      "destination": "/davebuilds.html",
+      "permanent": true
     }
   ]
 }
