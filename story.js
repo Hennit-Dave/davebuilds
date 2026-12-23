@@ -11,11 +11,25 @@ function initTocScrollspy() {
     .filter(Boolean);
   if (!sections.length) return;
 
+  // The blue dot (redesigned stories only) sits beside whichever link is active.
+  const dot = document.querySelector(".toc-dot");
+  const placeDot = () => {
+    const link = document.querySelector("[data-toc].active");
+    if (dot && link) dot.style.setProperty("--at", `${link.offsetTop + link.offsetHeight / 2}px`);
+  };
+  const setActive = id => {
+    links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === `#${id}`));
+    placeDot();
+  };
+  if (dot) {
+    setActive(sections[0].id);
+    // Runs again when the list opens on phones, wraps or loads its font.
+    new ResizeObserver(placeDot).observe(dot.parentElement);
+  }
+
   const io = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === `#${entry.target.id}`));
-      }
+      if (entry.isIntersecting) setActive(entry.target.id);
     });
   }, { rootMargin: "-15% 0px -70% 0px" });
 
@@ -23,8 +37,8 @@ function initTocScrollspy() {
 }
 
 function initTocToggle() {
-  const toc = document.querySelector(".story-toc");
-  const toggle = document.querySelector(".toc-toggle");
+  const toc = document.querySelector(".story-toc, .case-toc");
+  const toggle = document.querySelector(".toc-toggle, .toc-button");
   if (!toc || !toggle) return;
 
   toggle.addEventListener("click", () => {

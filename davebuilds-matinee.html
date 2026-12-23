@@ -77,146 +77,165 @@
 </header>
 
 <main id="story-main" tabindex="-1">
-  <header class="story-header container">
-    <p class="eyebrow">// DaveBuilds</p>
-    <h1 class="story-title">Matinee</h1>
-    <p class="story-dek">A cinema ticket-booking app built to survive opening night: thousands of people trying to grab the same seats in the same minute and never selling one twice.</p>
-    <div class="project-status"><span class="status-badge">Live API</span><span class="status-badge">Android build</span><span class="status-badge">AI-assisted</span></div>
-    <div class="story-meta"><span>6 min read</span><span>React Native + Expo · Node / Express / TypeScript · Neon · Redis · BullMQ · Stripe · Railway</span></div>
-    <div class="story-links">
-      <a class="btn btn-primary" href="https://expo.dev/accounts/hennit_dave/projects/matinee/builds/ef7c7345-80bd-43cf-a9bf-1d5f534817e7">Try it (Android) <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg></a>
-      <a class="btn btn-ghost" href="https://lnkd.in/p/dixjdU5K">Demo + write-up <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg></a>
-      <a class="btn btn-ghost" href="https://github.com/Hennit-Dave/matinee-mobile">App code <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg></a>
-      <a class="btn btn-ghost" href="https://github.com/Hennit-Dave/matinee-server">Backend code <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg></a>
-      <a class="btn btn-ghost" href="https://figma.com/design/76VKO0l9gGt5YMNYtH8yvM">Design (Figma) <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg></a>
+  <header class="case-head">
+    <div class="case-intro">
+      <p class="eyebrow">// DaveBuilds</p>
+      <h1 class="text-display-small">Matinee</h1>
+      <p class="case-dek">A cinema ticket-booking app built to survive opening night: thousands of people trying to grab the same seats in the same minute and never selling one twice.</p>
+      <p class="quiet text-body-medium">Live API, Android build, AI-assisted</p>
+      <p class="quiet text-body-medium mono">6 min read<br>React Native + Expo · Node / Express / TypeScript · Neon · Redis · BullMQ · Stripe · Railway</p>
+      <div class="case-links">
+        <a class="btn btn-primary" href="https://expo.dev/accounts/hennit_dave/projects/matinee/builds/ef7c7345-80bd-43cf-a9bf-1d5f534817e7">Try it (Android)</a>
+        <a class="btn btn-ghost" href="https://lnkd.in/p/dixjdU5K">Demo + write-up</a>
+        <a class="btn btn-ghost" href="https://github.com/Hennit-Dave/matinee-mobile">App code</a>
+        <a class="btn btn-ghost" href="https://github.com/Hennit-Dave/matinee-server">Backend code</a>
+        <a class="btn btn-ghost" href="https://figma.com/design/76VKO0l9gGt5YMNYtH8yvM">Design (Figma)</a>
+      </div>
+    </div>
+    <div class="case-shots">
+      <figure class="rise">
+        <a href="assets/projects/matinee-home-720.jpg" aria-label="View full screenshot: Matinee mobile home screen showing a featured film, See showtimes button, Now playing posters and floating bottom navigation">
+          <img src="assets/projects/matinee-home-360.jpg" srcset="assets/projects/matinee-home-360.jpg 360w, assets/projects/matinee-home-720.jpg 720w"
+            sizes="(max-width: 960px) 44vw, 260px" width="720" height="1600"
+            alt="Matinee mobile home screen showing a featured film, See showtimes button, Now playing posters and floating bottom navigation" loading="lazy" decoding="async">
+        </a>
+        <figcaption class="quiet text-body-medium">Home screen with hero, Now playing and floating glass nav</figcaption>
+      </figure>
+      <figure class="rise">
+        <a href="assets/projects/matinee-tickets-720.jpg" aria-label="View full screenshot: Matinee Tickets screen listing upcoming bookings with Ready and Confirming status badges">
+          <img src="assets/projects/matinee-tickets-360.jpg" srcset="assets/projects/matinee-tickets-360.jpg 360w, assets/projects/matinee-tickets-720.jpg 720w"
+            sizes="(max-width: 960px) 44vw, 260px" width="720" height="1600"
+            alt="Matinee Tickets screen listing upcoming bookings with Ready and Confirming status badges" loading="lazy" decoding="async">
+        </a>
+        <figcaption class="quiet text-body-medium">Tickets: Ready and Confirming states backed by webhook polling</figcaption>
+      </figure>
     </div>
   </header>
 
-  <div class="container case-study-image portrait-hero">
-    <div class="project-media paired portrait-pair">
-      <figure class="project-figure portrait">
-        <a href="assets/projects/matinee-home-720.jpg" aria-label="View full screenshot: Matinee mobile home screen showing a featured film, See showtimes button, Now playing posters and floating bottom navigation">
-          <img src="assets/projects/matinee-home-360.jpg" srcset="assets/projects/matinee-home-360.jpg 360w, assets/projects/matinee-home-720.jpg 720w"
-            sizes="(max-width: 600px) 44vw, 260px" width="720" height="1600"
-            alt="Matinee mobile home screen showing a featured film, See showtimes button, Now playing posters and floating bottom navigation" loading="lazy" decoding="async">
-        </a>
-        <figcaption>Home screen with hero, Now playing and floating glass nav</figcaption>
-      </figure>
-      <figure class="project-figure portrait">
-        <a href="assets/projects/matinee-tickets-720.jpg" aria-label="View full screenshot: Matinee Tickets screen listing upcoming bookings with Ready and Confirming status badges">
-          <img src="assets/projects/matinee-tickets-360.jpg" srcset="assets/projects/matinee-tickets-360.jpg 360w, assets/projects/matinee-tickets-720.jpg 720w"
-            sizes="(max-width: 600px) 44vw, 260px" width="720" height="1600"
-            alt="Matinee Tickets screen listing upcoming bookings with Ready and Confirming status badges" loading="lazy" decoding="async">
-        </a>
-        <figcaption>Tickets: Ready and Confirming states backed by webhook polling</figcaption>
-      </figure>
-    </div>
-  </div>
+  <section class="seat-rush" aria-label="Load test replay">
+    <!-- SEAT_RUSH -->
+  </section>
 
-  <div class="container story-layout">
-    <aside class="story-toc" aria-label="Table of contents">
-      <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="case-contents">Contents <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"/></svg></button>
-      <p class="toc-label">On this page</p>
-      <ul id="case-contents">
-        <li><a href="#problem" data-toc>Problem &amp; constraints</a></li>
-        <li><a href="#my-role" data-toc>Role &amp; architecture</a></li>
-        <li><a href="#design" data-toc>Design</a></li>
-        <li><a href="#key-decisions" data-toc>Three hardest decisions</a></li>
-        <li><a href="#result" data-toc>Result</a></li>
-        <li><a href="#next" data-toc>What I'd do next</a></li>
-      </ul>
+  <div class="case-body">
+    <aside class="case-aside">
+      <nav class="case-toc" aria-label="Table of contents">
+        <button class="toc-button text-label-large" type="button" aria-expanded="false" aria-controls="case-contents">Contents <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"/></svg></button>
+        <div class="toc-list text-body-medium">
+          <p class="mono quiet">On this page</p>
+          <span class="toc-dot" aria-hidden="true"></span>
+          <ul id="case-contents">
+            <li><a href="#problem" data-toc>Problem &amp; constraints</a></li>
+            <li><a href="#my-role" data-toc>Role &amp; architecture</a></li>
+            <li><a href="#design" data-toc>Design</a></li>
+            <li><a href="#key-decisions" data-toc>Three hardest decisions</a></li>
+            <li><a href="#result" data-toc>Result</a></li>
+            <li><a href="#next" data-toc>What I'd do next</a></li>
+          </ul>
+        </div>
+      </nav>
     </aside>
 
-    <article class="story-content">
-      <section class="story-section" id="problem">
-        <h2>Problem &amp; constraints</h2>
-        <p>Booking a cinema seat sounds trivial until a blockbuster opens. The instant tickets go live, thousands of people hit the same showtime and fight over the same handful of good seats in the same few seconds. Two outcomes are unacceptable: selling one seat to two people and the whole system falling over under the rush. Matinee is built around making both impossible — while still looking and feeling like a product from a top studio, because for this brief "it works" isn't the bar for UI.</p>
-        <ul>
-          <li><strong>Free / low-cost infrastructure:</strong> running on Neon Postgres, Railway Redis and Railway hosting.</li>
-          <li><strong>Stripe test mode:</strong> the real payment flow, no real money.</li>
-          <li><strong>Design-first with enforced tokens:</strong> every screen designed in Figma before a line of UI, with a CI lint that fails the build on a raw hex or spacing value.</li>
-          <li><strong>Isolated TMDB dependency:</strong> movie data comes from TMDB, but the app may never call TMDB directly and must keep working when TMDB is slow or down.</li>
-          <li><strong>Whole minor units for money:</strong> all amounts are handled in pence, never floating point.</li>
-          <li><strong>Real-world service billing:</strong> Matinee sells a seat at a screening, keeping it clear of Apple/Google in-app-purchase rules so Stripe is the correct and required processor.</li>
-        </ul>
+    <article class="case-content">
+      <section id="problem">
+        <h2 class="wipe text-headline-medium">Problem &amp; constraints</h2>
+        <div class="case-text">
+          <p>Booking a cinema seat sounds trivial until a blockbuster opens. The instant tickets go live, thousands of people hit the same showtime and fight over the same handful of good seats in the same few seconds. Two outcomes are unacceptable: selling one seat to two people and the whole system falling over under the rush. Matinee is built around making both impossible — while still looking and feeling like a product from a top studio, because for this brief "it works" isn't the bar for UI.</p>
+          <ul>
+            <li><strong>Free / low-cost infrastructure:</strong> running on Neon Postgres, Railway Redis and Railway hosting.</li>
+            <li><strong>Stripe test mode:</strong> the real payment flow, no real money.</li>
+            <li><strong>Design-first with enforced tokens:</strong> every screen designed in Figma before a line of UI, with a CI lint that fails the build on a raw hex or spacing value.</li>
+            <li><strong>Isolated TMDB dependency:</strong> movie data comes from TMDB, but the app may never call TMDB directly and must keep working when TMDB is slow or down.</li>
+            <li><strong>Whole minor units for money:</strong> all amounts are handled in pence, never floating point.</li>
+            <li><strong>Real-world service billing:</strong> Matinee sells a seat at a screening, keeping it clear of Apple/Google in-app-purchase rules so Stripe is the correct and required processor.</li>
+          </ul>
+        </div>
       </section>
 
-      <section class="story-section" id="my-role">
-        <h2>Role &amp; architecture</h2>
-        <p><strong>My role:</strong> AI-assisted — I did the research and set the design and product requirements, then used AI to build the React Native app, Node/Express backend and infrastructure while I reviewed, tested and verified the output.</p>
-        <p>The React Native (Expo) app talks only to my own Node/Express/TypeScript backend — never to TMDB or the database directly. That backend-for-frontend layer means a single file owns TMDB's data shape, so the app can't break when TMDB renames a field.</p>
-        <p>The backend runs as two services on Railway from one image: a public API and a private worker. Postgres (Neon — a primary plus a read replica, with read-your-own-writes) holds cinemas, showtimes, seats, bookings, and an append-only ledger; Redis (Railway) holds seat holds, rate-limit counters, and the job queue; BullMQ runs the background work — payment webhooks, hold-expiry cleanup, and refunds. TMDB responses are cached cache-aside in Redis with documented TTLs and stale-serve when TMDB is unavailable.</p>
+      <section id="my-role">
+        <h2 class="wipe text-headline-medium">Role &amp; architecture</h2>
+        <div class="case-text">
+          <p><strong>My role:</strong> AI-assisted — I did the research and set the design and product requirements, then used AI to build the React Native app, Node/Express backend and infrastructure while I reviewed, tested and verified the output.</p>
+          <p>The React Native (Expo) app talks only to my own Node/Express/TypeScript backend — never to TMDB or the database directly. That backend-for-frontend layer means a single file owns TMDB's data shape, so the app can't break when TMDB renames a field.</p>
+          <p>The backend runs as two services on Railway from one image: a public API and a private worker. Postgres (Neon — a primary plus a read replica, with read-your-own-writes) holds cinemas, showtimes, seats, bookings, and an append-only ledger; Redis (Railway) holds seat holds, rate-limit counters, and the job queue; BullMQ runs the background work — payment webhooks, hold-expiry cleanup, and refunds. TMDB responses are cached cache-aside in Redis with documented TTLs and stale-serve when TMDB is unavailable.</p>
+        </div>
       </section>
 
-      <section class="story-section" id="design">
-        <h2>Design</h2>
-        <p>I studied six apps before designing anything: AMC, Apple TV+, Disney+, Hulu, Peacock and Prime Video. I kept seventeen reference screenshots with a note on what each one got right, and that study lives in the repo rather than only in my head.</p>
-        <p>Every screen was designed in Figma before a line of UI existed, and the tokens came out of the Figma file rather than being invented in code: 150 variables covering colour, a typography scale, spacing in multiples of four, radii, shadows, and a dedicated set for numerals and the QR ticket. A CI lint fails the build on a raw hex or spacing value, so using the tokens is enforced rather than remembered. A second automated test checks text contrast against its surface at 4.5:1, and touch targets are 48 by 48 rather than the 44 minimum, matching Android's own guidance.</p>
-        <p>The component library is the product's vocabulary: nineteen components, each documented with its variants, states and props, and a hidden gallery screen showing every one in every state. The <code>SeatMap</code> is the hard one, with 320 seats carrying available, selected, held, sold and wheelchair-accessible states and staying smooth under pinch-zoom.</p>
-        <p>Not everything survived first contact. The floating glass navigation bar crashed Android natively the first time it was wired in, so I redrew it beside the screens rather than inside them, tested the glass material on a real device, and only then turned it on. The dark mode is designed, not inverted. Loading states are skeletons rather than spinners, and every empty and error state is drawn, because a blank screen is a bug.</p>
-
-        <div class="case-study-gallery">
-          <figure class="project-figure portrait">
+      <section id="design">
+        <h2 class="wipe text-headline-medium">Design</h2>
+        <div class="case-text">
+          <p>I studied six apps before designing anything: AMC, Apple TV+, Disney+, Hulu, Peacock and Prime Video. I kept seventeen reference screenshots with a note on what each one got right, and that study lives in the repo rather than only in my head.</p>
+          <p>Every screen was designed in Figma before a line of UI existed, and the tokens came out of the Figma file rather than being invented in code: 150 variables covering colour, a typography scale, spacing in multiples of four, radii, shadows, and a dedicated set for numerals and the QR ticket. A CI lint fails the build on a raw hex or spacing value, so using the tokens is enforced rather than remembered. A second automated test checks text contrast against its surface at 4.5:1, and touch targets are 48 by 48 rather than the 44 minimum, matching Android's own guidance.</p>
+          <p>The component library is the product's vocabulary: nineteen components, each documented with its variants, states and props, and a hidden gallery screen showing every one in every state. The <code>SeatMap</code> is the hard one, with 320 seats carrying available, selected, held, sold and wheelchair-accessible states and staying smooth under pinch-zoom.</p>
+          <p>Not everything survived first contact. The floating glass navigation bar crashed Android natively the first time it was wired in, so I redrew it beside the screens rather than inside them, tested the glass material on a real device, and only then turned it on. The dark mode is designed, not inverted. Loading states are skeletons rather than spinners, and every empty and error state is drawn, because a blank screen is a bug.</p>
+        </div>
+        <div class="case-gallery">
+          <figure class="rise">
             <a href="assets/projects/matinee-seats-720.jpg" aria-label="View full screenshot: Matinee Pick your seats screen with seat map grid, wheelchair spaces, state legend and price bar">
               <img src="assets/projects/matinee-seats-360.jpg" srcset="assets/projects/matinee-seats-360.jpg 360w, assets/projects/matinee-seats-720.jpg 720w"
                 sizes="(max-width: 600px) 44vw, 220px" width="720" height="1600"
                 alt="Matinee Pick your seats screen with seat map grid, wheelchair spaces, state legend and price bar" loading="lazy" decoding="async">
             </a>
-            <figcaption>SeatMap with available, held, sold and wheelchair states</figcaption>
+            <figcaption class="quiet text-body-medium">SeatMap with available, held, sold and wheelchair states</figcaption>
           </figure>
-          <figure class="project-figure portrait">
+          <figure class="rise">
             <a href="assets/projects/matinee-film-720.jpg" aria-label="View full screenshot: Matinee film detail screen with About this film bottom sheet showing director, cast, runtime, rating and release date">
               <img src="assets/projects/matinee-film-360.jpg" srcset="assets/projects/matinee-film-360.jpg 360w, assets/projects/matinee-film-720.jpg 720w"
                 sizes="(max-width: 600px) 44vw, 220px" width="720" height="1600"
                 alt="Matinee film detail screen with About this film bottom sheet showing director, cast, runtime, rating and release date" loading="lazy" decoding="async">
             </a>
-            <figcaption>Film details and About this film bottom sheet</figcaption>
+            <figcaption class="quiet text-body-medium">Film details and About this film bottom sheet</figcaption>
           </figure>
-          <figure class="project-figure portrait">
+          <figure class="rise">
             <a href="assets/projects/matinee-search-720.jpg" aria-label="View full screenshot: Matinee Search screen with film title input and Browse by genre pills">
               <img src="assets/projects/matinee-search-360.jpg" srcset="assets/projects/matinee-search-360.jpg 360w, assets/projects/matinee-search-720.jpg 720w"
                 sizes="(max-width: 600px) 44vw, 220px" width="720" height="1600"
                 alt="Matinee Search screen with film title input and Browse by genre pills" loading="lazy" decoding="async">
             </a>
-            <figcaption>Search by title and genre discovery</figcaption>
+            <figcaption class="quiet text-body-medium">Search by title and genre discovery</figcaption>
           </figure>
-          <figure class="project-figure portrait">
+          <figure class="rise">
             <a href="assets/projects/matinee-about-720.jpg" aria-label="View full screenshot: About Matinee screen showing version, open source licences, help and support, and TMDB attribution">
               <img src="assets/projects/matinee-about-360.jpg" srcset="assets/projects/matinee-about-360.jpg 360w, assets/projects/matinee-about-720.jpg 720w"
                 sizes="(max-width: 600px) 44vw, 220px" width="720" height="1600"
                 alt="About Matinee screen showing version, open source licences, help and support, and TMDB attribution" loading="lazy" decoding="async">
             </a>
-            <figcaption>About Matinee with required TMDB attribution</figcaption>
+            <figcaption class="quiet text-body-medium">About Matinee with required TMDB attribution</figcaption>
           </figure>
         </div>
       </section>
 
-      <section class="story-section" id="key-decisions">
-        <h2>Three hardest decisions</h2>
-        <ol>
-          <li><strong>No double-booking: a fast lock, but the database has the final say.</strong> When you pick a seat, the app places a hold in Redis with <code>SET NX</code> and a short TTL — "only set if it doesn't already exist" — in one atomic step, so two requests racing for the same seat can't both win, and an abandoned checkout frees the seat on its own. But Redis can restart and locks can leak, so I refused to let the lock be the source of truth. The real guarantee is a database <code>UNIQUE (showtime, seat)</code> constraint: even if every layer above it fails, Postgres physically cannot write the same seat into two bookings. Fast path for the experience; the dumbest, lowest layer for correctness.</li>
-          <li><strong>A successful payment is not a confirmed booking.</strong> It's tempting to mark a booking "done" the moment Stripe's PaymentSheet returns success. I didn't. The client's "success" is only a hint; the booking is confirmed solely by a verified Stripe webhook, processed in a background job, with the event ID stored so a duplicate webhook is ignored. The flow is charge-first, then deliver-or-refund: if the seat can't be delivered after payment, the money is refunded and the correction recorded as a new row in an append-only ledger. The app, meanwhile, polls an owner-scoped status endpoint instead of trusting its own sheet result — including a calm "your payment went through, your ticket is on its way" state when confirmation runs slow.</li>
-          <li><strong>Surviving the surge without crashing.</strong> Under a real rush, a server that tries to serve everyone serves no one. Matinee adds a virtual waiting room: when too many people are active on one showtime, new arrivals join a queue admitted at a fixed rate, and the app shows their position — with no extra worker, because the heartbeats ride the polls that are already happening. Past a hard in-flight limit, the server sheds load with a clear "try again in a moment" instead of toppling. Seat availability updates by short polling (chosen over WebSockets/SSE for cost and simplicity at this scale, and documented as a trade-off), and rate limits run per user and per IP in Redis, not in memory.</li>
-        </ol>
+      <section id="key-decisions">
+        <h2 class="wipe text-headline-medium">Three hardest decisions</h2>
+        <div class="case-text">
+          <ol>
+            <li><strong>No double-booking: a fast lock, but the database has the final say.</strong> When you pick a seat, the app places a hold in Redis with <code>SET NX</code> and a short TTL — "only set if it doesn't already exist" — in one atomic step, so two requests racing for the same seat can't both win, and an abandoned checkout frees the seat on its own. But Redis can restart and locks can leak, so I refused to let the lock be the source of truth. The real guarantee is a database <code>UNIQUE (showtime, seat)</code> constraint: even if every layer above it fails, Postgres physically cannot write the same seat into two bookings. Fast path for the experience; the dumbest, lowest layer for correctness.</li>
+            <li><strong>A successful payment is not a confirmed booking.</strong> It's tempting to mark a booking "done" the moment Stripe's PaymentSheet returns success. I didn't. The client's "success" is only a hint; the booking is confirmed solely by a verified Stripe webhook, processed in a background job, with the event ID stored so a duplicate webhook is ignored. The flow is charge-first, then deliver-or-refund: if the seat can't be delivered after payment, the money is refunded and the correction recorded as a new row in an append-only ledger. The app, meanwhile, polls an owner-scoped status endpoint instead of trusting its own sheet result — including a calm "your payment went through, your ticket is on its way" state when confirmation runs slow.</li>
+            <li><strong>Surviving the surge without crashing.</strong> Under a real rush, a server that tries to serve everyone serves no one. Matinee adds a virtual waiting room: when too many people are active on one showtime, new arrivals join a queue admitted at a fixed rate, and the app shows their position — with no extra worker, because the heartbeats ride the polls that are already happening. Past a hard in-flight limit, the server sheds load with a clear "try again in a moment" instead of toppling. Seat availability updates by short polling (chosen over WebSockets/SSE for cost and simplicity at this scale, and documented as a trade-off), and rate limits run per user and per IP in Redis, not in memory.</li>
+          </ol>
+        </div>
       </section>
 
-      <section class="story-section" id="result">
-        <h2>Result</h2>
-        <p>I load-tested the worst case with K6: 500 virtual users all trying to hold the same 50 seats at the same instant. The result was exactly 50 bookings — one per seat — and zero double bookings, verified in the database, with latency and error rates captured per response type.</p>
-        <p>The backend is deployed and live on Railway; a full checkout → payment → QR ticket was proven end-to-end against production, with the booking's reference matching the worker's confirmation log. Error tracking (Sentry) runs on both the app and the server. The UI is built from a nineteen-component, tokens-only design system with a hidden component gallery, a 320-seat seat map that stays smooth under pinch-zoom, a designed dark mode, and every screen matched to the Figma.</p>
+      <section id="result">
+        <h2 class="wipe text-headline-medium">Result</h2>
+        <div class="case-text">
+          <p>I load-tested the worst case with K6: 500 virtual users all trying to hold the same 50 seats at the same instant. The result was exactly 50 bookings — one per seat — and zero double bookings, verified in the database, with latency and error rates captured per response type.</p>
+          <p>The backend is deployed and live on Railway; a full checkout → payment → QR ticket was proven end-to-end against production, with the booking's reference matching the worker's confirmation log. Error tracking (Sentry) runs on both the app and the server. The UI is built from a nineteen-component, tokens-only design system with a hidden component gallery, a 320-seat seat map that stays smooth under pinch-zoom, a designed dark mode, and every screen matched to the Figma.</p>
+        </div>
       </section>
 
-      <section class="story-section" id="next">
-        <h2>What I'd do next</h2>
-        <ul>
-          <li><strong>Real user accounts:</strong> today identity is an anonymous per-device key, which is enough to be correct but not to sign in across devices.</li>
-          <li><strong>Higher-scale load testing:</strong> push the load test past 500 and actually measure where the in-flight limit should sit, plus a cross-network test confirming each client IP is counted independently.</li>
-          <li><strong>Shard the hottest case:</strong> shard a single sold-out blockbuster showtime by <code>showtime_id</code>, since that's the one row everyone contends on.</li>
-          <li><strong>Already-scoped polish:</strong> add-to-calendar on the ticket, offline-cached tickets, and source-mapped mobile crash traces.</li>
-        </ul>
+      <section id="next">
+        <h2 class="wipe text-headline-medium">What I'd do next</h2>
+        <div class="case-text">
+          <ul>
+            <li><strong>Real user accounts:</strong> today identity is an anonymous per-device key, which is enough to be correct but not to sign in across devices.</li>
+            <li><strong>Higher-scale load testing:</strong> push the load test past 500 and actually measure where the in-flight limit should sit, plus a cross-network test confirming each client IP is counted independently.</li>
+            <li><strong>Shard the hottest case:</strong> shard a single sold-out blockbuster showtime by <code>showtime_id</code>, since that's the one row everyone contends on.</li>
+            <li><strong>Already-scoped polish:</strong> add-to-calendar on the ticket, offline-cached tickets, and source-mapped mobile crash traces.</li>
+          </ul>
+        </div>
       </section>
 
-      <a class="inline-link" href="index.html#projects"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg> Back to selected work</a>
+      <p class="case-end"><a class="link" href="index.html#projects">Back to selected work</a></p>
     </article>
   </div>
 </main>
@@ -231,5 +250,6 @@
 <script src="data.js"></script>
 <script src="common.js"></script>
 <script src="story.js"></script>
+<script src="seat-rush.js"></script>
 </body>
 </html>

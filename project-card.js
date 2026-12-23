@@ -1,5 +1,5 @@
 // Pure rendering functions shared by the browser and static build.
-/* exported renderProjectCard, renderSeatRush, renderProjectImage, escapeMarkup, heroicon */
+/* exported renderProjectCard, renderSeatRush, renderProjectImage, renderShot, escapeMarkup, heroicon */
 function escapeMarkup(value) {
   return String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
