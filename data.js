@@ -1,6 +1,6 @@
-// Project content lives here. Featured work appears on the homepage, in this order:
-// as a full panel, or as a compact row when home is "row". demo adds an interactive demo.
-// only entries with a real storyUrl appear on the DaveBuilds index.
+// Project content lives here. Featured work appears on the homepage, in this order.
+// demo adds an interactive demo. Each featured slug also needs a picture in project-dots.js.
+// The DaveBuilds index lists every entry with a real storyUrl.
 /* exported PROJECTS */
 const PROJECTS = [
   {
@@ -101,8 +101,7 @@ const PROJECTS = [
   },
   {
     slug: "freelance-marketplace-api",
-    featured: true,
-    home: "row",
+    featured: false,
     name: "Freelance Marketplace API",
     description: "A public REST API for a freelance marketplace with five resources, validation and rate limiting.",
     role: "Designed the API and directed an AI agent to build it; reviewed and tested the output.",
@@ -145,8 +144,7 @@ const PROJECTS = [
   },
   {
     slug: "phunmix-delight",
-    featured: true,
-    home: "row",
+    featured: false,
     name: "Phunmix Delight",
     description: "A promotional site for my sister's cocktail, mocktail and finger-food business in Lagos, built with AI-assisted development.",
     role: "Wrote the brief and prompts, gathered her logo, photos and contact details, reviewed and iterated on the output.",

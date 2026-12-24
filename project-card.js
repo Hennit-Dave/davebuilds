@@ -68,18 +68,6 @@ function renderProjectName(p) {
 const DRIFTS = ["drift-a", "drift-b", "drift-c"];
 
 function renderProjectCard(p) {
-  if (p.home === "row") {
-    const image = p.images[p.storyImageIndex ?? 0];
-    return `<article class="row project-row" id="work-${p.slug}" aria-labelledby="project-${p.slug}">
-    <h3 class="text-title-large" id="project-${p.slug}">${escapeMarkup(p.name)}</h3>
-    <div class="project-row-copy">
-      <p>${escapeMarkup(p.description)}</p>
-      <p class="quiet">${escapeMarkup(p.role)}</p>
-      ${renderProjectLinks(p)}
-    </div>
-    <div class="frame">${renderShot(image, "200px")}</div>
-  </article>`;
-  }
   const images = p.images ?? [];
   const shots = images.map((image, i) => renderShot(image, images.length > 1 ? "(max-width: 880px) 30vw, 210px" : "210px", `drift ${DRIFTS[i % 3]}`)).join("");
   return `<article class="project-panel" id="work-${p.slug}" aria-labelledby="project-${p.slug}">

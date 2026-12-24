@@ -252,7 +252,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .link:hover { color: var(--portfolio-color-on-surface); }
 .link-row { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); }
 .link-row .link { padding-block: 10px; overflow-wrap: anywhere; }
-.project-copy .link:first-child, .project-row .link:first-child, .story-row .link { font-weight: var(--portfolio-font-weight-medium); }
+.project-copy .link:first-child, .story-row .link { font-weight: var(--portfolio-font-weight-medium); }
 .quiet-link { color: var(--portfolio-color-on-surface-variant); text-decoration: underline; text-underline-offset: 4px; }
 .quiet-link:hover { color: var(--portfolio-color-on-surface); }
 
@@ -370,7 +370,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .projects-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xl); }
 .projects-intro { flex: 1 1 440px; min-width: 0; }
 .project-names { margin-top: var(--space-lg); letter-spacing: 0; }
-.project-names a { display: inline-block; padding-block: 10px; color: var(--portfolio-color-on-surface-variant); transition: color var(--dur-base) ease, translate var(--dur-slow) var(--ease-out); }
+.project-names a { display: inline-block; text-decoration: underline; text-decoration-color: var(--portfolio-color-outline); text-underline-offset: 6px; padding-block: 10px; color: var(--portfolio-color-on-surface-variant); transition: color var(--dur-base) ease, translate var(--dur-slow) var(--ease-out); }
 .project-names a:is(:hover, :focus-visible, .on) { translate: 12px 0; color: var(--link); }
 .project-dots { flex: 1 1 340px; min-width: 0; max-width: 560px; aspect-ratio: 4 / 3; }
 @media (prefers-reduced-motion: reduce) {
@@ -386,11 +386,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .project-screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
 .project-screens img { width: 100%; }
 
-.project-row { gap: 12px 40px; padding: var(--space-xl) var(--space-lg); }
-.project-row h3 { flex: 1 1 280px; }
-.project-row-copy { flex: 2 1 420px; min-width: 0; display: grid; gap: var(--space-sm); }
-.project-row-copy p { max-width: 62ch; }
-.project-row .frame { flex: 0 1 200px; height: 132px; }
+
+.projects-more { padding: var(--space-xl) var(--space-lg); border-top: 1px solid var(--portfolio-color-outline-variant); }
 
 /* PeerConnect: a request travelling between two people. */
 .request-demo { flex: 1; min-width: 0; display: grid; gap: var(--space-xl); }
