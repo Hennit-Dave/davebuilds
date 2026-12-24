@@ -6,7 +6,7 @@ function createDotSounds(button) {
   const silent = { note() {}, tune: () => false };
   if (!window.AudioContext || !button) return silent;
 
-  let on = true, audio = null, output = null, lastAt = 0;
+  let on = true, audio = null, output = null, lastAt = 0, latest = 0;
   try { on = localStorage.getItem("dot-sounds") !== "off"; } catch { /* Sound still works without storage. */ }
 
   function wake() {
@@ -36,6 +36,7 @@ function createDotSounds(button) {
   const showState = () => button.setAttribute("aria-pressed", String(on));
   button.addEventListener("click", () => {
     on = !on;
+    latest++;
     try { localStorage.setItem("dot-sounds", on ? "on" : "off"); } catch { /* Sound still works without storage. */ }
     showState();
     wake();
@@ -52,10 +53,18 @@ function createDotSounds(button) {
       lastAt = now;
       pluck(notes[Math.max(0, Math.min(notes.length - 1, Math.floor(across * notes.length)))]);
     },
-    // Says whether it could be heard, so one press never plays the tune twice.
+    // Says whether it was taken, so one press never plays the tune twice. Some browsers
+    // need a moment to start sound: the tune waits up to half a second, and is dropped
+    // if another name is chosen or the button is pressed meanwhile.
     tune(notes) {
-      if (!on || audio?.state !== "running") return false;
-      [0, 2, 4].forEach((step, i) => pluck(notes[step], i * 0.09, 0.05));
+      if (!on || !audio) return false;
+      const own = ++latest, asked = performance.now();
+      const play = () => {
+        if (own !== latest || performance.now() - asked > 500) return;
+        [0, 2, 4].forEach((step, i) => pluck(notes[step], i * 0.09, 0.05));
+      };
+      if (audio.state === "running") play();
+      else audio.resume().then(play, () => { /* Sound is not allowed yet. */ });
       return true;
     }
   };
