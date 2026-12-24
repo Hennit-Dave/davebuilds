@@ -58,6 +58,13 @@ const PROJECTS = [
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "TanStack Query", "Zustand", "Digital Samba", "Vercel"],
     liveDemo: "https://peer-connect-tau.vercel.app",
     github: "https://github.com/Hennit-Dave/PeerConnect",
+    storyImage: {
+      src: "assets/projects/peerconnect-home-640.jpg",
+      srcset: "assets/projects/peerconnect-home-640.jpg 640w, assets/projects/peerconnect-home-1280.jpg 1280w",
+      width: 1280,
+      height: 680,
+      alt: "PeerConnect landing page with the headline Peer-to-peer academic help across any school and a drawing of two people on a video call"
+    },
     storyUrl: "davebuilds-peerconnect.html",
     storyTeaser: "The rules that matter are enforced in the database, not the interface, and backed by 858 database test assertions and 245 unit tests."
   },

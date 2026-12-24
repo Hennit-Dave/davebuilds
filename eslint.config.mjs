@@ -3,7 +3,7 @@ import globals from "globals";
 import html from "eslint-plugin-html";
 
 const shared = Object.fromEntries([
-  "PROJECTS", "SITE", "renderProjectCard", "renderProjectImage", "renderShot", "escapeMarkup"
+  "PROJECTS", "SITE", "renderProjectCard", "renderProjectName", "renderProjectImage", "renderShot", "escapeMarkup"
 ].map(name => [name, "readonly"]));
 
 export default [
@@ -20,7 +20,7 @@ export default [
   },
   {
     files: ["project-card.js"],
-    languageOptions: { globals: { renderProjectCard: "off", renderProjectImage: "off", renderShot: "off", escapeMarkup: "off" } }
+    languageOptions: { globals: { renderProjectCard: "off", renderProjectName: "off", renderProjectImage: "off", renderShot: "off", escapeMarkup: "off" } }
   },
   {
     files: ["data.js"],

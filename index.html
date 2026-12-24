@@ -109,10 +109,14 @@
 
   <!-- ============ PROJECTS ============ -->
   <section id="projects" aria-labelledby="projects-heading">
-    <div class="section-head">
-      <p class="eyebrow">// Projects</p>
-      <h2 class="text-display-medium wipe" id="projects-heading">Selected work.</h2>
-      <p class="quiet">Apps and systems I designed and built with AI agents, with my role made clear.</p>
+    <div class="section-head projects-head">
+      <div class="projects-intro">
+        <p class="eyebrow">// Projects</p>
+        <h2 class="text-display-medium wipe" id="projects-heading">Selected work.</h2>
+        <p class="quiet">Apps and systems I designed and built with AI agents, with my role made clear.</p>
+        <ul class="project-names mono" id="project-names"><!-- PROJECT_NAMES --></ul>
+      </div>
+      <canvas class="project-dots" aria-hidden="true"></canvas>
     </div>
 
     <div id="project-list"><!-- PROJECT_CARDS --></div>
@@ -164,7 +168,11 @@
     </div>
 
     <div class="about-aside">
-      <img src="assets/david-enitan.webp" width="800" height="800" alt="Portrait of David Enitan" loading="lazy" decoding="async">
+      <div class="about-me">
+        <img src="assets/david-enitan.webp" width="800" height="800" alt="Portrait of David Enitan" loading="lazy" decoding="async">
+        <p class="about-name">David Enitan</p>
+        <p class="quiet text-body-medium">Design Engineer · UI/UX Designer</p>
+      </div>
       <div class="whoami text-body-medium mono">
         <p class="quiet">whoami.sh</p>
         <p><span class="prompt">$</span> whoami</p>
@@ -194,7 +202,6 @@
 </main>
 
 <footer class="footer">
-  <p>Dave Hennit, David Enitan</p>
   <p>Designed by Dave Hennit</p>
   <p>&copy; <span id="year"></span> Dave Hennit.</p>
   <button class="footer-top" type="button">Back to top</button>
@@ -205,6 +212,7 @@
 <script src="common.js"></script>
 <script src="project-card.js"></script>
 <script src="script.js"></script>
+<script src="project-dots.js"></script>
 <script src="seat-rush.js"></script>
 </body>
 </html>

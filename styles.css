@@ -366,6 +366,17 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .section-head { padding: var(--space-4xl) var(--space-lg) var(--space-2xl); border-top: 1px solid var(--portfolio-color-outline-variant); }
 .section-head .quiet { max-width: 60ch; margin-top: var(--space-md); }
 
+/* The project names steer the dots beside them. */
+.projects-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xl); }
+.projects-intro { flex: 1 1 440px; min-width: 0; }
+.project-names { margin-top: var(--space-lg); letter-spacing: 0; }
+.project-names a { display: inline-block; padding-block: 10px; color: var(--portfolio-color-on-surface-variant); transition: color var(--dur-base) ease, translate var(--dur-slow) var(--ease-out); }
+.project-names a:is(:hover, :focus-visible, .on) { translate: 12px 0; color: var(--link); }
+.project-dots { flex: 1 1 340px; min-width: 0; max-width: 560px; aspect-ratio: 4 / 3; }
+@media (prefers-reduced-motion: reduce) {
+  .project-names a:is(:hover, :focus-visible, .on) { translate: none; }
+}
+
 .project-panel { display: flex; flex-wrap: wrap; border-top: 1px solid var(--portfolio-color-outline-variant); }
 .project-copy, .project-stage { min-width: 0; padding: var(--space-2xl) var(--space-lg); }
 .project-copy { flex: 1 1 440px; display: flex; flex-direction: column; gap: var(--space-md); }
@@ -428,7 +439,17 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .work-steps { max-width: 60ch; margin-block: var(--space-md) var(--space-xl); }
 .work-steps li + li { margin-top: var(--space-sm); }
 .about-aside { flex: 1 1 340px; min-width: 0; background: var(--portfolio-color-surface-container); }
-.about-aside img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 30%; }
+.about-me { display: grid; justify-items: center; gap: var(--space-xs); padding: var(--space-3xl) var(--space-lg) var(--space-lg); text-align: center; }
+.about-me img {
+  width: 144px; height: 144px; margin-bottom: 20px; border-radius: 50%; object-fit: cover; filter: grayscale(1);
+  box-shadow: 0 0 0 4px var(--portfolio-color-surface-container), 0 0 0 6px var(--portfolio-color-outline-variant);
+  transition: filter var(--dur-slow) ease, box-shadow var(--dur-slow) ease, scale var(--dur-slow) var(--ease-out);
+}
+.about-me:hover img { filter: none; scale: 1.04; box-shadow: 0 0 0 4px var(--portfolio-color-surface-container), 0 0 0 7px var(--portfolio-color-primary); }
+.about-name { font-weight: var(--portfolio-font-weight-medium); }
+/* No hover on touch screens, so the photo is always in colour there. */
+@media (hover: none) { .about-me img { filter: none; } }
+@media (prefers-reduced-motion: reduce) { .about-me:hover img { scale: none; } }
 .whoami { display: grid; gap: var(--space-sm); padding: var(--space-xl) var(--space-lg); overflow-wrap: anywhere; }
 .prompt { color: var(--portfolio-color-primary); }
 
@@ -497,6 +518,9 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .case-shots.phone { grid-template-columns: minmax(0, 280px); justify-content: center; }
 .case-demo { flex: 1.2 1 400px; display: flex; min-width: 0; padding: var(--space-xl) var(--space-lg); border-radius: var(--radius-md); background: var(--portfolio-color-surface-container); }
 .case-gallery.wide { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+.case-gallery.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.case-gallery.pair figure:last-child { grid-column: 1 / -1; }
+@media (max-width: 700px) { .case-gallery.pair { grid-template-columns: minmax(0, 1fr); } }
 .case-gallery.phone { grid-template-columns: minmax(0, 320px); }
 
 .table-scroll { overflow-x: auto; }

@@ -2,7 +2,7 @@
 /* exported renderStoryCards */
 function renderStoryCards() {
   return PROJECTS.filter(p => p.storyUrl).map(p => {
-    const image = p.images?.[p.storyImageIndex ?? 0];
+    const image = p.storyImage ?? p.images?.[p.storyImageIndex ?? 0];
     const badges = p.storyBadges ?? p.badges;
     const stack = p.storyStack ?? p.stack;
     const meta = [p.readingTime, p.dateCompleted && `Completed ${p.dateCompleted}`].filter(Boolean).join(" · ");

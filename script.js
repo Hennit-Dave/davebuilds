@@ -6,6 +6,8 @@
 function renderProjects() {
   const list = document.getElementById("project-list");
   if (list && !list.querySelector("article")) list.innerHTML = PROJECTS.filter(p => p.featured).map(renderProjectCard).join("");
+  const names = document.getElementById("project-names");
+  if (names && !names.children.length) names.innerHTML = PROJECTS.filter(p => p.featured).map(renderProjectName).join("");
 }
 
 // ---------------------------------------------------------------------------
