@@ -3,7 +3,7 @@ import globals from "globals";
 import html from "eslint-plugin-html";
 
 const shared = Object.fromEntries([
-  "PROJECTS", "SITE", "renderProjectCard", "renderProjectName", "renderProjectImage", "renderShot", "escapeMarkup"
+  "PROJECTS", "SITE", "createDotSounds", "renderProjectCard", "renderProjectName", "renderProjectImage", "renderShot", "escapeMarkup"
 ].map(name => [name, "readonly"]));
 
 export default [
@@ -25,6 +25,10 @@ export default [
   {
     files: ["data.js"],
     languageOptions: { globals: { PROJECTS: "off" } }
+  },
+  {
+    files: ["dot-sounds.js"],
+    languageOptions: { globals: { createDotSounds: "off" } }
   },
   {
     files: ["site.js"],

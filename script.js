@@ -90,9 +90,33 @@ function initSwapDemo() {
   button.addEventListener("click", () => player.take(step => (step + 1) % states.length));
 }
 
+// ---------------------------------------------------------------------------
+// The map pins beside "Open to remote roles". Each lands once when it comes into
+// view, and ripples again on hover once it has settled.
+// ---------------------------------------------------------------------------
+function initPins() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".availability").forEach(line => {
+    const pin = line.querySelector(".pin");
+    pin.classList.add("waiting");
+    new IntersectionObserver(([entry], io) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      pin.classList.replace("waiting", "landing");
+    }, { threshold: 1 }).observe(line);
+    pin.addEventListener("animationend", e => {
+      if (e.animationName === "pin-hop") pin.classList.remove("landing", "hopping");
+    });
+    line.addEventListener("pointerenter", () => {
+      if (!pin.matches(".waiting, .landing")) pin.classList.add("hopping");
+    });
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderProjects();
   initActiveNav();
   initRequestDemo();
   initSwapDemo();
+  initPins();
 });

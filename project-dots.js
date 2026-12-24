@@ -6,6 +6,12 @@ const DOT_COUNT = 300, DOT_GAP = 5.6, DOT_REACH = 46;
 
 // Rota: 201 dots draw the calendar and 33 draw each of its three shifts.
 const FRAME_DOTS = 201, SHIFTS = [[82, 112], [158, 166], [234, 220]];
+// Each project has its own five-step scale, in hertz, that always sounds in tune.
+const SCALES = {
+  "matinee": [196, 220, 261.6, 293.7, 329.6, 392, 440, 523.3],
+  "peerconnect": [261.6, 293.7, 329.6, 392, 440, 523.3, 587.3, 659.3],
+  "rota": [220, 261.6, 293.7, 329.6, 392, 440, 523.3, 587.3]
+};
 const TRADE_AFTER = 1600, TRADE_TIME = 1200;
 
 // Every picture is drawn on a 400 by 300 grid, as lines for the dots to sit on.
@@ -60,9 +66,11 @@ function initProjectDots() {
   const context = canvas?.getContext("2d");
   if (!context || !names.length) return;
 
+  const sounds = createDotSounds(document.querySelector(".dots-sound"));
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
   let picture = DOT_PICTURES[names[0].dataset.project], size = picture.size;
-  let frame = 0, tour = 0, shownAt = 0, colours = {}, pointer = null;
+  let frame = 0, tour = 0, shownAt = 0, colours = {}, pointer = null, brushed = -1;
+  let scale = SCALES[names[0].dataset.project];
   const dots = picture.points.map(([x, y], i) => ({ x, y, speedX: 0, speedY: 0, pull: 0.025 + 0.02 * Math.abs(Math.sin(i * 3.7)), colour: [0, 0, 0] }));
   const colourOf = i => colours[picture.tone?.(i) ?? "primary"];
 
@@ -79,8 +87,8 @@ function initProjectDots() {
   }
 
   function draw() {
-    const scale = canvas.width / 400;
-    context.setTransform(scale, 0, 0, scale, 0, 0);
+    const zoom = canvas.width / 400;
+    context.setTransform(zoom, 0, 0, zoom, 0, 0);
     context.clearRect(0, 0, 400, 300);
     dots.forEach(dot => {
       context.fillStyle = `rgb(${dot.colour.map(Math.round)})`;
@@ -130,19 +138,51 @@ function initProjectDots() {
     names.forEach(a => a.classList.toggle("on", a === name));
     if (picture !== DOT_PICTURES[name.dataset.project]) shownAt = 0;
     picture = DOT_PICTURES[name.dataset.project];
+    scale = SCALES[name.dataset.project];
     if (still.matches) rest();
     else wake();
   }
-  const take = e => { clearTimeout(tour); seen.disconnect(); show(e.currentTarget); };
-  names.forEach(a => { a.addEventListener("pointerenter", take); a.addEventListener("focus", take); });
+  // Scrolling can slide a name or the dots under a mouse that has not moved. Ignore that.
+  let mouse = null;
+  const unmoved = e => e.pointerType === "mouse" && e.screenX === mouse?.x && e.screenY === mouse.y;
+  ["pointerdown", "pointermove"].forEach(type => document.addEventListener(type, e => { mouse = { x: e.screenX, y: e.screenY }; }));
 
-  canvas.addEventListener("pointermove", e => {
-    if (still.matches || e.pointerType === "touch") return;
+  // Pressing a name points at it, focuses it and clicks it, so only the first is heard.
+  let heard = null;
+  const take = e => {
+    const name = e.currentTarget;
+    if (e.type === "pointerenter" && unmoved(e)) return;
+    if (e.type === "click" && heard === name) return;
+    clearTimeout(tour);
+    seen.disconnect();
+    show(name);
+    if (e.type === "focus" && heard === name && !name.matches(":focus-visible")) return;
+    heard = sounds.tune(scale) ? name : null;
+  };
+  names.forEach(a => ["pointerenter", "focus", "click"].forEach(type => a.addEventListener(type, take)));
+
+  // Moving nearest to a new dot plays its note. The dots step aside, so measure from
+  // where each one belongs.
+  function brush() {
+    const since = performance.now() - shownAt;
+    let near = -1, closest = DOT_REACH / 2;
+    dots.forEach((_, i) => {
+      const [x, y] = placeOf(i, since), distance = Math.hypot(x - pointer.x, y - pointer.y);
+      if (distance < closest) { closest = distance; near = i; }
+    });
+    if (near >= 0 && near !== brushed) sounds.note(scale, pointer.x / 400);
+    brushed = near;
+  }
+  function touchDots(e) {
+    if (still.matches || (e.type === "pointermove" && unmoved(e))) return;
     const box = canvas.getBoundingClientRect();
     pointer = { x: (e.clientX - box.left) * 400 / box.width, y: (e.clientY - box.top) * 300 / box.height };
+    brush();
     wake();
-  });
-  canvas.addEventListener("pointerleave", () => { if (pointer) { pointer = null; wake(); } });
+  }
+  const leaveDots = () => { if (pointer) { pointer = null; brushed = -1; wake(); } };
+  ["pointerdown", "pointermove"].forEach(type => canvas.addEventListener(type, touchDots));
+  ["pointerleave", "pointercancel"].forEach(type => canvas.addEventListener(type, leaveDots));
 
   // Canvas cannot read CSS variables, so take the current theme's tokens from the page.
   function readColours() {

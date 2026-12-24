@@ -1,35 +1,54 @@
 // ---------------------------------------------------------------------------
 // Shared across every page (index.html, davebuilds.html, davebuilds-*.html):
-// theme toggle, mobile menu, page transitions, footer back-to-top, footer year.
+// theme switch, mobile menu, page transitions, footer back-to-top, footer year.
 // Page-specific behavior (project rendering, TOC scrollspy, etc.) lives in
 // that page's own script.
 // ---------------------------------------------------------------------------
 
 // Initial data-theme is already set by the inline anti-flash script in
 // <head> (reads localStorage, falls back to prefers-color-scheme) — this
-// only wires up the toggle button and keeps the page live-synced to the
+// only wires up the sun and moon switch and keeps the page live-synced to the
 // OS/browser theme afterward.
 function initTheme() {
   const root = document.documentElement;
-  const toggle = document.getElementById("theme-toggle");
+  const choices = document.querySelectorAll("[data-set-theme]");
 
+  let chosen;
   const applyTheme = (theme) => {
+    chosen = theme;
     root.setAttribute("data-theme", theme);
-    if (toggle) toggle.setAttribute("aria-pressed", String(theme === "light"));
+    choices.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.setTheme === theme)));
   };
 
   applyTheme(root.getAttribute("data-theme") || "dark");
 
-  if (toggle) {
-    toggle.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      try { localStorage.setItem("theme", next); } catch { /* Theme still works without storage. */ }
-      applyTheme(next);
-    });
-  }
+  // The chosen theme opens as a circle growing from the button pressed (styles.css).
+  // Without support, or with reduced motion, the colours just change.
+  let latest;
+  const openTheme = (theme, button) => {
+    if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      applyTheme(theme);
+      return;
+    }
+    const { left, top, width, height } = button.getBoundingClientRect();
+    root.style.setProperty("--open-x", `${left + width / 2}px`);
+    root.style.setProperty("--open-y", `${top + height / 2}px`);
+    root.classList.add("theme-opening");
+    const opening = latest = document.startViewTransition(() => applyTheme(theme));
+    opening.ready.catch(() => { /* A quicker second press skipped this one. */ });
+    opening.finished.finally(() => { if (opening === latest) root.classList.remove("theme-opening"); });
+  };
+
+  choices.forEach(button => button.addEventListener("click", () => {
+    const { setTheme } = button.dataset;
+    if (setTheme === chosen) return;
+    chosen = setTheme;
+    try { localStorage.setItem("theme", setTheme); } catch { /* Theme still works without storage. */ }
+    openTheme(setTheme, button);
+  }));
 
   // Live-follow the device/browser theme in real time, in both directions.
-  // The toggle button still lets you flip it instantly for the current view,
+  // The switch still lets you flip it instantly for the current view,
   // but the next real OS/browser theme change always takes over again —
   // it's treated as the user's latest, most deliberate signal.
   const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
