@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  (function () {
+    var stored;
+    try { stored = localStorage.getItem('theme'); } catch { /* Use device theme when storage is unavailable. */ }
+    var theme = stored || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<title>PeerConnect — DaveBuilds | Dave Hennit</title>
+<meta name="description" content="PeerConnect is a peer tutoring web app for college and university students. A student posts a help request, matching tutors are notified in the app, one tutor claims it, and the two meet on an embedded video call and rate each other.">
+<link rel="canonical" href="https://www.davebuilds.design/davebuilds-peerconnect.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dave Hennit">
+<meta property="og:title" content="PeerConnect — DaveBuilds | Dave Hennit">
+<meta property="og:description" content="PeerConnect is a peer tutoring web app for college and university students. A student posts a help request, matching tutors are notified in the app, one tutor claims it, and the two meet on an embedded video call and rate each other.">
+<meta property="og:url" content="https://www.davebuilds.design/davebuilds-peerconnect.html">
+<meta property="og:image" content="https://www.davebuilds.design/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dave Hennit, Design Engineer and UI/UX Designer, with a portrait above the name">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@hennitdave">
+<meta name="twitter:title" content="PeerConnect — DaveBuilds | Dave Hennit">
+<meta name="twitter:description" content="PeerConnect is a peer tutoring web app for college and university students. A student posts a help request, matching tutors are notified in the app, one tutor claims it, and the two meet on an embedded video call and rate each other.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F1115'/%3E%3Ccircle cx='9' cy='16' r='2.4' fill='%234C8DFF'/%3E%3Ccircle cx='23' cy='9' r='2.4' fill='%23C2B8FF'/%3E%3Ccircle cx='23' cy='23' r='2.4' fill='%234C8DFF'/%3E%3Cpath d='M9 16L23 9M9 16L23 23' stroke='%238A93A0' stroke-width='1.4'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="portfolio-tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#story-main">Skip to content</a>
+
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<header class="nav" id="site-nav">
+  <div class="nav-inner container">
+    <a class="nav-logo" href="index.html#home" aria-label="Dave Hennit — home">Dave Hennit</a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-link" href="index.html#home">Home</a>
+      <a class="nav-link" href="index.html#projects">Projects</a>
+      <a class="nav-link active" href="davebuilds.html" aria-current="page">DaveBuilds</a>
+      <a class="nav-link" href="index.html#about">About</a>
+      <a class="nav-link" href="index.html#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.5M12 19v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12H5M19 12h2.5M4.2 19.8L6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="icon-btn nav-menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Primary mobile" hidden>
+    <a href="index.html#home">Home</a>
+    <a href="index.html#projects">Projects</a>
+    <a href="davebuilds.html" class="active" aria-current="page">DaveBuilds</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="story-main" tabindex="-1">
+  <header class="case-head">
+    <div class="case-intro">
+      <p class="eyebrow">// DaveBuilds</p>
+      <h1 class="text-display-small">PeerConnect</h1>
+      <p class="case-dek">A peer tutoring app, built solo on a $0 budget</p>
+      <p class="quiet text-body-medium mono">Next.js · TypeScript · Tailwind CSS · Supabase · TanStack Query · Zustand · Digital Samba · Vercel</p>
+      <div class="case-links">
+        <a class="btn btn-primary" href="https://peer-connect-tau.vercel.app">Live app</a>
+        <a class="btn btn-ghost" href="https://github.com/Hennit-Dave/PeerConnect">Code</a>
+      </div>
+    </div>
+    <div class="case-demo">
+      <!-- REQUEST_DEMO -->
+    </div>
+  </header>
+
+  <div class="case-body">
+    <aside class="case-aside">
+      <nav class="case-toc" aria-label="Table of contents">
+        <button class="toc-button text-label-large" type="button" aria-expanded="false" aria-controls="case-contents">Contents <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"/></svg></button>
+        <div class="toc-list text-body-medium">
+          <p class="mono quiet">On this page</p>
+          <span class="toc-dot" aria-hidden="true"></span>
+          <ul id="case-contents">
+            <li><a href="#overview" data-toc>The short version</a></li>
+            <li><a href="#problem" data-toc>The problem and who it’s for</a></li>
+            <li><a href="#constraints" data-toc>Constraints</a></li>
+            <li><a href="#how-it-works" data-toc>How it works</a></li>
+            <li><a href="#design" data-toc>Design decisions</a></li>
+            <li><a href="#engineering" data-toc>Engineering decisions</a></li>
+            <li><a href="#ai-agent" data-toc>Building with an AI agent</a></li>
+            <li><a href="#lessons" data-toc>What went wrong and what I learned</a></li>
+            <li><a href="#numbers" data-toc>By the numbers, honest limits and what’s next</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <article class="case-content">
+      <section id="overview">
+        <h2 class="wipe text-headline-medium">The short version</h2>
+        <div class="case-text">
+          <p>PeerConnect is a peer tutoring web app for college and university students. A student posts a help request, matching tutors are notified in the app, one tutor claims it, and the two meet on an embedded video call and rate each other. I built it solo as my capstone project, with no budget and no credit card on file, by directing an AI coding agent under a written rulebook. The rules that matter are enforced in the database, not the interface, and backed by 858 database test assertions and 245 unit tests.</p>
+          <div class="table-scroll" role="region" aria-label="The short version" tabindex="0">
+            <table class="case-table">
+              <tbody>
+                <tr><th scope="row">Role</th><td>Product, design and engineering, solo</td></tr>
+                <tr><th scope="row">Stack</th><td>Next.js 16, TypeScript, Tailwind CSS v4, TanStack Query, Zustand, Supabase (Postgres, Auth, Realtime, Edge Functions, pg_cron), Digital Samba video</td></tr>
+                <tr><th scope="row">Hosting</th><td>Vercel Hobby and Supabase free tier</td></tr>
+                <tr><th scope="row">Status</th><td>Live, MVP complete, in demo and polish</td></tr>
+                <tr><th scope="row">Live app</th><td><a class="link" href="https://peer-connect-tau.vercel.app">peer-connect-tau.vercel.app</a></td></tr>
+                <tr><th scope="row">Code</th><td><a class="link" href="https://github.com/Hennit-Dave/PeerConnect">Hennit-Dave/PeerConnect</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="problem">
+        <h2 class="wipe text-headline-medium">The problem and who it’s for</h2>
+        <div class="case-text">
+          <p>Students already help each other with coursework, but usually through scattered group chats with no structure: no way to ask for help in one specific subject, see who offers it, and settle on a time. PeerConnect puts that in one flow.</p>
+          <p>It is for students aged 18 or older at any school. There is one account type. For each subject, a person chooses whether they are seeking help or offering to tutor, so the same person can be a student in calculus and a tutor in biology.</p>
+          <p>There is no school roster, no LMS link and no <code>.edu</code> check. Eligibility is self-attested, and the interface says so: it is “confirmed by you”, never “verified”.</p>
+        </div>
+      </section>
+
+      <section id="constraints">
+        <h2 class="wipe text-headline-medium">Constraints</h2>
+        <div class="case-text">
+          <p>One developer, a $0 budget and no credit card anywhere, so every service had to have a free tier. That ruled out Firebase (Storage and Functions need a paid plan), push, email and SMS notifications, and anything outside a short, locked list of tools. The scope was a written PRD with 15 functional requirements, built in five phases. I only built the phase I was in.</p>
+          <div class="table-scroll" role="region" aria-label="Constraints" tabindex="0">
+            <table class="case-table">
+              <thead>
+                <tr><th scope="col">Phase</th><th scope="col">What it delivered</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">1. Foundation</th><td>Sign-up with an eligibility gate, profiles and subject tagging, guidelines page</td></tr>
+                <tr><th scope="row">2. Core Loop</th><td>Post a request, subject-match notifications, browse, claim, availability, slot booking, cancel</td></tr>
+                <tr><th scope="row">3. Session Delivery</th><td>Booking screen with both time zones, chat, embedded video call, reschedule</td></tr>
+                <tr><th scope="row">4. Trust and Feedback</th><td>Ratings, report and block, suspension screen, no-show sweep, notifications screen</td></tr>
+                <tr><th scope="row">5. Polish and Demo</th><td>Deployment, a proof run on the hosted app, phone fixes, README, demo</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works">
+        <h2 class="wipe text-headline-medium">How it works</h2>
+        <div class="case-text">
+          <figure class="flow">
+            <figcaption class="mono text-body-medium">A request becomes a rated session in seven steps</figcaption>
+            <ol>
+              <li><strong>Post a request</strong><span class="text-body-medium">1 to 5 subjects</span></li>
+              <li><strong>Tutors notified</strong><span class="text-body-medium">In-app, by subject</span></li>
+              <li><strong>Tutor claims it</strong><span class="text-body-medium">One transaction</span></li>
+              <li><strong>Booking and chat</strong><span class="text-body-medium">Chat opens at once</span></li>
+              <li><strong>Pick a time</strong><span class="text-body-medium">From tutor's hours</span></li>
+              <li><strong>Video call</strong><span class="text-body-medium">Opens 10 min early</span></li>
+              <li><strong>Rate each other</strong><span class="text-body-medium">Averages are public</span></li>
+            </ol>
+          </figure>
+          <p>This is the happy path. At any point either person can cancel, and a booking can be rescheduled twice, up to an hour before it starts. Either person can also report or block the other.</p>
+        </div>
+      </section>
+
+      <section id="design">
+        <h2 class="wipe text-headline-medium">Design decisions</h2>
+        <div class="case-text">
+          <p>The design rule was simple: nothing in a component is chosen by hand. Everything comes from tokens, and real apps are references for layout only.</p>
+          <ul>
+            <li><strong>Tokens only.</strong> Every colour, font, size, space, radius and shadow comes from the design tokens in the repo. No hex value, pixel value or font name is hardcoded in a component. Coral and red fills carry dark text, never white, to keep contrast at WCAG AA. There is no dark theme, on purpose.</li>
+            <li><strong>No component library.</strong> I built the components from Tailwind and the tokens instead of installing one, so the interface stays consistent and I understand every part of it.</li>
+            <li><strong>References for flow, not for looks.</strong> I studied how real products handle a tutor list (Preply), booking (Calendly), status badges (Dub) and a chat input (Attio), then built the layout and flow on my own tokens. I never copied their colours, fonts or copy.</li>
+            <li><strong>Phone first.</strong> Layouts are designed at 360 px wide, touch targets are at least 44 px, and every screen that loads data has a loading, an empty and an error state. I checked the result on a real iPhone and an Android phone.</li>
+            <li><strong>Honest wording.</strong> Eligibility is “confirmed by you”, never “verified”. Blocking someone does not tell them. A report alert carries ids only, so it never leaks the report text.</li>
+            <li><strong>Time you can trust.</strong> A booking shows the session time in both people’s local time, each labelled by name, so nobody has to do time zone maths.</li>
+            <li><strong>Less clutter on long lists.</strong> Sessions, your requests and chats are collapsible sections with counts. Upcoming and Active start open; Past and Closed start closed.</li>
+            <li><strong>Fixes from real devices.</strong> On iPhone the nav bar sat too low until I added safe-area padding, and the chat input was hidden by the keyboard until the chat was sized to the space above it. Both are fixed and confirmed on a real iPhone and Android phone.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="engineering">
+        <h2 class="wipe text-headline-medium">Engineering decisions</h2>
+        <div class="case-text">
+          <p>The main decision was where the rules live. A rule that only exists in a button or a component does not exist, because anyone can call the API directly. So business rules sit in the database as functions, triggers and row-level security policies, and the interface only mirrors them.</p>
+          <div class="table-scroll" role="region" aria-label="Engineering decisions" tabindex="0">
+            <table class="case-table">
+              <thead>
+                <tr><th scope="col">Rule</th><th scope="col">How it is enforced</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">One tutor per request</th><td><code>claim_request</code> runs in one transaction: it rejects suspended users, blocked pairs and your own request, then flips the request from open to claimed only if it is still open. If two tutors claim at once, one wins and the other gets an error.</td></tr>
+                <tr><th scope="row">One booking per slot</th><td>A single atomic update that only succeeds if the slot is not yet booked. Never read, then write.</td></tr>
+                <tr><th scope="row">Chat limits</th><td>A database trigger rejects the 21st message in any 60 seconds on one booking. Text only, and read-only once the booking is completed or cancelled.</td></tr>
+                <tr><th scope="row">Request cap</th><td>At most 5 open requests per person, checked in the database.</td></tr>
+                <tr><th scope="row">Blind ratings</th><td>Only participants of a completed booking can rate, one rating each. A trigger recalculates the average. Individual ratings stay private; only the average and the count are public.</td></tr>
+                <tr><th scope="row">Call timing</th><td>The call opens 10 minutes before the start, on the server’s clock, never the browser’s.</td></tr>
+                <tr><th scope="row">No-shows</th><td>Only an hourly job can mark a booking a no-show. No button or user action can.</td></tr>
+                <tr><th scope="row">Suspension</th><td>Every row-level security policy on all 13 tables checks that the acting user is not suspended.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>A few more choices shaped the codebase:</p>
+          <ul>
+            <li><strong>Scheduled work runs in Supabase.</strong> pg_cron calls Edge Functions for the nightly availability top-up, the daily request expiry and the hourly no-show sweep. Vercel Cron was out, because the free plan runs once a day.</li>
+            <li><strong>Server state in one place.</strong> TanStack Query holds everything fetched. Zustand holds interface state only. Route files compose components and contain no Supabase calls.</li>
+            <li><strong>Narrow doors.</strong> One module converts and formats time. One folder creates Supabase clients. The video SDK is touched in exactly one component, and the room link is hidden from clients by a column-level permission.</li>
+            <li><strong>Tested where the rules live.</strong> 34 pgTAP files (858 assertions) check the database rules, Deno tests cover the Edge Functions, and 245 unit tests cover the app code.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="ai-agent">
+        <h2 class="wipe text-headline-medium">Building with an AI agent</h2>
+        <div class="case-text">
+          <p>I built PeerConnect by directing a coding agent, not by typing every line myself. That only works if the agent has rules it cannot talk its way around, so most of my effort went into the rulebook and the review loop.</p>
+          <ul>
+            <li><strong>One rulebook.</strong> A single <code>AGENTS.md</code> file sets how the agent behaves. Every rule has an ID: locked choices (stack, tables, enum values), never-rules (what must never happen), boundaries, code standards and a definition of done. Detail files cover the database, security, uploads, the design system and git. Breaking a never-rule fails the task even if the code runs and the tests pass.</li>
+            <li><strong>The PRD decides what, the rulebook decides how.</strong> If they conflict, or the PRD is silent, the agent must stop and ask in a fixed format (what is blocked, what it read, the options, its recommendation, what it does meanwhile). Questions are logged in the repo. The answers I gave became numbered decisions that fill PRD gaps, such as how a booking works before a time is picked.</li>
+            <li><strong>Evidence, not claims.</strong> Every task ends with a report that lists each requirement as met, partial or not done, with the test that proves it. A rule marked met without evidence does not count.</li>
+            <li><strong>The agent cannot ship.</strong> Deny rules stop it from pushing, opening or merging pull requests, applying migrations to the hosted database, deploying, or reading the secrets file. I do those steps myself.</li>
+            <li><strong>A review loop.</strong> I used Claude as a second pair of eyes: it wrote the agent’s prompts and read each diff and report before I pushed. For the file split that kept every source file under the size limit, it checked that the diff only moved code and changed imports.</li>
+          </ul>
+          <p>Both the agent and the reviewer got things wrong. A “missing” subject filter turned out to be correct behaviour: it only lists subjects from other people’s open requests. A pull request description was committed to the repo by mistake and removed in a follow-up. I caught both by testing the real behaviour with a second account and by reading the diff, which is why I keep those steps.</p>
+          <p>I am a designer who learned to build by directing and reviewing. This case study shows how I run an agent: the decisions are mine, the rules are written down, and nothing ships without evidence.</p>
+        </div>
+      </section>
+
+      <section id="lessons">
+        <h2 class="wipe text-headline-medium">What went wrong and what I learned</h2>
+        <div class="case-text">
+          <p>The hosted app taught me more than the local one. A proof run with two real accounts found problems that no local test could.</p>
+          <div class="table-scroll" role="region" aria-label="What went wrong and what I learned" tabindex="0">
+            <table class="case-table">
+              <thead>
+                <tr><th scope="col">What happened</th><th scope="col">What I changed</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">New Supabase projects give the <code>service_role</code> no default table privileges. Creating a video room failed on the hosted app while passing locally.</th><td>Added the missing grants and now check them on hosted whenever an Edge Function touches a table.</td></tr>
+                <tr><th scope="row">The scheduled no-show sweep timed out at 5 seconds while the function was still starting.</th><td>Raised the wait to 30 seconds in a new migration.</td></tr>
+                <tr><th scope="row">The offline layer did not work. <code>next-pwa</code> never registers its service worker in a Next.js App Router app, and the build that makes it work first lost all Tailwind styles.</th><td>Skipped the service worker for now rather than ship a half-working one. The experiment sits on a separate branch as learning work.</td></tr>
+                <tr><th scope="row">Email and password sign-up only reaches Supabase team members, because the free built-in sender is limited.</th><td>Testers use Google sign-in. Custom email would need a service outside the free, locked list, so it waits for a deliberate decision.</td></tr>
+                <tr><th scope="row">On iPhone the nav bar sat too low and the keyboard covered the chat.</th><td>Safe-area padding, then a chat sized to the space above the keyboard. Confirmed on iPhone and Android.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The lesson underneath all five: a feature that passes its tests in one environment is not proven. I only counted something as done once I had seen it work on the deployed app, on a real phone.</p>
+        </div>
+      </section>
+
+      <section id="numbers">
+        <h2 class="wipe text-headline-medium">By the numbers, honest limits and what’s next</h2>
+        <div class="case-text">
+          <p>PeerConnect covers the MVP defined in the PRD, on a free stack.</p>
+          <div class="table-scroll" role="region" aria-label="By the numbers, honest limits and what’s next" tabindex="0">
+            <table class="case-table">
+              <thead>
+                <tr><th scope="col">Measure</th><th scope="col">Count</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Database tables</th><td>13</td></tr>
+                <tr><th scope="row">Migrations</th><td>46</td></tr>
+                <tr><th scope="row">Edge Functions</th><td>5</td></tr>
+                <tr><th scope="row">pgTAP test files / assertions</th><td>34 / 858</td></tr>
+                <tr><th scope="row">Unit tests</th><td>245</td></tr>
+                <tr><th scope="row">Pull requests</th><td>44</td></tr>
+                <tr><th scope="row">Monthly cost</th><td>$0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>What it does not do yet, stated plainly:</p>
+          <ul>
+            <li>Eligibility is self-attested. Nothing checks that someone is an adult student.</li>
+            <li>There is no service worker yet, so no offline shell.</li>
+            <li>Email and password sign-up only reaches Supabase team members until custom email is set up.</li>
+            <li>The free Supabase project pauses after about a week idle, which also stops the scheduled jobs. I wake it before any demo.</li>
+            <li>Notifications are in-app only. There is no email, push or SMS, by design.</li>
+            <li>Moderation is manual. A report sends me a Slack alert with ids only, and I suspend accounts by hand in the table editor.</li>
+            <li>A booking is completed when someone presses the app’s own Leave call button. If people end the call another way, it can stay open and the hourly job may later mark it a no-show. I accepted this trade-off in the spec and it is on my list to tighten.</li>
+          </ul>
+          <p>Next is PWA hardening as learning work, with Capacitor as a stretch. Real use is a separate gate: it needs custom email, a moderation panel and a report and suspension policy, none of which are in the MVP.</p>
+        </div>
+      </section>
+
+      <p class="case-end"><a class="link" href="index.html#projects">Back to selected work</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>Dave Hennit, David Enitan</p>
+  <p>Designed by Dave Hennit</p>
+  <p>&copy; <span id="year"></span> Dave Hennit.</p>
+  <button class="footer-top" type="button">Back to top</button>
+</footer>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="story.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

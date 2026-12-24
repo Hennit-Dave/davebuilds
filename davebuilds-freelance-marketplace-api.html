@@ -79,95 +79,124 @@
 </header>
 
 <main id="story-main" tabindex="-1">
-  <header class="story-header container">
-    <p class="eyebrow">// DaveBuilds</p>
-    <h1 class="story-title">Freelance Marketplace API</h1>
-    <p class="story-dek">A public API, built one slice at a time with an AI agent and checked against real services.</p>
-    <div class="project-status"><span class="status-badge">AI-assisted</span><span class="status-badge">Bootcamp project</span></div>
-    <div class="story-links">
-      <a class="btn btn-primary" href="https://freelancemarketplaceapi.vercel.app/consumer">Live consumer page <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg></a>
-      <a class="btn btn-ghost" href="https://github.com/Hennit-Dave/freelancemarketplace-API">GitHub <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg></a>
+  <header class="case-head">
+    <div class="case-intro">
+      <p class="eyebrow">// DaveBuilds</p>
+      <h1 class="text-display-small">Freelance Marketplace API</h1>
+      <p class="case-dek">A public API, built one slice at a time with an AI agent and checked against real services.</p>
+      <p class="quiet text-body-medium">AI-assisted, Bootcamp project</p>
+      <div class="case-links">
+        <a class="btn btn-primary" href="https://freelancemarketplaceapi.vercel.app/consumer">Live consumer page</a>
+        <a class="btn btn-ghost" href="https://github.com/Hennit-Dave/freelancemarketplace-API">GitHub</a>
+      </div>
+    </div>
+    <div class="case-shots wide">
+      <!-- API_SCREENSHOT -->
     </div>
   </header>
-  <div class="container case-study-image"><!-- API_SCREENSHOT --></div>
-  <div class="container story-layout">
-    <aside class="story-toc" aria-label="Table of contents">
-      <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="case-contents">Contents <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"/></svg></button>
-      <p class="toc-label">On this page</p>
-      <ul id="case-contents">
-        <li><a href="#problem" data-toc>Problem</a></li>
-        <li><a href="#my-role" data-toc>My role</a></li>
-        <li><a href="#process" data-toc>Process</a></li>
-        <li><a href="#key-decisions" data-toc>Key decisions</a></li>
-        <li><a href="#result" data-toc>Result</a></li>
-        <li><a href="#differently" data-toc>What I'd do differently</a></li>
-      </ul>
+
+  <div class="case-body">
+    <aside class="case-aside">
+      <nav class="case-toc" aria-label="Table of contents">
+        <button class="toc-button text-label-large" type="button" aria-expanded="false" aria-controls="case-contents">Contents <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"/></svg></button>
+        <div class="toc-list text-body-medium">
+          <p class="mono quiet">On this page</p>
+          <span class="toc-dot" aria-hidden="true"></span>
+          <ul id="case-contents">
+            <li><a href="#problem" data-toc>Problem</a></li>
+            <li><a href="#my-role" data-toc>My role</a></li>
+            <li><a href="#process" data-toc>Process</a></li>
+            <li><a href="#key-decisions" data-toc>Key decisions</a></li>
+            <li><a href="#result" data-toc>Result</a></li>
+            <li><a href="#differently" data-toc>What I'd do differently</a></li>
+          </ul>
+        </div>
+      </nav>
     </aside>
-    <article class="story-content">
-      <section class="story-section" id="problem">
-        <h2>Problem</h2>
-        <p>This was Task 1 of the Product Engineering Bootcamp: build a public API, deploy it and prove it works from outside its own codebase. I wanted to practise versioned paths, pagination, useful error codes, rate limiting and documentation someone else could follow.</p>
-        <p>The API exposes five resources — freelancers, clients, gigs, orders and reviews — plus order creation. The consumer page lists gigs with a category filter. Its contents are seeded sample data.</p>
-      </section>
-      <section class="story-section" id="my-role">
-        <h2>My role</h2>
-        <p>I chose the marketplace and how the five resources connect. I drafted the brief, <code>AGENTS.md</code>, Prisma schema and seed script with Claude, then directed Antigravity to build the API one slice at a time.</p>
-        <p>I set up Neon, Upstash and Vercel, tested each slice against the real services, and debugged the live deployment. This was AI-assisted development with my direction, review and testing.</p>
-      </section>
-      <section class="story-section" id="process">
-        <h2>Process</h2>
-        <p>The stack was Next.js 14 (App Router), strict TypeScript, Prisma, PostgreSQL on Neon, Zod, Upstash Redis and Vercel.</p>
-        <p>I gave the agent these slices, in order:</p>
-        <ol>
-          <li>Scaffold, validation, pagination, filters, sorting and response envelopes.</li>
-          <li>Neon migration and seed.</li>
-          <li>Rate limiting with Upstash.</li>
-          <li>Bad-input checks.</li>
-          <li>README.</li>
-          <li>Vercel deployment.</li>
-          <li>Consumer page.</li>
-        </ol>
-        <p>The seed contained 150 freelancers, 200 clients, 372 gigs, 400 orders and 65 reviews. These were sample records, not users. Running the seed again skipped existing data.</p>
-        <p>I checked unit tests and real responses from Neon and Upstash. Both database URLs initially pointed at the pooled Neon endpoint, so I changed <code>DIRECT_URL</code> to the unpooled endpoint.</p>
-        <p>Not every suggestion I made was right. I proposed <code>timeout: 0</code> for the rate limiter; the agent checked the library source and showed why that change was wrong, so I left it alone.</p>
-        <p>The Upstash URL first had stray whitespace, then was invalid, causing the limiter to fail closed with 503 responses. My network also rotated IP addresses between requests, which made the limiter look broken. Testing from a stable connection separated the network issue from the API behavior.</p>
-      </section>
-      <section class="story-section" id="key-decisions">
-        <h2>Key decisions</h2>
-        <ul>
-          <li><strong>cuid IDs.</strong> Non-sequential IDs avoid the simple counting pattern of sequential IDs; they do not replace authorization.</li>
-          <li><strong>Offset pagination with a limit of 100.</strong> A request for <code>limit=5000</code> is clamped to 100. It keeps responses bounded, but changing data can cause skipped or repeated rows between pages.</li>
-          <li><strong>Consistent response shapes.</strong> Success uses <code>{ data, meta }</code>; failures use <code>{ error: { code, message } }</code> with an appropriate HTTP status.</li>
-          <li><strong>100 requests per minute per IP, failing closed.</strong> A Redis outage produces 503 responses instead of leaving the API unmetered. The tradeoff is that a Redis outage also makes the API unavailable.</li>
-          <li><strong>Snapshot order prices.</strong> Changing a freelancer's price later must not change the price recorded for an existing order.</li>
-        </ul>
-      </section>
-      <section class="story-section" id="result">
-        <h2>Result</h2>
-        <p>The API and consumer page were deployed to Vercel. My project notes record seven passing tests on main and a stable-connection check where 100 requests succeeded, followed by 429 responses with a <code>Retry-After</code> header and the standard error body.</p>
-        <p>These are recorded project checks, not a fresh test run performed for this portfolio. The notes also record these input checks:</p>
-        <div class="table-scroll" role="region" aria-label="Input check results" tabindex="0">
-          <table class="story-table">
-            <thead>
-              <tr><th scope="col">Request</th><th scope="col">Status and error code</th><th scope="col">What it shows</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><code>GET /api/v1/gigs?limit=5000</code></td><td>200, 100 records, <code>meta.limit</code> 100</td><td>The limit is clamped to the maximum of 100</td></tr>
-              <tr><td><code>GET /api/v1/gigs?offset=-1</code></td><td>400 <code>BAD_REQUEST</code></td><td>Rejects a negative offset</td></tr>
-              <tr><td><code>GET /api/v1/gigs?sort=unknown</code></td><td>400 <code>BAD_REQUEST</code></td><td>Rejects an unknown sort field</td></tr>
-              <tr><td><code>GET /api/v1/gigs/not-a-valid-id</code></td><td>400 <code>BAD_REQUEST</code></td><td>Rejects a malformed ID</td></tr>
-              <tr><td><code>POST /api/v1/orders</code> with only a valid-format <code>gigId</code></td><td>422 <code>VALIDATION_ERROR</code> naming <code>clientId</code></td><td>Names the missing required field</td></tr>
-            </tbody>
-          </table>
+
+    <article class="case-content">
+      <section id="problem">
+        <h2 class="wipe text-headline-medium">Problem</h2>
+        <div class="case-text">
+          <p>This was Task 1 of the Product Engineering Bootcamp: build a public API, deploy it and prove it works from outside its own codebase. I wanted to practise versioned paths, pagination, useful error codes, rate limiting and documentation someone else could follow.</p>
+          <p>The API exposes five resources — freelancers, clients, gigs, orders and reviews — plus order creation. The consumer page lists gigs with a category filter. Its contents are seeded sample data.</p>
         </div>
       </section>
-      <section class="story-section" id="differently">
-        <h2>What I'd do differently</h2>
-        <p>Authentication on write endpoints comes first: at the point documented in my notes, anyone could create an order for any <code>clientId</code>. An idempotency key comes next, because repeating a valid request creates another order.</p>
-        <p>Per-IP rate limiting can be bypassed by rotating IPs, and offset pagination can skip or duplicate rows when data changes. The documented version also lacks CORS headers, CI and a license.</p>
-        <p>I would bring the idempotency approach from <a class="inline-link" href="https://github.com/Hennit-Dave/orderconfirmationjobs">Order Confirmation Jobs</a> into the order-creation endpoint after adding authentication.</p>
+
+      <section id="my-role">
+        <h2 class="wipe text-headline-medium">My role</h2>
+        <div class="case-text">
+          <p>I chose the marketplace and how the five resources connect. I drafted the brief, <code>AGENTS.md</code>, Prisma schema and seed script with Claude, then directed Antigravity to build the API one slice at a time.</p>
+          <p>I set up Neon, Upstash and Vercel, tested each slice against the real services, and debugged the live deployment. This was AI-assisted development with my direction, review and testing.</p>
+        </div>
       </section>
-      <a class="inline-link" href="index.html#projects"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg> Back to selected work</a>
+
+      <section id="process">
+        <h2 class="wipe text-headline-medium">Process</h2>
+        <div class="case-text">
+          <p>The stack was Next.js 14 (App Router), strict TypeScript, Prisma, PostgreSQL on Neon, Zod, Upstash Redis and Vercel.</p>
+          <p>I gave the agent these slices, in order:</p>
+          <ol>
+            <li>Scaffold, validation, pagination, filters, sorting and response envelopes.</li>
+            <li>Neon migration and seed.</li>
+            <li>Rate limiting with Upstash.</li>
+            <li>Bad-input checks.</li>
+            <li>README.</li>
+            <li>Vercel deployment.</li>
+            <li>Consumer page.</li>
+          </ol>
+          <p>The seed contained 150 freelancers, 200 clients, 372 gigs, 400 orders and 65 reviews. These were sample records, not users. Running the seed again skipped existing data.</p>
+          <p>I checked unit tests and real responses from Neon and Upstash. Both database URLs initially pointed at the pooled Neon endpoint, so I changed <code>DIRECT_URL</code> to the unpooled endpoint.</p>
+          <p>Not every suggestion I made was right. I proposed <code>timeout: 0</code> for the rate limiter; the agent checked the library source and showed why that change was wrong, so I left it alone.</p>
+          <p>The Upstash URL first had stray whitespace, then was invalid, causing the limiter to fail closed with 503 responses. My network also rotated IP addresses between requests, which made the limiter look broken. Testing from a stable connection separated the network issue from the API behavior.</p>
+        </div>
+      </section>
+
+      <section id="key-decisions">
+        <h2 class="wipe text-headline-medium">Key decisions</h2>
+        <div class="case-text">
+          <ul>
+            <li><strong>cuid IDs.</strong> Non-sequential IDs avoid the simple counting pattern of sequential IDs; they do not replace authorization.</li>
+            <li><strong>Offset pagination with a limit of 100.</strong> A request for <code>limit=5000</code> is clamped to 100. It keeps responses bounded, but changing data can cause skipped or repeated rows between pages.</li>
+            <li><strong>Consistent response shapes.</strong> Success uses <code>{ data, meta }</code>; failures use <code>{ error: { code, message } }</code> with an appropriate HTTP status.</li>
+            <li><strong>100 requests per minute per IP, failing closed.</strong> A Redis outage produces 503 responses instead of leaving the API unmetered. The tradeoff is that a Redis outage also makes the API unavailable.</li>
+            <li><strong>Snapshot order prices.</strong> Changing a freelancer's price later must not change the price recorded for an existing order.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="result">
+        <h2 class="wipe text-headline-medium">Result</h2>
+        <div class="case-text">
+          <p>The API and consumer page were deployed to Vercel. My project notes record seven passing tests on main and a stable-connection check where 100 requests succeeded, followed by 429 responses with a <code>Retry-After</code> header and the standard error body.</p>
+          <p>These are recorded project checks, not a fresh test run performed for this portfolio. The notes also record these input checks:</p>
+          <div class="table-scroll" role="region" aria-label="Input check results" tabindex="0">
+            <table class="case-table">
+              <thead>
+                <tr><th scope="col">Request</th><th scope="col">Status and error code</th><th scope="col">What it shows</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>GET /api/v1/gigs?limit=5000</code></td><td>200, 100 records, <code>meta.limit</code> 100</td><td>The limit is clamped to the maximum of 100</td></tr>
+                <tr><td><code>GET /api/v1/gigs?offset=-1</code></td><td>400 <code>BAD_REQUEST</code></td><td>Rejects a negative offset</td></tr>
+                <tr><td><code>GET /api/v1/gigs?sort=unknown</code></td><td>400 <code>BAD_REQUEST</code></td><td>Rejects an unknown sort field</td></tr>
+                <tr><td><code>GET /api/v1/gigs/not-a-valid-id</code></td><td>400 <code>BAD_REQUEST</code></td><td>Rejects a malformed ID</td></tr>
+                <tr><td><code>POST /api/v1/orders</code> with only a valid-format <code>gigId</code></td><td>422 <code>VALIDATION_ERROR</code> naming <code>clientId</code></td><td>Names the missing required field</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="differently">
+        <h2 class="wipe text-headline-medium">What I'd do differently</h2>
+        <div class="case-text">
+          <p>Authentication on write endpoints comes first: at the point documented in my notes, anyone could create an order for any <code>clientId</code>. An idempotency key comes next, because repeating a valid request creates another order.</p>
+          <p>Per-IP rate limiting can be bypassed by rotating IPs, and offset pagination can skip or duplicate rows when data changes. The documented version also lacks CORS headers, CI and a license.</p>
+          <p>I would bring the idempotency approach from <a class="link" href="https://github.com/Hennit-Dave/orderconfirmationjobs">Order Confirmation Jobs</a> into the order-creation endpoint after adding authentication.</p>
+        </div>
+      </section>
+
+      <p class="case-end"><a class="link" href="index.html#projects">Back to selected work</a></p>
     </article>
   </div>
 </main>

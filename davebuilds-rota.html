@@ -77,156 +77,176 @@
 </header>
 
 <main id="story-main" tabindex="-1">
-  <header class="story-header container">
-    <p class="eyebrow">// DaveBuilds</p>
-    <h1 class="story-title">Rota</h1>
-    <p class="story-dek">A shift-scheduling mobile app for small teams like cafés, clinics and shops, with role-based permissions, shift swaps, offline schedules and server-prorated per-seat billing.</p>
-    <div class="project-status"><span class="status-badge">Live API</span><span class="status-badge">Android build</span><span class="status-badge">AI-assisted</span></div>
-    <div class="story-meta"><span>Nov 10, 2026</span><span>6 min read</span><span>Bootcamp graduation project</span></div>
-    <div class="story-links">
-      <a class="btn btn-primary" href="https://expo.dev/accounts/hennitdave/projects/rota/builds/a7d7a16c-6699-493a-b139-c7ce640d1c9f">Android build <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg></a>
-      <a class="btn btn-ghost" href="https://github.com/Hennit-Dave/rota">Code and docs <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg></a>
-      <a class="btn btn-ghost" href="https://lnkd.in/p/dn2k73bD">Demo video <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg></a>
+  <header class="case-head">
+    <div class="case-intro">
+      <p class="eyebrow">// DaveBuilds</p>
+      <h1 class="text-display-small">Rota</h1>
+      <p class="case-dek">A shift-scheduling mobile app for small teams like cafés, clinics and shops, with role-based permissions, shift swaps, offline schedules and server-prorated per-seat billing.</p>
+      <p class="quiet text-body-medium">Live API, Android build, AI-assisted</p>
+      <p class="quiet text-body-medium mono">Nov 10, 2026 · 6 min read · Bootcamp graduation project</p>
+      <div class="case-links">
+        <a class="btn btn-primary" href="https://expo.dev/accounts/hennitdave/projects/rota/builds/a7d7a16c-6699-493a-b139-c7ce640d1c9f">Android build</a>
+        <a class="btn btn-ghost" href="https://github.com/Hennit-Dave/rota">Code and docs</a>
+        <a class="btn btn-ghost" href="https://lnkd.in/p/dn2k73bD">Demo video</a>
+      </div>
+    </div>
+    <div class="case-shots phone">
+      <figure class="rise">
+        <a href="assets/projects/rota-team-720.jpg" aria-label="View full screenshot: Rota mobile app Team screen for Dave's Cafe listing three active members with Owner and Staff roles">
+          <img src="assets/projects/rota-team-360.jpg" srcset="assets/projects/rota-team-360.jpg 360w, assets/projects/rota-team-720.jpg 720w"
+            sizes="(max-width: 600px) 68vw, 280px" width="720" height="1600"
+            alt="Rota mobile app Team screen for Dave's Cafe listing three active members with Owner and Staff roles" loading="lazy" decoding="async">
+        </a>
+        <figcaption class="quiet text-body-medium">Team roster showing Owner and Staff roles</figcaption>
+      </figure>
     </div>
   </header>
 
-  <div class="container case-study-image portrait-hero single">
-    <figure class="project-figure portrait">
-      <a href="assets/projects/rota-team-720.jpg" aria-label="View full screenshot: Rota mobile app Team screen for Dave's Cafe listing three active members with Owner and Staff roles">
-        <img src="assets/projects/rota-team-360.jpg" srcset="assets/projects/rota-team-360.jpg 360w, assets/projects/rota-team-720.jpg 720w"
-          sizes="(max-width: 600px) 68vw, 280px" width="720" height="1600"
-          alt="Rota mobile app Team screen for Dave's Cafe listing three active members with Owner and Staff roles" loading="lazy" decoding="async">
-      </a>
-      <figcaption>Team roster showing Owner and Staff roles</figcaption>
-    </figure>
-  </div>
-
-  <div class="container story-layout">
-    <aside class="story-toc" aria-label="Table of contents">
-      <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="case-contents">Contents <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"/></svg></button>
-      <p class="toc-label">On this page</p>
-      <ul id="case-contents">
-        <li><a href="#overview" data-toc>Overview</a></li>
-        <li><a href="#problem" data-toc>Problem &amp; constraints</a></li>
-        <li><a href="#key-decisions" data-toc>Key decisions</a></li>
-        <li><a href="#design" data-toc>Design &amp; UX</a></li>
-        <li><a href="#result" data-toc>Results</a></li>
-        <li><a href="#lessons" data-toc>What went wrong</a></li>
-        <li><a href="#next" data-toc>What I'd do next</a></li>
-      </ul>
+  <div class="case-body">
+    <aside class="case-aside">
+      <nav class="case-toc" aria-label="Table of contents">
+        <button class="toc-button text-label-large" type="button" aria-expanded="false" aria-controls="case-contents">Contents <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"/></svg></button>
+        <div class="toc-list text-body-medium">
+          <p class="mono quiet">On this page</p>
+          <span class="toc-dot" aria-hidden="true"></span>
+          <ul id="case-contents">
+            <li><a href="#overview" data-toc>Overview</a></li>
+            <li><a href="#problem" data-toc>Problem &amp; constraints</a></li>
+            <li><a href="#key-decisions" data-toc>Key decisions</a></li>
+            <li><a href="#design" data-toc>Design &amp; UX</a></li>
+            <li><a href="#result" data-toc>Results</a></li>
+            <li><a href="#lessons" data-toc>What went wrong</a></li>
+            <li><a href="#next" data-toc>What I'd do next</a></li>
+          </ul>
+        </div>
+      </nav>
     </aside>
 
-    <article class="story-content">
-      <section class="story-section" id="overview">
-        <h2>Overview</h2>
-        <p>Rota is a shift-scheduling mobile app for small teams like cafés, clinics and shops. An owner publishes shifts, staff see their week, request swaps and get notified, and the team pays a monthly per-seat subscription that our own server prorates.</p>
-        <p>I designed it in Figma and built it end to end in about four weeks as my graduation project for the Dev and Design HQ Product Design and Engineering Bootcamp, working with AI coding agents driven by one shared rules file and reviewing every slice before it shipped.</p>
-        <div class="table-scroll" role="region" aria-label="Project overview and stack" tabindex="0">
-          <table class="story-table">
-            <tbody>
-              <tr><th scope="row">Role</th><td>Product designer and developer (design, mobile app, API, infrastructure, docs)</td></tr>
-              <tr><th scope="row">Timeline</th><td>October to November 2026, about 4 weeks</td></tr>
-              <tr><th scope="row">App</th><td>React Native + Expo, TypeScript, TanStack Query</td></tr>
-              <tr><th scope="row">Server</th><td>Node.js + Express, Prisma, Zod, BullMQ</td></tr>
-              <tr><th scope="row">Data</th><td>PostgreSQL on two Neon shards with read replicas, Valkey</td></tr>
-              <tr><th scope="row">Services</th><td>Stripe (test mode), Resend, Expo push, Sentry, Northflank</td></tr>
-            </tbody>
-          </table>
+    <article class="case-content">
+      <section id="overview">
+        <h2 class="wipe text-headline-medium">Overview</h2>
+        <div class="case-text">
+          <p>Rota is a shift-scheduling mobile app for small teams like cafés, clinics and shops. An owner publishes shifts, staff see their week, request swaps and get notified, and the team pays a monthly per-seat subscription that our own server prorates.</p>
+          <p>I designed it in Figma and built it end to end in about four weeks as my graduation project for the Dev and Design HQ Product Design and Engineering Bootcamp, working with AI coding agents driven by one shared rules file and reviewing every slice before it shipped.</p>
+          <div class="table-scroll" role="region" aria-label="Project overview and stack" tabindex="0">
+            <table class="case-table">
+              <tbody>
+                <tr><th scope="row">Role</th><td>Product designer and developer (design, mobile app, API, infrastructure, docs)</td></tr>
+                <tr><th scope="row">Timeline</th><td>October to November 2026, about 4 weeks</td></tr>
+                <tr><th scope="row">App</th><td>React Native + Expo, TypeScript, TanStack Query</td></tr>
+                <tr><th scope="row">Server</th><td>Node.js + Express, Prisma, Zod, BullMQ</td></tr>
+                <tr><th scope="row">Data</th><td>PostgreSQL on two Neon shards with read replicas, Valkey</td></tr>
+                <tr><th scope="row">Services</th><td>Stripe (test mode), Resend, Expo push, Sentry, Northflank</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      <section class="story-section" id="problem">
-        <h2>Problem &amp; constraints</h2>
-        <p>Small teams still run their week from a group chat and a spreadsheet, and the cracks show at the edges: a swap agreed in a message that the manager never saw, a new hire who joins without the latest schedule, a shift changed the night before that nobody noticed.</p>
-        <p>Rota's job is to make the schedule the single place the truth lives, for three roles:</p>
-        <ul>
-          <li><strong>Owner:</strong> runs the team and its billing, with full control.</li>
-          <li><strong>Manager:</strong> creates and edits shifts, approves swaps.</li>
-          <li><strong>Staff:</strong> sees their own week, requests swaps, sets their own notification preferences.</li>
-        </ul>
-        <p>The hard part is not the screens. It is making sure each person only ever sees and changes what their role allows, that money is always right, and that nothing silently goes missing when a phone is offline or a server restarts.</p>
-        <p>Before writing any code, I wrote six hard rules every agent and every pull request had to follow:</p>
-        <ol>
-          <li><strong>Free infrastructure only.</strong> Every service on a free plan, with spending blocked rather than just alerted.</li>
-          <li><strong>No money logic in the app.</strong> The phone never calculates a price, a credit or a total. Every figure it shows comes from the server.</li>
-          <li><strong>Every permission decision on the server.</strong> Never trust a user, role, team or amount sent by the client.</li>
-          <li><strong>Money as whole cents, never floating point,</strong> and billing records that can never be edited, only added to.</li>
-          <li><strong>The database first, then the queue.</strong> Any work that must happen (emails, renewals, payment processing) is recorded in Postgres before it is queued, so a lost queue job can always be recovered.</li>
-          <li><strong>Stripe in test mode only.</strong> This integration uses Stripe test mode only. Live-payment eligibility has not been verified.</li>
-        </ol>
-      </section>
-
-      <section class="story-section" id="key-decisions">
-        <h2>Key decisions</h2>
-        <p>Each of these is recorded as a decision record in the repo, with the options I rejected and the trade-off I accepted. The three hardest were proration, Postgres before the queue, and sharding with read-your-own-writes: each one had a wrong answer that would have looked correct in testing.</p>
-        <p>The app only ever talks to the API. Stripe's webhooks land at the API too, and the slow work (payment processing, emails, push) runs on the worker through the queue.</p>
-        <ol>
-          <li><strong>We calculate proration, not Stripe.</strong> Teams change plans and seats mid-month, so a charge has to be prorated. Instead of handing that to Stripe Subscriptions, our server holds the plan, seats and billing period, works out the exact amount in whole cents, and Stripe only collects what we already calculated. The trade-off is more code to own, in exchange for billing logic I can test case by case and explain line by line.</li>
-          <li><strong>Only a verified webhook decides a payment.</strong> The app never decides that a payment succeeded. Stripe's signed webhook is checked against the raw request, recorded once in Postgres (duplicates are ignored by event ID), and only then processed by a background job. Billing records are append-only: the database itself refuses edits and deletes, so a correction is always a new row.</li>
-          <li><strong>Postgres is the source of truth, the queue is just delivery.</strong> Background work runs on BullMQ, but every job starts as a row in Postgres. A sweep inside the worker checks for unfinished rows and puts any missing jobs back in the queue. I proved this on the live deploy by deleting a job from the queue and watching the sweep restore it without a restart.</li>
-          <li><strong>Two database shards, read replicas, and read-your-own-writes.</strong> Teams are split across two Postgres databases by team ID. Three read-heavy screens (calendar, activity feed, roster) read from replicas, while every login, permission and billing check stays on the primary, because an old answer there could let a removed user back in. After someone writes, their own reads go to the primary for 5 seconds so they never see stale data.</li>
-          <li><strong>Setting up credentials after a security warning.</strong> Days before I deployed, Northflank emailed customers to say that secrets stored on the platform should be rotated. I hadn't created mine yet, so rather than rotating after the fact I set them up assuming the platform could be compromised: every deployed key is new and used nowhere else, each carries only the permissions its code needs (the Stripe key has four, the email key can only send, the queue user cannot wipe or reconfigure the database), and all of them get rotated again after submission. I stayed with the host. You cannot control a provider's security; you can control how much a breach would cost you.</li>
-        </ol>
-      </section>
-
-      <section class="story-section" id="design">
-        <h2>Design &amp; UX</h2>
-        <p>I designed the screens in Figma first, then built against them, so most UX decisions were made where they are cheapest to change. A few that shaped how Rota feels:</p>
-        <ul>
-          <li><strong>Push notifications that say nothing private.</strong> A lock screen reads "You have a new shift", never the time, place or person. Tapping it, even with the app fully closed, opens the exact shift.</li>
-          <li><strong>Invite links that open the app, not a web page.</strong> A new staff member taps the email link and lands on the join screen in Rota (Android App Links), with the team and role already shown.</li>
-          <li><strong>Offline that never lies.</strong> With no signal, staff still see their next six weeks of shifts, always labelled with a "Last updated" time and read-only. If the server says the person no longer has access, the saved copy is never shown.</li>
-          <li><strong>Swaps that are honest about state.</strong> A swap request shows straight away, and the original shift still applies until a manager approves, so nobody turns up to the wrong shift.</li>
-          <li><strong>Instant feedback, safe rollback.</strong> Settings and swap requests update on screen immediately and roll back if the server refuses, with controls disabled while a change is in flight.</li>
-          <li><strong>Light and dark themes</strong> that repaint instantly in the release build.</li>
-        </ul>
-      </section>
-
-      <section class="story-section" id="result">
-        <h2>Results</h2>
-        <p>Rota runs live on Northflank, and the Android release build was tested on a real phone against the live API.</p>
-        <p><strong>Load test.</strong> 200 virtual users on the activity feed, on the same 0.2 vCPU / 512 MB instance, once without caching and once with it:</p>
-        <div class="table-scroll" role="region" aria-label="Rota load test results" tabindex="0">
-          <table class="story-table">
-            <thead>
-              <tr><th scope="col">Measure</th><th scope="col">Cache off</th><th scope="col">Cache on</th><th scope="col">Change</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Median response</td><td>2.19 s</td><td>1.60 s</td><td>27% faster</td></tr>
-              <tr><td>95th percentile</td><td>3.11 s</td><td>2.68 s</td><td>14% faster</td></tr>
-              <tr><td>Throughput</td><td>47.9 req/s</td><td>56.2 req/s</td><td>17% higher</td></tr>
-              <tr><td>Error rate</td><td>0.08%</td><td>0.03%</td><td>both under the 1% target</td></tr>
-            </tbody>
-          </table>
+      <section id="problem">
+        <h2 class="wipe text-headline-medium">Problem &amp; constraints</h2>
+        <div class="case-text">
+          <p>Small teams still run their week from a group chat and a spreadsheet, and the cracks show at the edges: a swap agreed in a message that the manager never saw, a new hire who joins without the latest schedule, a shift changed the night before that nobody noticed.</p>
+          <p>Rota's job is to make the schedule the single place the truth lives, for three roles:</p>
+          <ul>
+            <li><strong>Owner:</strong> runs the team and its billing, with full control.</li>
+            <li><strong>Manager:</strong> creates and edits shifts, approves swaps.</li>
+            <li><strong>Staff:</strong> sees their own week, requests swaps, sets their own notification preferences.</li>
+          </ul>
+          <p>The hard part is not the screens. It is making sure each person only ever sees and changes what their role allows, that money is always right, and that nothing silently goes missing when a phone is offline or a server restarts.</p>
+          <p>Before writing any code, I wrote six hard rules every agent and every pull request had to follow:</p>
+          <ol>
+            <li><strong>Free infrastructure only.</strong> Every service on a free plan, with spending blocked rather than just alerted.</li>
+            <li><strong>No money logic in the app.</strong> The phone never calculates a price, a credit or a total. Every figure it shows comes from the server.</li>
+            <li><strong>Every permission decision on the server.</strong> Never trust a user, role, team or amount sent by the client.</li>
+            <li><strong>Money as whole cents, never floating point,</strong> and billing records that can never be edited, only added to.</li>
+            <li><strong>The database first, then the queue.</strong> Any work that must happen (emails, renewals, payment processing) is recorded in Postgres before it is queued, so a lost queue job can always be recovered.</li>
+            <li><strong>Stripe in test mode only.</strong> This integration uses Stripe test mode only. Live-payment eligibility has not been verified.</li>
+          </ol>
         </div>
-        <p>The cache answered 93 to 97% of reads, yet the gain was modest. That is because every request still checks the session and the user's role on the database, and I chose not to cache those checks. Across both shards, 200 users were served over 1 to 2 real database connections, with zero wait at the connection pooler.</p>
-        <p><strong>Deployment checks,</strong> all proven on the live servers: a real Stripe test payment through the deployed webhook and worker; a deploy that stops the old server before starting the new one; a worker paused and resumed without losing an email; a job deleted from the queue and restored; an email sent by the deployed worker.</p>
-        <p><strong>On a real phone</strong> (release build): sign-in, push notifications with the app closed, a notification tap opening the right shift, an invite link opening the app, and a keyboard bug from development confirmed gone.</p>
       </section>
 
-      <section class="story-section" id="lessons">
-        <h2>What went wrong, and what I learned</h2>
-        <ul>
-          <li><strong>My free database fell asleep and broke login.</strong> Neon pauses idle databases, and the first query after a pause took longer than Prisma's default wait. I raised the wait for that case and documented the cold start, instead of hiding it.</li>
-          <li><strong>A test payment landed in the wrong database.</strong> An early billing proof ran against the real shards instead of the test ones. Because billing records are append-only, those rows stay forever, by design. I added separate proof scripts and a rule that proofs run on test databases by default.</li>
-          <li><strong>Screens that hung forever offline.</strong> TanStack Query pauses requests with no network by default, so cold starts in airplane mode never finished loading. One global setting and a test fixed every screen at once.</li>
-          <li><strong>Tests that left rows behind.</strong> Deleted test teams left subscriptions that the worker then tried to renew. A guard now fails any test that leaves work behind, and the worker skips subscriptions with no team.</li>
-          <li><strong>What I learned most:</strong> writing the rules down first is what made AI agents useful. One shared rules file, one slice at a time, and evidence in every pull request kept two different agents consistent and kept me in charge of every decision.</li>
-        </ul>
+      <section id="key-decisions">
+        <h2 class="wipe text-headline-medium">Key decisions</h2>
+        <div class="case-text">
+          <p>Each of these is recorded as a decision record in the repo, with the options I rejected and the trade-off I accepted. The three hardest were proration, Postgres before the queue, and sharding with read-your-own-writes: each one had a wrong answer that would have looked correct in testing.</p>
+          <p>The app only ever talks to the API. Stripe's webhooks land at the API too, and the slow work (payment processing, emails, push) runs on the worker through the queue.</p>
+          <ol>
+            <li><strong>We calculate proration, not Stripe.</strong> Teams change plans and seats mid-month, so a charge has to be prorated. Instead of handing that to Stripe Subscriptions, our server holds the plan, seats and billing period, works out the exact amount in whole cents, and Stripe only collects what we already calculated. The trade-off is more code to own, in exchange for billing logic I can test case by case and explain line by line.</li>
+            <li><strong>Only a verified webhook decides a payment.</strong> The app never decides that a payment succeeded. Stripe's signed webhook is checked against the raw request, recorded once in Postgres (duplicates are ignored by event ID), and only then processed by a background job. Billing records are append-only: the database itself refuses edits and deletes, so a correction is always a new row.</li>
+            <li><strong>Postgres is the source of truth, the queue is just delivery.</strong> Background work runs on BullMQ, but every job starts as a row in Postgres. A sweep inside the worker checks for unfinished rows and puts any missing jobs back in the queue. I proved this on the live deploy by deleting a job from the queue and watching the sweep restore it without a restart.</li>
+            <li><strong>Two database shards, read replicas, and read-your-own-writes.</strong> Teams are split across two Postgres databases by team ID. Three read-heavy screens (calendar, activity feed, roster) read from replicas, while every login, permission and billing check stays on the primary, because an old answer there could let a removed user back in. After someone writes, their own reads go to the primary for 5 seconds so they never see stale data.</li>
+            <li><strong>Setting up credentials after a security warning.</strong> Days before I deployed, Northflank emailed customers to say that secrets stored on the platform should be rotated. I hadn't created mine yet, so rather than rotating after the fact I set them up assuming the platform could be compromised: every deployed key is new and used nowhere else, each carries only the permissions its code needs (the Stripe key has four, the email key can only send, the queue user cannot wipe or reconfigure the database), and all of them get rotated again after submission. I stayed with the host. You cannot control a provider's security; you can control how much a breach would cost you.</li>
+          </ol>
+        </div>
       </section>
 
-      <section class="story-section" id="next">
-        <h2>What I'd do next</h2>
-        <ul>
-          <li><strong>Measure the rest of the request.</strong> Split database time from connection-pool wait inside the API, the one load-test measure still open.</li>
-          <li><strong>Prevent cache stampedes.</strong> About 20 requests miss together each time the feed cache expires; a single refill per key would remove that.</li>
-          <li><strong>Member removal and role changes</strong> as their own screens, beyond the seat-reduction flow.</li>
-          <li><strong>App store billing.</strong> A store release would need Apple and Google in-app purchase, or a qualifying exception, in place of test-mode Stripe.</li>
-          <li><strong>iOS,</strong> once the Android build has had real users.</li>
-        </ul>
+      <section id="design">
+        <h2 class="wipe text-headline-medium">Design &amp; UX</h2>
+        <div class="case-text">
+          <p>I designed the screens in Figma first, then built against them, so most UX decisions were made where they are cheapest to change. A few that shaped how Rota feels:</p>
+          <ul>
+            <li><strong>Push notifications that say nothing private.</strong> A lock screen reads "You have a new shift", never the time, place or person. Tapping it, even with the app fully closed, opens the exact shift.</li>
+            <li><strong>Invite links that open the app, not a web page.</strong> A new staff member taps the email link and lands on the join screen in Rota (Android App Links), with the team and role already shown.</li>
+            <li><strong>Offline that never lies.</strong> With no signal, staff still see their next six weeks of shifts, always labelled with a "Last updated" time and read-only. If the server says the person no longer has access, the saved copy is never shown.</li>
+            <li><strong>Swaps that are honest about state.</strong> A swap request shows straight away, and the original shift still applies until a manager approves, so nobody turns up to the wrong shift.</li>
+            <li><strong>Instant feedback, safe rollback.</strong> Settings and swap requests update on screen immediately and roll back if the server refuses, with controls disabled while a change is in flight.</li>
+            <li><strong>Light and dark themes</strong> that repaint instantly in the release build.</li>
+          </ul>
+        </div>
       </section>
 
-      <a class="inline-link" href="index.html#projects"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg> Back to selected work</a>
+      <section id="result">
+        <h2 class="wipe text-headline-medium">Results</h2>
+        <div class="case-text">
+          <p>Rota runs live on Northflank, and the Android release build was tested on a real phone against the live API.</p>
+          <p><strong>Load test.</strong> 200 virtual users on the activity feed, on the same 0.2 vCPU / 512 MB instance, once without caching and once with it:</p>
+          <div class="table-scroll" role="region" aria-label="Rota load test results" tabindex="0">
+            <table class="case-table">
+              <thead>
+                <tr><th scope="col">Measure</th><th scope="col">Cache off</th><th scope="col">Cache on</th><th scope="col">Change</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Median response</td><td>2.19 s</td><td>1.60 s</td><td>27% faster</td></tr>
+                <tr><td>95th percentile</td><td>3.11 s</td><td>2.68 s</td><td>14% faster</td></tr>
+                <tr><td>Throughput</td><td>47.9 req/s</td><td>56.2 req/s</td><td>17% higher</td></tr>
+                <tr><td>Error rate</td><td>0.08%</td><td>0.03%</td><td>both under the 1% target</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The cache answered 93 to 97% of reads, yet the gain was modest. That is because every request still checks the session and the user's role on the database, and I chose not to cache those checks. Across both shards, 200 users were served over 1 to 2 real database connections, with zero wait at the connection pooler.</p>
+          <p><strong>Deployment checks,</strong> all proven on the live servers: a real Stripe test payment through the deployed webhook and worker; a deploy that stops the old server before starting the new one; a worker paused and resumed without losing an email; a job deleted from the queue and restored; an email sent by the deployed worker.</p>
+          <p><strong>On a real phone</strong> (release build): sign-in, push notifications with the app closed, a notification tap opening the right shift, an invite link opening the app, and a keyboard bug from development confirmed gone.</p>
+        </div>
+      </section>
+
+      <section id="lessons">
+        <h2 class="wipe text-headline-medium">What went wrong, and what I learned</h2>
+        <div class="case-text">
+          <ul>
+            <li><strong>My free database fell asleep and broke login.</strong> Neon pauses idle databases, and the first query after a pause took longer than Prisma's default wait. I raised the wait for that case and documented the cold start, instead of hiding it.</li>
+            <li><strong>A test payment landed in the wrong database.</strong> An early billing proof ran against the real shards instead of the test ones. Because billing records are append-only, those rows stay forever, by design. I added separate proof scripts and a rule that proofs run on test databases by default.</li>
+            <li><strong>Screens that hung forever offline.</strong> TanStack Query pauses requests with no network by default, so cold starts in airplane mode never finished loading. One global setting and a test fixed every screen at once.</li>
+            <li><strong>Tests that left rows behind.</strong> Deleted test teams left subscriptions that the worker then tried to renew. A guard now fails any test that leaves work behind, and the worker skips subscriptions with no team.</li>
+            <li><strong>What I learned most:</strong> writing the rules down first is what made AI agents useful. One shared rules file, one slice at a time, and evidence in every pull request kept two different agents consistent and kept me in charge of every decision.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="next">
+        <h2 class="wipe text-headline-medium">What I'd do next</h2>
+        <div class="case-text">
+          <ul>
+            <li><strong>Measure the rest of the request.</strong> Split database time from connection-pool wait inside the API, the one load-test measure still open.</li>
+            <li><strong>Prevent cache stampedes.</strong> About 20 requests miss together each time the feed cache expires; a single refill per key would remove that.</li>
+            <li><strong>Member removal and role changes</strong> as their own screens, beyond the seat-reduction flow.</li>
+            <li><strong>App store billing.</strong> A store release would need Apple and Google in-app purchase, or a qualifying exception, in place of test-mode Stripe.</li>
+            <li><strong>iOS,</strong> once the Android build has had real users.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="case-end"><a class="link" href="index.html#projects">Back to selected work</a></p>
     </article>
   </div>
 </main>

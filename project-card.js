@@ -1,29 +1,18 @@
 // Pure rendering functions shared by the browser and static build.
-/* exported renderProjectCard, renderSeatRush, renderProjectImage, renderShot, escapeMarkup, heroicon */
+/* exported renderProjectCard, renderSeatRush, renderProjectImage, renderShot, escapeMarkup */
 function escapeMarkup(value) {
   return String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
 }
 
-function renderProjectImage(image, sizes = "(max-width: 600px) calc(100vw - 48px), (max-width: 1100px) 45vw, 380px") {
-  return `<figure class="project-figure${image.portrait ? " portrait" : ""}">
-    <a href="${escapeMarkup(image.srcset.split(", ").at(-1).split(" ")[0])}" aria-label="View full screenshot: ${escapeMarkup(image.alt)}">
-      <img src="${escapeMarkup(image.src)}" srcset="${escapeMarkup(image.srcset)}"
-        sizes="${sizes}" width="${image.width}" height="${image.height}"
-        alt="${escapeMarkup(image.alt)}" loading="lazy" decoding="async">
-    </a>
-    <figcaption>${escapeMarkup(image.caption)}</figcaption>
-  </figure>`;
-}
-
-// Heroicons v2 outline arrows (MIT), inlined so cards need no icon font or request.
-const HEROICON_PATHS = {
-  "arrow-right": "M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3",
-  "arrow-up-right": "m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"
-};
-function heroicon(name, extraClass = "") {
-  return `<svg class="icon${extraClass ? ` ${extraClass}` : ""}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="${HEROICON_PATHS[name]}"/></svg>`;
+function renderProjectImage(image, sizes) {
+  return `<figure class="rise">
+        <a href="${escapeMarkup(image.srcset.split(", ").at(-1).split(" ")[0])}" aria-label="View full screenshot: ${escapeMarkup(image.alt)}">
+          ${renderShot(image, sizes)}
+        </a>
+        <figcaption class="quiet text-body-medium">${escapeMarkup(image.caption)}</figcaption>
+      </figure>`;
 }
 
 function renderShot(image, sizes, className = "") {

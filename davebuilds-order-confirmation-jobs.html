@@ -79,85 +79,116 @@
 </header>
 
 <main id="story-main" tabindex="-1">
-  <header class="story-header container">
-    <p class="eyebrow">// DaveBuilds</p>
-    <h1 class="story-title">Order Confirmation Jobs</h1>
-    <p class="story-dek">A background job system where Postgres is the queue, checked with screenshots of every failure path.</p>
-    <div class="project-status"><span class="status-badge">AI-assisted</span><span class="status-badge">Runs locally, not deployed</span></div>
-    <div class="story-meta"><span>3 min read</span></div>
-    <div class="story-links">
-      <a class="btn btn-primary" href="https://github.com/Hennit-Dave/orderconfirmationjobs">GitHub <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"/></svg></a>
+  <header class="case-head">
+    <div class="case-intro">
+      <p class="eyebrow">// DaveBuilds</p>
+      <h1 class="text-display-small">Order Confirmation Jobs</h1>
+      <p class="case-dek">A background job system where Postgres is the queue, checked with screenshots of every failure path.</p>
+      <p class="quiet text-body-medium">AI-assisted, Runs locally, not deployed</p>
+      <p class="quiet text-body-medium mono">3 min read</p>
+      <div class="case-links">
+        <a class="btn btn-primary" href="https://github.com/Hennit-Dave/orderconfirmationjobs">GitHub</a>
+      </div>
+    </div>
+    <div class="case-shots wide">
+      <figure class="rise">
+        <a href="assets/projects/order-idempotency-1280.jpg" aria-label="View full screenshot: Terminal showing the same order posted twice and the same job id returned">
+          <img src="assets/projects/order-idempotency-640.jpg" srcset="assets/projects/order-idempotency-640.jpg 640w, assets/projects/order-idempotency-1280.jpg 1280w"
+            sizes="(max-width: 960px) calc(100vw - 48px), 560px" width="2372" height="1406"
+            alt="Terminal showing the same order posted twice and the same job id returned" loading="lazy" decoding="async">
+        </a>
+        <figcaption class="quiet text-body-medium">Idempotency check: a repeated orderId returns the same job</figcaption>
+      </figure>
     </div>
   </header>
-  <div class="container case-study-image"><figure class="project-figure">
-    <a href="assets/projects/order-idempotency-1280.jpg" aria-label="View full screenshot: Terminal showing the same order posted twice and the same job id returned">
-      <img src="assets/projects/order-idempotency-640.jpg" srcset="assets/projects/order-idempotency-640.jpg 640w, assets/projects/order-idempotency-1280.jpg 1280w"
-        sizes="(max-width: 848px) calc(100vw - 48px), 800px" width="2372" height="1406"
-        alt="Terminal showing the same order posted twice and the same job id returned" loading="lazy" decoding="async">
-    </a>
-    <figcaption>Idempotency check: a repeated orderId returns the same job</figcaption>
-  </figure></div>
-  <div class="container story-layout">
-    <aside class="story-toc" aria-label="Table of contents">
-      <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="case-contents">Contents <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"/></svg></button>
-      <p class="toc-label">On this page</p>
-      <ul id="case-contents">
-        <li><a href="#problem" data-toc>Problem</a></li>
-        <li><a href="#my-role" data-toc>My role</a></li>
-        <li><a href="#process" data-toc>Process</a></li>
-        <li><a href="#key-decisions" data-toc>Key decisions</a></li>
-        <li><a href="#result" data-toc>Result</a></li>
-        <li><a href="#differently" data-toc>What I'd do differently</a></li>
-      </ul>
+
+  <div class="case-body">
+    <aside class="case-aside">
+      <nav class="case-toc" aria-label="Table of contents">
+        <button class="toc-button text-label-large" type="button" aria-expanded="false" aria-controls="case-contents">Contents <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"/></svg></button>
+        <div class="toc-list text-body-medium">
+          <p class="mono quiet">On this page</p>
+          <span class="toc-dot" aria-hidden="true"></span>
+          <ul id="case-contents">
+            <li><a href="#problem" data-toc>Problem</a></li>
+            <li><a href="#my-role" data-toc>My role</a></li>
+            <li><a href="#process" data-toc>Process</a></li>
+            <li><a href="#key-decisions" data-toc>Key decisions</a></li>
+            <li><a href="#result" data-toc>Result</a></li>
+            <li><a href="#differently" data-toc>What I'd do differently</a></li>
+          </ul>
+        </div>
+      </nav>
     </aside>
-    <article class="story-content">
-      <section class="story-section" id="problem">
-        <h2>Problem</h2>
-        <p>This was a task from the Product Engineering Bootcamp: build a background job system for one kind of work, sending an order confirmation email. Next.js API routes enqueue jobs and report status. A separate worker script claims and processes them. There's no queue service and no deployment. Everything runs and is verified on localhost, and the emails go through Mailtrap's sandbox, so nothing reaches a real inbox.</p>
+
+    <article class="case-content">
+      <section id="problem">
+        <h2 class="wipe text-headline-medium">Problem</h2>
+        <div class="case-text">
+          <p>This was a task from the Product Engineering Bootcamp: build a background job system for one kind of work, sending an order confirmation email. Next.js API routes enqueue jobs and report status. A separate worker script claims and processes them. There's no queue service and no deployment. Everything runs and is verified on localhost, and the emails go through Mailtrap's sandbox, so nothing reaches a real inbox.</p>
+        </div>
       </section>
-      <section class="story-section" id="my-role">
-        <h2>My role</h2>
-        <p>I designed the job flow and directed an AI agent to build it. I wrote <code>AGENTS.md</code>, which set the evidence I'd require, such as a concurrency log (using Claude Code inside Antigravity). I reviewed each failure path against screenshots instead of taking "it works" on trust.</p>
+
+      <section id="my-role">
+        <h2 class="wipe text-headline-medium">My role</h2>
+        <div class="case-text">
+          <p>I designed the job flow and directed an AI agent to build it. I wrote <code>AGENTS.md</code>, which set the evidence I'd require, such as a concurrency log (using Claude Code inside Antigravity). I reviewed each failure path against screenshots instead of taking "it works" on trust.</p>
+        </div>
       </section>
-      <section class="story-section" id="process">
-        <h2>Process</h2>
-        <p>The stack is Next.js, TypeScript, Prisma, PostgreSQL on Neon, and Nodemailer over SMTP.</p>
-        <p><code>POST /api/orders</code> writes a pending job and returns 202. A repeated <code>orderId</code> returns the existing job instead of creating a second one. <code>GET /api/jobs/:id</code> returns status, attempts and last error. <code>/dead-letters</code> lists every dead job with a Retry button.</p>
-        <p>The worker runs three claim-and-process lanes in parallel. Each claim is a single atomic <code>UPDATE ... FOR UPDATE SKIP LOCKED</code> statement. A failed send is rescheduled with exponential backoff (a 2-second base doubled per attempt) plus up to a second of random jitter, then marked dead after the maximum attempts. A sweep runs on startup and every 30 seconds. It resets any job stuck in processing for more than 60 seconds back to pending.</p>
-        <p>To test failures on demand, I added a <code>FORCE_SEND_FAILURE</code> switch that makes every send fail without contacting Mailtrap. It's testing-only.</p>
+
+      <section id="process">
+        <h2 class="wipe text-headline-medium">Process</h2>
+        <div class="case-text">
+          <p>The stack is Next.js, TypeScript, Prisma, PostgreSQL on Neon, and Nodemailer over SMTP.</p>
+          <p><code>POST /api/orders</code> writes a pending job and returns 202. A repeated <code>orderId</code> returns the existing job instead of creating a second one. <code>GET /api/jobs/:id</code> returns status, attempts and last error. <code>/dead-letters</code> lists every dead job with a Retry button.</p>
+          <p>The worker runs three claim-and-process lanes in parallel. Each claim is a single atomic <code>UPDATE ... FOR UPDATE SKIP LOCKED</code> statement. A failed send is rescheduled with exponential backoff (a 2-second base doubled per attempt) plus up to a second of random jitter, then marked dead after the maximum attempts. A sweep runs on startup and every 30 seconds. It resets any job stuck in processing for more than 60 seconds back to pending.</p>
+          <p>To test failures on demand, I added a <code>FORCE_SEND_FAILURE</code> switch that makes every send fail without contacting Mailtrap. It's testing-only.</p>
+        </div>
       </section>
-      <section class="story-section" id="key-decisions">
-        <h2>Key decisions</h2>
-        <ul>
-          <li><strong>Atomic claim, not read-then-write.</strong> Selecting a job and then updating it leaves a gap where two lanes can claim the same row and send the same email. One locking statement removes the gap, and other lanes skip locked rows instead of waiting.</li>
-          <li><strong><code>failed</code> and <code>pending</code> are separate statuses.</strong> The claim query treats them the same, but a fresh job and a job on its third failure tell different stories, and the table should show that without cross-checking columns.</li>
-          <li><strong>The guard checks <code>sentAt</code>, not whether a job row exists.</strong> The row records bookkeeping. <code>sentAt</code> is set only after the send succeeds, so it's the one field that answers whether the email actually went out.</li>
-        </ul>
+
+      <section id="key-decisions">
+        <h2 class="wipe text-headline-medium">Key decisions</h2>
+        <div class="case-text">
+          <ul>
+            <li><strong>Atomic claim, not read-then-write.</strong> Selecting a job and then updating it leaves a gap where two lanes can claim the same row and send the same email. One locking statement removes the gap, and other lanes skip locked rows instead of waiting.</li>
+            <li><strong><code>failed</code> and <code>pending</code> are separate statuses.</strong> The claim query treats them the same, but a fresh job and a job on its third failure tell different stories, and the table should show that without cross-checking columns.</li>
+            <li><strong>The guard checks <code>sentAt</code>, not whether a job row exists.</strong> The row records bookkeeping. <code>sentAt</code> is set only after the send succeeds, so it's the one field that answers whether the email actually went out.</li>
+          </ul>
+        </div>
       </section>
-      <section class="story-section" id="result">
-        <h2>Result</h2>
-        <p>I kept screenshots of each path: every status in one table, backoff delays growing until a job goes dead, the dead-letter page, a job stuck after I killed the worker and then recovered, the same <code>orderId</code> posted twice returning the same job, and the worker holding at 3 of 3 jobs in flight, including real Mailtrap rate-limit failures mid-batch. These are screenshots from my local runs, not a fresh test run.</p>
-        <figure class="project-figure" style="margin-block: var(--space-lg);">
-          <a href="assets/backoff-to-dead.png" aria-label="View full screenshot: Terminal log of one job failing five times, with each retry scheduled further out, until it is marked dead">
-            <img src="assets/backoff-to-dead.png" width="2026" height="866"
-              alt="Terminal log of one job failing five times, with each retry scheduled further out, until it is marked dead" loading="lazy" decoding="async">
-          </a>
-          <figcaption>A single job failing repeatedly, with each retry's scheduled delay growing before it is marked dead</figcaption>
-        </figure>
-        <figure class="project-figure" style="margin-block: var(--space-lg);">
-          <a href="assets/recovered.png" aria-label="View full screenshot: Terminal log of the worker starting, sweeping stuck jobs back to pending, then claiming them and marking one succeeded">
-            <img src="assets/recovered.png" width="1934" height="782"
-              alt="Terminal log of the worker starting, sweeping stuck jobs back to pending, then claiming them and marking one succeeded" loading="lazy" decoding="async">
-          </a>
-          <figcaption>The startup sweep resetting a stuck job to pending, and the worker reclaiming and completing it</figcaption>
-        </figure>
+
+      <section id="result">
+        <h2 class="wipe text-headline-medium">Result</h2>
+        <div class="case-text">
+          <p>I kept screenshots of each path: every status in one table, backoff delays growing until a job goes dead, the dead-letter page, a job stuck after I killed the worker and then recovered, the same <code>orderId</code> posted twice returning the same job, and the worker holding at 3 of 3 jobs in flight, including real Mailtrap rate-limit failures mid-batch. These are screenshots from my local runs, not a fresh test run.</p>
+        </div>
+        <div class="case-gallery wide">
+          <figure class="rise">
+            <a href="assets/backoff-to-dead.png" aria-label="View full screenshot: Terminal log of one job failing five times, with each retry scheduled further out, until it is marked dead">
+              <img src="assets/backoff-to-dead.png" width="2026" height="866"
+                alt="Terminal log of one job failing five times, with each retry scheduled further out, until it is marked dead" loading="lazy" decoding="async">
+            </a>
+            <figcaption class="quiet text-body-medium">A single job failing repeatedly, with each retry's scheduled delay growing before it is marked dead</figcaption>
+          </figure>
+          <figure class="rise">
+            <a href="assets/recovered.png" aria-label="View full screenshot: Terminal log of the worker starting, sweeping stuck jobs back to pending, then claiming them and marking one succeeded">
+              <img src="assets/recovered.png" width="1934" height="782"
+                alt="Terminal log of the worker starting, sweeping stuck jobs back to pending, then claiming them and marking one succeeded" loading="lazy" decoding="async">
+            </a>
+            <figcaption class="quiet text-body-medium">The startup sweep resetting a stuck job to pending, and the worker reclaiming and completing it</figcaption>
+          </figure>
+        </div>
       </section>
-      <section class="story-section" id="differently">
-        <h2>What I'd do differently</h2>
-        <p>The email is sent before <code>sentAt</code> is written. If the worker dies in that gap, the job is swept back to pending and the email can go out twice. The <code>sentAt</code> guard stops duplicates after it's recorded, but it can't close that window. So delivery is at-least-once, not exactly-once. With more time, I'd look for an email provider whose API supports idempotency keys and use the <code>orderId</code> as the key, so a retried send isn't delivered twice.</p>
-        <p>A 50-job burst test and a two-worker race screenshot are still pending. I'd also deploy it and swap the sandbox for a real provider, which would show how it behaves outside localhost.</p>
+
+      <section id="differently">
+        <h2 class="wipe text-headline-medium">What I'd do differently</h2>
+        <div class="case-text">
+          <p>The email is sent before <code>sentAt</code> is written. If the worker dies in that gap, the job is swept back to pending and the email can go out twice. The <code>sentAt</code> guard stops duplicates after it's recorded, but it can't close that window. So delivery is at-least-once, not exactly-once. With more time, I'd look for an email provider whose API supports idempotency keys and use the <code>orderId</code> as the key, so a retried send isn't delivered twice.</p>
+          <p>A 50-job burst test and a two-worker race screenshot are still pending. I'd also deploy it and swap the sandbox for a real provider, which would show how it behaves outside localhost.</p>
+        </div>
       </section>
-      <a class="inline-link" href="davebuilds.html"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg> Back to DaveBuilds</a>
+
+      <p class="case-end"><a class="link" href="davebuilds.html">Back to DaveBuilds</a></p>
     </article>
   </div>
 </main>

@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
 // Shared across every page (index.html, davebuilds.html, davebuilds-*.html):
-// theme toggle, mobile menu, scroll-reveal, footer back-to-top, footer year.
+// theme toggle, mobile menu, page transitions, footer back-to-top, footer year.
 // Page-specific behavior (project rendering, TOC scrollspy, etc.) lives in
 // that page's own script.
 // ---------------------------------------------------------------------------
@@ -76,22 +76,6 @@ function initMobileMenu() {
   close();
 }
 
-// Drives any .scrub-reveal / .enter element present on the page, including
-// ones rendered dynamically — call this AFTER any data-driven render() call.
-/* exported initReveal */
-function initReveal() {
-  const targets = document.querySelectorAll(".scrub-reveal, .enter");
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-  targets.forEach(t => io.observe(t));
-}
-
 function initFooter() {
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -109,4 +93,17 @@ document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   initMobileMenu();
   initFooter();
+});
+
+// Opening a story: the row's title and picture take the names the story page uses
+// for its own (styles.css), so the browser moves one into the other. The names stay
+// on the row, so going back plays the same move in reverse.
+window.addEventListener("pageswap", e => {
+  const to = e.viewTransition && e.activation?.entry?.url;
+  if (!to || document.querySelector(".case-head")) return;
+  const path = new URL(to).pathname;
+  document.querySelectorAll(".moves-title, .moves-shot").forEach(el => el.classList.remove("moves-title", "moves-shot"));
+  const row = [...document.querySelectorAll(".row a, .project-panel a")].find(a => a.pathname === path)?.closest(".row, .project-panel");
+  row?.querySelector("h2, h3").classList.add("moves-title");
+  row?.querySelector(".frame, .project-stage > :first-child")?.classList.add("moves-shot");
 });

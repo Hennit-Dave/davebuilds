@@ -57,7 +57,9 @@ const PROJECTS = [
     note: "Most rules are enforced in the database, not the UI. Everything runs on free tiers.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "TanStack Query", "Zustand", "Digital Samba", "Vercel"],
     liveDemo: "https://peer-connect-tau.vercel.app",
-    github: "https://github.com/Hennit-Dave/PeerConnect"
+    github: "https://github.com/Hennit-Dave/PeerConnect",
+    storyUrl: "davebuilds-peerconnect.html",
+    storyTeaser: "The rules that matter are enforced in the database, not the interface, and backed by 858 database test assertions and 245 unit tests."
   },
   {
     slug: "rota",
