@@ -13,7 +13,7 @@ const PROJECTS = [
     stack: ["React Native", "Expo", "Node.js", "Express", "TypeScript", "PostgreSQL (Neon)", "Redis (Railway)", "BullMQ", "Stripe"],
     badges: ["Live API", "Android build", "AI-assisted"],
     links: [
-      { label: "Android build", url: "https://expo.dev/accounts/hennit_dave/projects/matinee/builds/ef7c7345-80bd-43cf-a9bf-1d5f534817e7" },
+      { label: "Android build", url: "https://expo.dev/accounts/hennit_dave/projects/matinee/builds/9e86029e-fe0d-4dbc-8475-f96b5473632b" },
       { label: "App code", url: "https://github.com/Hennit-Dave/matinee-mobile" },
       { label: "Backend code", url: "https://github.com/Hennit-Dave/matinee-server" },
       { label: "Figma", url: "https://figma.com/design/76VKO0l9gGt5YMNYtH8yvM" }
