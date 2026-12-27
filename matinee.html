@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matinee: the seat you pick is the seat you get</title>
+<meta name="description" content="Matinee is a cinema ticket booking app that holds your seat for 10 minutes while you pay. A portfolio project by Dave Hennit.">
+<link rel="canonical" href="https://www.davebuilds.design/matinee">
+<meta name="theme-color" content="#0e0e0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dave Hennit">
+<meta property="og:title" content="Matinee: the seat you pick is the seat you get">
+<meta property="og:description" content="Matinee is a cinema ticket booking app that holds your seat for 10 minutes while you pay. A portfolio project by Dave Hennit.">
+<meta property="og:url" content="https://www.davebuilds.design/matinee">
+<meta property="og:image" content="https://www.davebuilds.design/assets/matinee/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Matinee logo and the words The seat you pick is the seat you get, beside a cinema seat map with one seat picked">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@hennitdave">
+<meta name="twitter:title" content="Matinee: the seat you pick is the seat you get">
+<meta name="twitter:description" content="Matinee is a cinema ticket booking app that holds your seat for 10 minutes while you pay. A portfolio project by Dave Hennit.">
+<link rel="icon" href="/assets/matinee/matinee-mark-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/matinee/matinee-mark-light.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/assets/matinee/newsreader-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/matinee/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/matinee-tokens.css">
+<link rel="stylesheet" href="/matinee.css">
+<script>
+  // Set before the first paint so nothing jumps. "scroll" is the pinned scene; without it
+  // every part is a normal section (no JavaScript, reduced motion, or a very short window).
+  document.documentElement.classList.add("js");
+  if (matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 540px)").matches) {
+    document.documentElement.classList.add("scroll");
+  }
+</script>
+<script src="/matinee.js" defer onerror="document.documentElement.classList.remove('js', 'scroll')"></script>
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+  <symbol id="stub" viewBox="0 0 300 190" preserveAspectRatio="none"><path fill="currentColor" d="M16 0H284A16 16 0 0 1 300 16V77A18 18 0 0 0 300 113V174A16 16 0 0 1 284 190H16A16 16 0 0 1 0 174V113A18 18 0 0 0 0 77V16A16 16 0 0 1 16 0Z"/></symbol>
+</svg>
+
+<header class="top">
+  <p class="logo">
+    <svg width="37" height="27" viewBox="0 0 88 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0H80C84.418 0 88 3.582 88 8V24C83.582 24 80 27.582 80 32C80 36.418 83.582 40 88 40V56C88 60.418 84.418 64 80 64H8C3.582 64 0 60.418 0 56V40C4.418 40 8 36.418 8 32C8 27.582 4.418 24 0 24V8C0 3.582 3.582 0 8 0ZM18 49.337V14.67H26.667L44 34.17L61.333 14.67H70V49.337H61.333V26.587L44 46.087L26.667 26.587V49.337H18Z"/></svg>
+    Matinee
+  </p>
+</header>
+
+<main>
+  <div class="stage" id="stage">
+    <div class="pin" id="pin">
+      <canvas class="map" id="map" hidden></canvas>
+
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="hero-words" data-scene="hero">
+          <h1 class="title-xl" id="hero-title">The seat you pick is the seat you get.</h1>
+          <p class="lead">Matinee holds your seat for 10 minutes while you pay.</p>
+          <a class="btn" href="/davebuilds-matinee.html">See the case study</a>
+        </div>
+        <div class="map-area" id="map-area">
+          <img class="map-still" src="/assets/matinee/seat-map.svg" width="430" height="350" alt="Cinema seat map with 16 rows of 20 seats and an aisle. One seat, H14, is picked.">
+        </div>
+        <div class="map-controls">
+          <p class="map-status">
+            <span class="needs-js">Tap a seat, then scroll.</span>
+            <span class="status-now"><span id="seat-status" aria-live="polite">Your seat: H14.</span> Demo, not a real booking.</span>
+          </p>
+          <button class="btn btn-quiet needs-js" id="another" type="button">Pick another seat</button>
+        </div>
+        <div class="hero-phone">
+          <img class="shot" src="/assets/matinee/seat-map-dark-640.webp" srcset="/assets/matinee/seat-map-dark-640.webp 640w, /assets/matinee/seat-map-dark-1280.webp 1280w" sizes="320px" width="1280" height="1324" loading="lazy" decoding="async" alt="Matinee's Pick your seats screen: the whole 320-seat room, with seats H9 and H10 ticked and 9:57 left on the countdown.">
+        </div>
+      </section>
+
+      <section class="scene problem" data-scene="problem" aria-labelledby="problem-title">
+        <h2 class="title-lg" id="problem-title">Everyone wants the same row.</h2>
+        <p class="lead">On a busy opening night, the seat you chose can be gone before you finish paying.</p>
+      </section>
+
+      <section class="how" aria-labelledby="how-title">
+        <h2 class="sr-only" id="how-title">How it works</h2>
+        <div class="scene" data-scene="pick">
+          <h3 class="title-lg">Pick your seat.</h3>
+          <div class="still" aria-hidden="true"><svg class="still-seat" viewBox="0 0 88 88"><rect width="88" height="88" rx="14" fill="currentColor"/><path d="M24 45l15 15 27-31" fill="none" stroke="#0e0e0f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="scene" data-scene="held">
+          <div>
+            <h3 class="title-lg">Held while you pay.</h3>
+            <p class="lead">Your seat is kept for 10 minutes. Anyone else who tries for it is told it's taken.</p>
+          </div>
+          <div class="still"><span class="clock">9:58 left</span></div>
+        </div>
+        <div class="scene" data-scene="ticket">
+          <div>
+            <h3 class="title-lg">Then it's your ticket.</h3>
+            <p class="lead">The same seat you had at the top of this page.</p>
+          </div>
+          <div class="still">
+            <div class="ticket"><svg aria-hidden="true"><use href="#stub"/></svg><p><small>Your seat</small> <b data-seat>H14</b> <small>Demo ticket, not a real booking</small></p></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="overlay" aria-hidden="true">
+        <span class="clock" id="clock">9:58 left</span>
+        <div class="ticket" id="ticket"><svg><use href="#stub"/></svg><p><small>Your seat</small> <b data-seat>H14</b> <small>Demo ticket, not a real booking</small></p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLACEHOLDER: replace with phone shot 06 before this page goes to main. -->
+  <figure class="wrap ticket-shot">
+    <div class="shot-missing">Phone shot 06 goes here</div>
+    <figcaption>Ticket from a test booking</figcaption>
+  </figure>
+
+  <section class="features" aria-labelledby="features-title">
+    <h2 class="sr-only" id="features-title">Features</h2>
+
+    <article class="wrap feature feature-map">
+      <div class="words">
+        <h3 class="title-md">See the whole room, then choose exactly.</h3>
+        <p class="lead">A 320-seat map you can pinch and zoom.</p>
+      </div>
+      <div class="shots">
+        <img class="shot shot-whole" src="/assets/matinee/seat-map-dark-640.webp" srcset="/assets/matinee/seat-map-dark-640.webp 640w, /assets/matinee/seat-map-dark-1280.webp 1280w" sizes="(min-width: 700px) 46vw, 92vw" width="1280" height="1324" loading="lazy" decoding="async" alt="Matinee's Pick your seats screen: the whole 320-seat room, with seats H9 and H10 ticked and 9:57 left on the countdown.">
+        <img class="shot" src="/assets/matinee/seat-zoom-640.webp" srcset="/assets/matinee/seat-zoom-640.webp 640w, /assets/matinee/seat-zoom-1280.webp 1280w" sizes="(min-width: 1280px) 640px, (min-width: 700px) 46vw, 92vw" width="1280" height="1464" loading="lazy" decoding="async" alt="The same map zoomed in on rows F to J. Seats H9 and H10 are ticked, G7 and J7 are sold, and there are plus and minus buttons and a small overview of the room.">
+      </div>
+    </article>
+
+    <article class="wrap feature feature-hold">
+      <div class="words">
+        <h3 class="title-md">A 10-minute hold.</h3>
+        <p class="lead">The countdown turns orange under two minutes.</p>
+      </div>
+      <img class="shot" src="/assets/matinee/hold-orange-640.webp" srcset="/assets/matinee/hold-orange-640.webp 640w, /assets/matinee/hold-orange-1280.webp 1280w" sizes="(min-width: 1000px) 720px, 92vw" width="1280" height="1006" loading="lazy" decoding="async" alt="The seat map with the countdown in an orange pill reading 1:41 left. Seats H9 and H10 are still ticked.">
+    </article>
+
+    <article class="feature feature-queue">
+      <div class="wrap">
+        <h3 class="title-md">A waiting room for busy releases.</h3>
+        <p class="lead">It shows how many people are ahead of you.</p>
+        <img src="/assets/matinee/waiting-room-640.webp" srcset="/assets/matinee/waiting-room-640.webp 640w, /assets/matinee/waiting-room-1280.webp 1280w" sizes="(min-width: 800px) 720px, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Matinee's waiting room: You're in the queue, 46 people ahead of you, updated just now. Your place is held. Keep Matinee open and we'll move you the moment it's your turn.">
+      </div>
+    </article>
+
+    <article class="wrap feature feature-modes">
+      <h3 class="title-md">Light and dark mode.</h3>
+      <div class="pair">
+        <img src="/assets/matinee/seat-map-dark-640.webp" srcset="/assets/matinee/seat-map-dark-640.webp 640w, /assets/matinee/seat-map-dark-1280.webp 1280w" sizes="(min-width: 1280px) 600px, (min-width: 700px) 46vw, 92vw" width="1280" height="1324" loading="lazy" decoding="async" alt="The seat map screen in dark mode: off-white picked seats on a near-black background.">
+        <img src="/assets/matinee/seat-map-light-640.webp" srcset="/assets/matinee/seat-map-light-640.webp 640w, /assets/matinee/seat-map-light-1280.webp 1280w" sizes="(min-width: 1280px) 600px, (min-width: 700px) 46vw, 92vw" width="1280" height="1324" loading="lazy" decoding="async" alt="The same screen in light mode: black picked seats on an off-white background.">
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap proof" aria-labelledby="proof-title">
+    <h2 class="title-lg" id="proof-title">500 tries. 50 seats. None sold twice.</h2>
+    <p class="lead">In a load test, 500 virtual users went for the same 50 seats within about a second. It ran on my own computer, not on a live server.</p>
+    <div class="rush" id="rush" aria-hidden="true">
+      <svg viewBox="0 0 440 220"><defs><pattern id="sold" width="44" height="44" patternUnits="userSpaceOnUse"><rect x="7" y="7" width="30" height="30" rx="4" fill="#f6f5f2"/></pattern></defs><rect width="440" height="220" fill="url(#sold)"/></svg>
+      <canvas hidden></canvas>
+    </div>
+    <dl>
+      <div><dt>seats sold, one each</dt><dd><span class="sr-only">50</span><span aria-hidden="true" id="sold-count">50</span></dd></div>
+      <div><dt>told the seat was taken</dt><dd><span class="sr-only">450</span><span aria-hidden="true" id="taken-count">450</span></dd></div>
+      <div><dt>seats sold twice</dt><dd>0</dd></div>
+    </dl>
+    <button class="btn btn-quiet needs-motion" id="again" type="button">Run it again</button>
+  </section>
+
+  <section class="wrap faq" aria-labelledby="faq-title">
+    <h2 class="title-lg" id="faq-title">Questions</h2>
+    <div class="faq-list">
+      <div><h3>Can two people get the same seat?</h3><p>No. Only one person can hold it, and the database refuses a second booking for the same seat and showing.</p></div>
+      <div><h3>What if my 10 minutes run out?</h3><p>The seat goes back on the map. If a payment lands after that, it is refunded.</p></div>
+      <div><h3>What happens when lots of people arrive at once?</h3><p>You join a waiting room and see how many people are ahead of you.</p></div>
+      <div><h3>Can I buy real cinema tickets?</h3><p>No. This is a portfolio project and payments are in test mode, so no real money moves.</p></div>
+      <div><h3>What does it run on?</h3><p>Android.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap closing" aria-labelledby="closing-title">
+    <div>
+      <h2 class="title-xl" id="closing-title">The seat you pick is the seat you get.</h2>
+      <a class="btn" href="/davebuilds-matinee.html">See the case study</a>
+    </div>
+    <div class="ticket ticket-big"><svg aria-hidden="true"><use href="#stub"/></svg><p><small>Your seat</small> <b data-seat>H14</b> <small>Demo ticket, not a real booking</small></p></div>
+  </section>
+</main>
+
+<footer class="wrap bottom">
+  <p>Portfolio project by Dave Hennit. Designed by me, built with AI agents. Payments are in test mode.</p>
+  <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  <a href="/">Dave Hennit's portfolio</a>
+</footer>
+</body>
+</html>

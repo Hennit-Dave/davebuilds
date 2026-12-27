@@ -1,0 +1,22 @@
+/* Matinee tokens, read from the Figma file on 27 Dec 2026. Dark mode values. Do not invent others. */
+:root {
+  --m-surface: #0e0e0f; --m-surface-raised: #18181a; --m-surface-overlay: #222225;
+  --m-border: #333338; --m-border-strong: #77777a;
+  --m-text: #f6f5f2; --m-text-secondary: #a8a8a3; /* #77777a is for disabled text only: too low contrast for reading */
+  --m-primary: #f6f5f2; --m-primary-pressed: #deddd8; --m-on-primary: #0e0e0f;
+  --m-urgent: #ff5b2e; --m-on-urgent: #140700; /* only for a countdown under 2:00 */
+  --m-seat-available: #a8a8a3; --m-seat-selected: #f6f5f2; --m-seat-selected-mark: #0e0e0f;
+  --m-seat-held: #77777a; --m-seat-sold: #333338; --m-seat-sold-mark: #77777a; --m-seat-accessible: #74a9ff;
+  --m-success: #5fd08a; --m-error: #ff6961;
+  /* Light mode, for the light and dark feature only */
+  --m-light-surface: #f6f5f2; --m-light-raised: #ffffff; --m-light-text: #131314; --m-light-text-secondary: #5c5c58; --m-light-border: #deddd8;
+  --m-space-1: 4px; --m-space-2: 8px; --m-space-3: 12px; --m-space-4: 16px; --m-space-5: 20px; --m-space-6: 24px; --m-space-8: 32px; --m-space-10: 40px; --m-space-12: 48px; --m-space-16: 64px;
+  --m-radius-sm: 4px; --m-radius-md: 8px; --m-radius-lg: 16px; --m-radius-full: 999px;
+  --m-touch: 48px;
+  --m-font-title: "Newsreader", serif; /* weight 400 */
+  --m-font-body: "Inter", sans-serif;  /* 400, 500, 600 */
+  --m-fast: 150ms; --m-base: 250ms; --m-slow: 350ms; --m-celebrate: 600ms;
+  --m-ease: cubic-bezier(0.2, 0, 0, 1); --m-ease-enter: cubic-bezier(0, 0, 0, 1); --m-ease-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+/* App type sizes: title 32/40, title-lg 24/32, title 20/28 (Inter 600), body-lg 16/24, body 14/20, caption 12/16, numeral 64/72.
+   The app stops at 32 for titles. Larger web headlines are allowed; keep Newsreader 400. */
