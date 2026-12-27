@@ -226,7 +226,7 @@
       <section id="result">
         <h2 class="wipe text-headline-medium">Result</h2>
         <div class="case-text">
-          <p>I load-tested the worst case with K6: 500 virtual users all trying to hold the same 50 seats at the same instant. The result was exactly 50 bookings — one per seat — and zero double bookings, verified in the database, with latency and error rates captured per response type.</p>
+          <p>I load-tested the worst case with K6: 500 virtual users all trying to hold the same 50 seats within about a second. The result was exactly 50 bookings — one per seat — and zero double bookings, verified in the database, with latency and error rates captured per response type.</p>
           <p>The backend is deployed and live on Railway; a full checkout → payment → QR ticket was proven end-to-end against production, with the booking's reference matching the worker's confirmation log. Error tracking (Sentry) runs on both the app and the server. The UI is built from a nineteen-component, tokens-only design system with a hidden component gallery, a 320-seat seat map that stays smooth under pinch-zoom, a designed dark mode, and every screen matched to the Figma.</p>
         </div>
       </section>
