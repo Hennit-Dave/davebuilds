@@ -13,7 +13,7 @@ img { max-width: 100%; height: auto; }
 
 .defs { position: absolute; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-html:not(.js) .needs-js, html:not(.scroll) .needs-motion { display: none; }
+html:not(.js) .needs-js, html:not(.scroll) .needs-motion, html:not(.scroll.room-3d) .needs-3d { display: none; }
 
 .wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
 :root { --gutter: var(--m-space-4); --gap: 80px; }
@@ -74,7 +74,8 @@ html:not(.js) .needs-js, html:not(.scroll) .needs-motion { display: none; }
 .panel { display: grid; justify-items: center; padding: var(--m-space-8) var(--m-space-5) 0; border-radius: var(--m-radius-lg); background: var(--m-surface-raised); overflow: hidden; }
 .panel .phone { max-width: 440px; }
 .map { position: absolute; cursor: pointer; touch-action: pan-y; }
-.overlay { display: none; }
+.room, .shade { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+html:not(.scroll) .room, html:not(.scroll) .shade, .overlay { display: none; }
 
 .scene { padding: var(--m-space-10) var(--gutter); max-width: 1440px; margin-inline: auto; display: grid; gap: var(--m-space-6); }
 .scene .lead { margin-top: var(--m-space-2); }
