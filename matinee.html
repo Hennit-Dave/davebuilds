@@ -44,7 +44,7 @@
 
 <header class="top">
   <p class="logo">
-    <svg width="37" height="27" viewBox="0 0 88 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0H80C84.418 0 88 3.582 88 8V24C83.582 24 80 27.582 80 32C80 36.418 83.582 40 88 40V56C88 60.418 84.418 64 80 64H8C3.582 64 0 60.418 0 56V40C4.418 40 8 36.418 8 32C8 27.582 4.418 24 0 24V8C0 3.582 3.582 0 8 0ZM18 49.337V14.67H26.667L44 34.17L61.333 14.67H70V49.337H61.333V26.587L44 46.087L26.667 26.587V49.337H18Z"/></svg>
+    <svg width="37" height="27" viewBox="0 0 88 64" aria-hidden="true"><path id="mark" fill="currentColor" fill-rule="evenodd" d="M8 0H80C84.418 0 88 3.582 88 8V24C83.582 24 80 27.582 80 32C80 36.418 83.582 40 88 40V56C88 60.418 84.418 64 80 64H8C3.582 64 0 60.418 0 56V40C4.418 40 8 36.418 8 32C8 27.582 4.418 24 0 24V8C0 3.582 3.582 0 8 0ZM18 49.337V14.67H26.667L44 34.17L61.333 14.67H70V49.337H61.333V26.587L44 46.087L26.667 26.587V49.337H18Z"/></svg>
     Matinee
   </p>
 </header>
@@ -191,7 +191,10 @@
       <h2 class="title-xl">The seat you pick is the seat you get.</h2>
       <a class="btn" href="/davebuilds-matinee.html">See the case study</a>
     </div>
-    <div class="ticket ticket-big"><svg aria-hidden="true"><use href="#stub"/></svg><p><small>Your seat</small> <b data-seat>H14</b> <small>Demo ticket, not a real booking</small></p></div>
+    <div class="ticket ticket-big" id="closing-ticket">
+      <div class="ticket-side ticket-back" aria-hidden="true"><svg><use href="#stub"/></svg><svg class="ticket-mark" viewBox="0 0 88 64"><use href="#mark"/></svg></div>
+      <div class="ticket-side ticket-front"><svg aria-hidden="true"><use href="#stub"/></svg><p><small>Your seat</small> <b data-seat>H14</b> <small>Demo ticket, not a real booking</small></p></div>
+    </div>
   </section>
 </main>
 

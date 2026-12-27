@@ -135,6 +135,13 @@ dd { font: 400 44px/56px var(--m-font-title); font-variant-numeric: tabular-nums
 .faq p { margin-top: var(--m-space-2); color: var(--m-text-secondary); max-width: 62ch; }
 .closing { padding-block: 96px; display: grid; gap: var(--m-space-12); justify-items: start; }
 .closing .btn { margin-top: var(--m-space-6); }
+/* The closing ticket turns over as you scroll. Without the scroll class only its front shows, flat. */
+.ticket-side { position: absolute; inset: 0; }
+.ticket-back { display: none; color: var(--m-surface-overlay); }
+.ticket .ticket-mark { width: 30%; margin-inline: auto; color: var(--m-text); }
+.scroll .ticket-big { perspective: 1100px; }
+.scroll .ticket-side { will-change: transform; }
+.scroll .ticket-back { display: block; }
 .bottom { padding-block: var(--m-space-8); border-top: 1px solid var(--m-border); color: var(--m-text-secondary); font-size: 14px; line-height: 20px; display: grid; gap: var(--m-space-2); }
 .bottom a { display: inline-flex; align-items: center; justify-self: start; min-height: var(--m-touch); color: var(--m-text); text-underline-offset: 4px; }
 

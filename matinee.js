@@ -436,6 +436,59 @@
     run();
   }, { threshold: 0.45 }).observe(rush);
 
+  // ---- Closing ticket: starts on its back and turns over as you scroll ----
+  const lastTicket = $("closing-ticket"), front = lastTicket.querySelector(".ticket-front"), back = lastTicket.querySelector(".ticket-back");
+  let turned = 0, turnFrame = 0, turnedAt = 0, closingSeen = false;
+
+  // 0 as the ticket comes into view, 1 when it is comfortably in view. The end is capped just
+  // above the bottom of the page, so the ticket always finishes, however tall the window is.
+  function turnGoal() {
+    const top = lastTicket.getBoundingClientRect().top + scrollY, high = lastTicket.offsetHeight;
+    const start = top - innerHeight + high * 0.15;
+    const end = Math.min(top + high / 2 - innerHeight * 0.52, root.scrollHeight - innerHeight - 24);
+    return clamp((scrollY - start) / Math.max(1, end - start));
+  }
+
+  function placeTicket() {
+    const t = seg(turned, 0.08, 0.96), u = 1 - t, small = innerWidth < 1000;
+    const side = extra => scroll ? `translateY(${(small ? 36 : -70) * u}px) rotateZ(${(small ? -7 : -14) * u}deg) rotateX(${18 * u}deg) rotateY(${180 * u}deg) scale(${0.8 + 0.2 * t})${extra}` : "";
+    front.style.transform = side("");
+    back.style.transform = side(" rotateY(180deg)");
+    // The sides swap when the ticket is edge-on. backface-visibility let the front show through
+    // in Safari's engine. Opacity keeps the seat readable to screen readers.
+    front.style.opacity = scroll && u > 0.5 ? 0 : "";
+    back.style.opacity = u > 0.5 ? "" : 0;
+  }
+
+  function turn(now) {
+    turnFrame = 0;
+    const goal = turnGoal(), gap = Math.min(50, now - turnedAt);
+    turnedAt = now;
+    turned = Math.abs(goal - turned) < 0.001 ? goal : lerp(goal, turned, 0.86 ** (gap / 16.7));
+    placeTicket();
+    if (turned !== goal) turnFrame = requestAnimationFrame(turn);
+  }
+
+  // Asks for a frame only while the section is on screen and the ticket is not where it should be.
+  function askTurn() {
+    if (turnFrame || !scroll || !closingSeen || turnGoal() === turned) return;
+    turnedAt = performance.now();
+    turnFrame = requestAnimationFrame(turn);
+  }
+
+  // Straight to the right place, with no movement.
+  function settleTicket() {
+    cancelAnimationFrame(turnFrame);
+    turnFrame = 0;
+    turned = turnGoal();
+    placeTicket();
+  }
+
+  new IntersectionObserver(([entry]) => {
+    closingSeen = entry.isIntersecting;
+    if (closingSeen) askTurn(); else settleTicket();
+  }).observe(lastTicket.closest(".closing"));
+
   // ---- Start ----
   canvas.setAttribute("role", "application");
   canvas.setAttribute("aria-label", "Seat map demo. Use the arrow keys to move your seat.");
@@ -444,8 +497,8 @@
   plan();
   measure();
   area.querySelector("img").style.visibility = "hidden";
-  const resize = () => { resetWords(); measure(); loadRoom(); if (played && !runFrame) runFrame = requestAnimationFrame(drawRush); };
-  addEventListener("scroll", () => { if (scroll && stage.getBoundingClientRect().bottom > 0) ask(); }, { passive: true });
+  const resize = () => { resetWords(); measure(); loadRoom(); if (played && !runFrame) runFrame = requestAnimationFrame(drawRush); settleTicket(); };
+  addEventListener("scroll", () => { if (scroll && stage.getBoundingClientRect().bottom > 0) ask(); askTurn(); }, { passive: true });
   addEventListener("resize", resize);
   matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", resize);
   document.fonts.ready.then(measure);
