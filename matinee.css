@@ -98,10 +98,10 @@ html:not(.scroll) .room, html:not(.scroll) .shade, .overlay { display: none; }
 .scroll .overlay > * { position: absolute; top: 0; left: 0; opacity: 0; }
 .scroll .overlay .ticket { filter: drop-shadow(0 12px 32px rgb(0 0 0 / 0.6)); }
 
-/* Phone shot 06 */
+/* The ticket, as a whole phone */
 .ticket-shot { padding-block: var(--gap) 0; display: grid; justify-items: center; gap: var(--m-space-4); text-align: center; }
 .ticket-shot .phone { width: auto; }
-.shot-missing { height: min(640px, 100vh - 180px); height: min(640px, 100svh - 180px); min-height: 400px; aspect-ratio: 1280 / 2856; display: grid; place-items: center; padding: var(--m-space-6); border: 1px dashed var(--m-border-strong); border-radius: 32px; }
+.ticket-shot img { width: auto; height: min(640px, 100vh - 180px); height: min(640px, 100svh - 180px); min-height: 400px; border-radius: 32px; }
 .ticket-shot figcaption { color: var(--m-text-secondary); }
 
 /* Features */
