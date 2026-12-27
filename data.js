@@ -33,11 +33,11 @@ const PROJECTS = [
       caption: "SeatMap with available, held, sold and wheelchair states",
       portrait: true
     }, {
-      src: "assets/projects/matinee-tickets-360.jpg",
-      srcset: "assets/projects/matinee-tickets-360.jpg 360w, assets/projects/matinee-tickets-720.jpg 720w",
+      src: "assets/projects/matinee-tickets-saved-360.jpg",
+      srcset: "assets/projects/matinee-tickets-saved-360.jpg 360w, assets/projects/matinee-tickets-saved-720.jpg 720w",
       width: 720, height: 1600,
-      alt: "Matinee Tickets screen listing upcoming bookings with Ready and Confirming status badges",
-      caption: "Tickets: Ready and Confirming states",
+      alt: "Matinee Tickets screen listing three upcoming bookings, each marked Ready and Saved on this phone",
+      caption: "Tickets: saved on the phone, so they open without a signal",
       portrait: true
     }],
     storyUrl: "davebuilds-matinee.html",
