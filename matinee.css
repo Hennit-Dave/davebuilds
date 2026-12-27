@@ -40,6 +40,9 @@ html:not(.js) .needs-js, html:not(.scroll) .needs-motion, html:not(.scroll.room-
   .btn-quiet:hover { background: var(--m-surface-raised); }
 }
 :focus-visible { outline: 2px solid var(--m-text); outline-offset: 3px; }
+/* The map is see-through and fills the screen once 3D is on, so its ring goes round the seats. */
+.map:focus-visible { outline: none; }
+.map:focus-visible ~ .hero .map-area { outline: 2px solid var(--m-text); outline-offset: 3px; border-radius: var(--m-radius-md); }
 
 .top { position: absolute; z-index: 5; inset: 0 0 auto; padding: var(--m-space-3) var(--gutter); max-width: 1440px; margin-inline: auto; pointer-events: none; }
 .logo { display: flex; align-items: center; gap: var(--m-space-3); font: 400 32px/40px var(--m-font-title); }
