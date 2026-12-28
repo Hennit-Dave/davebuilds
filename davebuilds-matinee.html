@@ -137,6 +137,7 @@
             <li><a href="#my-role" data-toc>Role &amp; architecture</a></li>
             <li><a href="#design" data-toc>Design</a></li>
             <li><a href="#key-decisions" data-toc>Three hardest decisions</a></li>
+            <li><a href="#phone-bug" data-toc>The bug my own phone found</a></li>
             <li><a href="#result" data-toc>Result</a></li>
             <li><a href="#next" data-toc>What I'd do next</a></li>
           </ul>
@@ -221,6 +222,16 @@
             <li><strong>A successful payment is not a confirmed booking.</strong> It's tempting to mark a booking "done" the moment Stripe's PaymentSheet returns success. I didn't. The client's "success" is only a hint; the booking is confirmed solely by a verified Stripe webhook, processed in a background job, with the event ID stored so a duplicate webhook is ignored. The flow is charge-first, then deliver-or-refund: if the seat can't be delivered after payment, the money is refunded and the correction recorded as a new row in an append-only ledger. The app, meanwhile, polls an owner-scoped status endpoint instead of trusting its own sheet result — including a calm "your payment went through, your ticket is on its way" state when confirmation runs slow.</li>
             <li><strong>Surviving the surge without crashing.</strong> Under a real rush, a server that tries to serve everyone serves no one. Matinee adds a virtual waiting room: when too many people are active on one showtime, new arrivals join a queue admitted at a fixed rate, and the app shows their position — with no extra worker, because the heartbeats ride the polls that are already happening. Past a hard in-flight limit, the server sheds load with a clear "try again in a moment" instead of toppling. Seat availability updates by short polling (chosen over WebSockets/SSE for cost and simplicity at this scale, and documented as a trade-off), and rate limits run per user and per IP in Redis, not in memory.</li>
           </ol>
+        </div>
+      </section>
+
+      <section id="phone-bug">
+        <h2 class="wipe text-headline-medium">The bug my own phone found</h2>
+        <div class="case-text">
+          <p>While testing on my own phone, the app told me my seats were released when they weren't. Following that up led to a worse case, where a paying customer could lose their seat. We proved it with a test and closed it.</p>
+          <p>The false message came from an old screen. After I paid, its countdown kept running behind my next booking. The seat I'd paid for was safe.</p>
+          <p>The bigger problem was on the server. If someone left checkout while a payment was still open, their seat was released and another person could take it. They'd get their money back, but not their seat. Claude spotted this while tracing the first bug, and a test with two customers proved it could happen.</p>
+          <p>Now the server cancels the payment before it lets the seat go. If the payment is already going through, leaving checkout doesn't release the seat.</p>
         </div>
       </section>
 
